@@ -86,15 +86,15 @@
 
   <div class="cards" id="toolcards">
     <button class="card st-grammar" data-stage-jump="grammar" type="button">
-      <span class="tool">Grammar — store</span><br><span class="who">the Poll-parrot: happy to recite, resists “why”</span>
+      <span class="tool">Grammar — store</span><br><span class="who">the Poll-parrot: happy to recite, resists “why”</span><br><strong>Sayers ages: begun as early as chanting pleases; formal sketch ≈9–11 (pp.12, 18)</strong>
       <p>Chant, recite, memorise, accumulate. Names, tables, dates, specimens — stored accurately so reason has material to work on.</p>
     </button>
     <button class="card st-dialectic" data-stage-jump="dialectic" type="button">
-      <span class="tool">Dialectic — test</span><br><span class="who">the Pert: argues back, asks “how do you know?”</span>
+      <span class="tool">Dialectic — test</span><br><span class="who">the Pert: argues back, asks “how do you know?”</span><br><strong>Sayers ages: ≈12–14 (Pert sets in ~Lower Fourth, pp.11, 18)</strong>
       <p>Define terms, make accurate statements, find the fallacy — in headlines and in your own draft. Cut a draft by a quarter.</p>
     </button>
     <button class="card st-rhetoric" data-stage-jump="rhetoric" type="button">
-      <span class="tool">Rhetoric — say</span><br><span class="who">the Poetic: wants a hearing, revises for effect</span>
+      <span class="tool">Rhetoric — say</span><br><span class="who">the Poetic: wants a hearing, revises for effect</span><br><strong>Sayers ages: from ≈14 (Poetic Age, ~puberty, pp.11, 18)</strong>
       <p>Narrate to a real listener, present in order, defend under questions. Go deep in one or two subjects; keep a few open.</p>
     </button>
   </div>
@@ -134,7 +134,7 @@
   <section id="explorer">
     <h2 id="map">Explore the material</h2>
     <p class="muted">Colour = tool work practised on that material (Marble topics keep their own subjects, ages and prerequisites — untouched).
-    Marble’s age range is a soft hint; the readiness cue in each topic panel is the gate. Default view is the <strong>core</strong> subjects.</p>
+    Stage placement follows <strong>Sayers’ age bands</strong> (Grammar from the earliest chanting years, formal sketch ≈9–11; Dialectic ≈12–14; Rhetoric from ≈14 — essay pp.11–12, 18), confirmed by the readiness cue in each panel; Marble ages are secondary. Default view is the <strong>core</strong> subjects.</p>
 
     <div class="controls">
       <div class="row"><label>Tool:</label><span class="pills" id="stagepills" style="margin:0"></span></div>
@@ -187,6 +187,12 @@
 const CORE = ["Learning to Learn", "English", "Mathematics"];
 const STAGES = [["all","All tools"],["grammar","Grammar · store"],["dialectic","Dialectic · test"],["rhetoric","Rhetoric · say"],["cross-stage","Cross-stage"],["untagged","Untagged"]];
 const STAGE_LABEL = {grammar:"Grammar · store", dialectic:"Dialectic · test", rhetoric:"Rhetoric · say", "cross-stage":"Cross-stage"};
+const SAYERS_BAND = {
+  grammar:"Sayers band: Grammar — begun as early as chanting pleases; formal sketch ≈ ages 9–11 (pp.12, 18)",
+  dialectic:"Sayers band: Dialectic ≈ ages 12–14 (pp.11, 18)",
+  rhetoric:"Sayers band: Rhetoric from ≈ age 14 (pp.11, 18)",
+  "cross-stage":"Sayers bands span the stages this bridges (pp.11, 18)"
+};
 const slugify = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -351,7 +357,7 @@ function openTopic(id){
         : `<div class="cue"><strong>Not tagged yet.</strong> <span class="muted">No tool tag has been reviewed for this topic — we would rather say so than guess. It can still be used as material.</span></div>`) +
     (s && s.parent_prep ? `<p class="prep"><strong>Parent prep first:</strong> ${esc(s.parent_prep)}</p>` : "") +
     `<dl><dt>Description</dt><dd>${esc(t.description||"—")}</dd>` +
-    `<dt>Marble ages</dt><dd>Marble suggests around ages ${t.ageRangeStart}–${t.ageRangeEnd} — a soft hint; the readiness cue matters more.</dd>` +
+    `<dt>Ages</dt><dd>${esc(s ? SAYERS_BAND[s.sayers_stage] : "No Sayers tag yet for this topic")} · Marble (secondary): ages ${t.ageRangeStart}–${t.ageRangeEnd}. If the Sayers band and Marble disagree, Sayers governs placement and the readiness cue confirms the transition.</dd>` +
     `<dt>Evidence to watch for</dt><dd><ul>${(t.evidence||[]).map(e=>`<li>${esc(e)}</li>`).join("")}</ul></dd></dl>` +
     `<p><label for="childname"><strong>Child’s first name</strong> (stays in this browser):</label> ` +
     `<input type="text" id="childname" value="${esc(name)}" autocomplete="off"></p>` +

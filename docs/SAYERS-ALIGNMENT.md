@@ -39,14 +39,22 @@ Re-read in full from the original essay (20-page PDF, ACCS/PCCS reprint of the
    "The tools of learning are the same, in any and every subject"; learning
    six subjects without the art of learning does nothing for a seventh (p.19).
    Assessment should be "an examination in method, by whatever means" (p.19).
-6. **Stages are readiness, not birthdays.** Poll-parrot (learns by heart with
+6. **Stages: Sayers' age bands set the placement, readiness signs confirm it.** Poll-parrot (learns by heart with
    pleasure, reasoning unrelished: shapes, rhymes, accumulation, pp.10–11),
    Pert (contradicting, answering back, catching people out, p.11), Poetic
    (~puberty: yearns to express, reaches for synthesis, wants one thing above
    others, p.11). Pass on "so soon as the pupil shows himself disposed to
-   Pertness and interminable argument" (p.14). Her illustrative age tracks
-   (p.18) are not rules — she herself starts Latin "as early as possible"
-   (p.12) and calls precise transition ages hard to say (p.14).
+   Pertness and interminable argument" (p.14). **Stage age bands (owner
+   decision, 2026-12-15: the ages Sayers mentions are the source of truth
+   for stage placement in this project, above Marble's age ranges):**
+   Grammar — begun as early as the child takes pleasure in chanting (Latin
+   "as early as possible", p.12); her formal sketch for the leaving-at-16
+   track puts Grammar ≈ ages 9–11. Dialectic ≈ ages 12–14 (Pert "usually
+   sets in about the Lower Fourth", p.11; sketch p.18). Rhetoric from ≈ age
+   14 (Poetic Age, "approximately … onset of puberty", p.11), two years to
+   16 on that track (p.18). Bands set the expectation; the readiness signs
+   she names confirm each transition (p.14). Marble age ranges are secondary
+   information only and never override the Sayers bands.
 7. **The teacher does the discipline first.** Teachers must have "undergone
    the discipline of the Trivium before they set out to impose it" (p.17);
    every teacher should teach in all three parts (pp.19–20). At home: the
@@ -99,8 +107,9 @@ its own namespace, never invented `mt_` IDs.
   percentage.
 - **Theology as required Mistress-science** (pp.13–14, 18): treated here as
   optional material like any other grist, never required content.
-- **Fixed ages for stages** (her p.18 tracks): Marble age ranges stay a soft
-  hint; the readiness cue is the gate.
+- **Marble ages as stage authority**: superseded 2026-12-15 — Sayers'
+  mentioned bands (tenet 6) govern stage placement; Marble ranges are
+  secondary, and the readiness signs confirm transitions within them.
 
 ## Audit outcome for Chunk 1 (2026-12-15)
 
@@ -117,4 +126,11 @@ added the same day: homeschool focus with mandatory daily parent-first
 exercises as a prerequisite (all three tools; parent-ahead in the spine
 languages), the Latin/Greek/Classical Chinese spine, and the proof loop in
 `docs/PROOF-AND-ITERATION.md` (transfer probes, not Marble syncs, drive
-iteration).
+iteration). **Expansion same day:** all META (141) and LANGUAGE (85) topics
+draft-tagged from their own evidence (dominant operation: use/name accurately
+→ store; define/distinguish/justify/check/plan/select-with-reasons → test;
+present/discuss/write-for-audience → say) — 227 draft tags total, 1,583
+topics deliberately untagged. Where upstream evidence is citation-only or
+empty (15 tags), the cue is written from the description and the reason says
+so. No tag was assigned by subject or type alone; pools only prioritised
+reading order.

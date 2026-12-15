@@ -19,8 +19,12 @@ civilisations, form the classical language spine: the store-tool material
 the child will one day read unaided (see
 [`docs/LANGUAGE-SPINE.md`](docs/LANGUAGE-SPINE.md)).
 
-**Status: Chunk 2 (website) built; Chunk 1 tags still `draft` pending home
-review.** Live site via GitHub Pages from this repo's root.
+**Status: Chunk 2 live; 227 tags drafted (all META + LANGUAGE topics),
+awaiting home review before any flips to `reviewed`.** Stage placement
+follows Sayers' stated age bands (Grammar from the earliest chanting years,
+formal sketch ≈9–11; Dialectic ≈12–14; Rhetoric from ≈14), confirmed by
+readiness cues; Marble ages are secondary. Live site via GitHub Pages from
+this repo's root: https://tmfnk.github.io/Lost-Tools-Taxonomy/
 
 ## How the overlay works
 
@@ -31,8 +35,11 @@ review.** Live site via GitHub Pages from this repo's root.
   counts only when the child does the operation unaided, ideally once on new
   material. New tags are `draft` until a human flips them to `reviewed`.
   Tags are justified per topic, never by subject or type alone.
-- Chunk 1 tags the 20 Learning to Learn topics. Untagged topics render as
-  untagged — never guessed.
+- Tags cover all 141 META topics (tool work by definition) and all 85
+  LANGUAGE topics (terminology/notation stock), each classified by the
+  dominant operation in its own evidence — 227 draft tags in total. The
+  remaining 1,583 topics are deliberately untagged until evidence-based
+  tagging reaches them; untagged renders as untagged — never guessed.
 - [`scripts/build-site.mjs`](scripts/build-site.mjs) joins a slim copy of the
   pinned upstream topics/dependencies to the overlay by ID.
 

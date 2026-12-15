@@ -48,7 +48,11 @@ Sayers' assertions, in her voice.
 1. Tag 20 topics first (done, draft) → use at home → review tags against
    observed cues → flip to `reviewed` or retag.
 2. Expand only into candidate pools where tool work is visible in evidence
-   (META/LANGUAGE first), same draft→reviewed gate. Spine material grows in
+   (META/LANGUAGE first — drafted 2026-12-15, 227 tags total, all still
+   `draft` until home-observed), same draft→reviewed gate. Stage placement
+   ages follow Sayers' stated bands (Grammar ≈9–11 formal sketch, Dialectic
+   ≈12–14, Rhetoric from ≈14; pp.11, 18), confirmed by readiness signs;
+   Marble ages never override them. Spine material grows in
    its own `lt_` namespace with bridge edges, never as invented `mt_` IDs.
 3. Marble pin bumps: run the `docs/UPSTREAM.md` bump checklist, revalidate
    overlay IDs, retag retired topics deliberately. Sync is upkeep; the
