@@ -1,0 +1,7 @@
+node_modules/
+dist/
+exports/
+.DS_Store
+# local child-data exports must never be committed
+*child*data*.json
+*mastery*.json

@@ -1,0 +1,182 @@
+{
+  "mt_AzNSWFgtxC": {
+    "sayers_stage": "grammar",
+    "sayers_stage_secondary": null,
+    "tool": "store",
+    "readiness_cue": "Child enjoys look-then-hide games, asks to see the form again, and picks the same form out from similar ones without help — including with a brand-new set of forms.",
+    "parent_prep": "",
+    "reason": "Topic is recognising a remembered visual form after the sample is hidden — storing and recalling a form, with no why-argument in the description.",
+    "status": "draft"
+  },
+  "mt_utJE_Bt7MD": {
+    "sayers_stage": "grammar",
+    "sayers_stage_secondary": "dialectic",
+    "tool": "store",
+    "readiness_cue": "During a quiet moment child chooses a sound, touch or breath to notice, says when attention wandered, and brings it back without a fuss.",
+    "parent_prep": "",
+    "reason": "Foundation attention habit: hold a focus long enough to store the experience (grammar), and notice when attention moves (first dialectic monitoring).",
+    "status": "draft"
+  },
+  "mt_mvXufozy2s": {
+    "sayers_stage": "rhetoric",
+    "sayers_stage_secondary": "dialectic",
+    "tool": "say",
+    "readiness_cue": "After having a go, child can say which part is confusing — 'I don't get this bit' — instead of only 'I can't do it'.",
+    "parent_prep": "Parent first practises finishing an attempt, then asking one specific question out loud — 'the bit I don't get is…' — so asking clearly is modelled, not just demanded.",
+    "reason": "Evidence is stating the sticky part clearly to a listener after trying — a say move; naming the exact confusion first needs dialectic clarity.",
+    "status": "draft"
+  },
+  "mt_8dstvf-KKb": {
+    "sayers_stage": "dialectic",
+    "sayers_stage_secondary": "grammar",
+    "tool": "test",
+    "readiness_cue": "Child re-reads finished work without being asked, finds at least one error, and can say what they checked for.",
+    "parent_prep": "Parent first practises re-reading their own work against the question out loud — 'I checked each line matches what was asked' — so the child hears what checking sounds like.",
+    "reason": "Look back and ask 'does this seem right?', spot and fix an error — testing your own output against the stored task (grammar secondary).",
+    "status": "draft"
+  },
+  "mt_S4G6GLKr1-": {
+    "sayers_stage": "dialectic",
+    "sayers_stage_secondary": "grammar",
+    "tool": "test",
+    "readiness_cue": "Child stays with a hard task, and after a mistake tries a different way instead of stopping.",
+    "parent_prep": "Parent first practises saying out loud what is stuck and one different attempt to try, on their own work, before asking the child to do it.",
+    "reason": "Keep going after a mistake by trying a different approach — testing another way when the first fails (grammar secondary: repetition builds the store).",
+    "status": "draft"
+  },
+  "mt_klyw-tdlhP": {
+    "sayers_stage": "dialectic",
+    "sayers_stage_secondary": null,
+    "tool": "test",
+    "readiness_cue": "While reading or listening, child stops and says 'I don't understand that part' instead of carrying on.",
+    "parent_prep": "Parent first practises saying 'I don't follow this bit' out loud while reading, and stopping there, so noticing confusion is modelled as normal.",
+    "reason": "Notice confusion instead of reading past it — the monitoring moment that makes defining and testing (dialectic) possible. Evidence field lists research sources, not observable steps, so the cue is written from the description and assessment prompt.",
+    "status": "draft"
+  },
+  "mt_LE7nFEwS12": {
+    "sayers_stage": "grammar",
+    "sayers_stage_secondary": "dialectic",
+    "tool": "store",
+    "readiness_cue": "Before a new topic, child pauses and says something they already know that connects to it.",
+    "parent_prep": "",
+    "reason": "Stop and think what you already know before starting new work — bringing stored knowledge (grammar) to bear first, then testing the new against it (dialectic secondary). The two design docs differed on bridge direction; the topic description supports grammar to dialectic.",
+    "status": "draft"
+  },
+  "mt_QR3vxbN1o4": {
+    "sayers_stage": "dialectic",
+    "sayers_stage_secondary": "rhetoric",
+    "tool": "test",
+    "readiness_cue": "Before starting, child can say the steps in order and gathers what is needed without stopping halfway.",
+    "parent_prep": "Parent first practises writing a three-step plan for a small real task and checking it against what actually happened, so planning-then-review is modelled.",
+    "reason": "Order the steps and gather materials before acting — testing a workable order in advance (dialectic); a spoken plan is also early rhetoric structure (secondary).",
+    "status": "draft"
+  },
+  "mt_32B7xjUPwF": {
+    "sayers_stage": "dialectic",
+    "sayers_stage_secondary": "grammar",
+    "tool": "test",
+    "readiness_cue": "Learning something new, child says 'that's like…' and connects it to something already known.",
+    "parent_prep": "Parent first practises making one 'that's like…' link out loud when learning anything new, so the move is heard before it is asked for.",
+    "reason": "Fit new ideas to what is already stored — connecting tests whether the new thing matches, extends or contradicts the old (grammar secondary). Evidence field lists research sources, not observable steps.",
+    "status": "draft"
+  },
+  "mt_wvcFlwOrDl": {
+    "sayers_stage": "dialectic",
+    "sayers_stage_secondary": "grammar",
+    "tool": "test",
+    "readiness_cue": "Child spots a pattern without being told, predicts what comes next, and can say why the pattern fits.",
+    "parent_prep": "Parent first practises stating a pattern as a rule and checking the next case before saying it fits, on their own examples.",
+    "reason": "Spot a recurring structure, predict, then explain why it works — a testable claim, built on stored examples (grammar secondary).",
+    "status": "draft"
+  },
+  "mt_6eTZUwKQZr": {
+    "sayers_stage": "rhetoric",
+    "sayers_stage_secondary": null,
+    "tool": "say",
+    "readiness_cue": "Child explains a new thing back in their own words to a person or toy, unprompted, and corrects themselves mid-sentence.",
+    "parent_prep": "Parent first practises explaining one new thing back in their own words to a real listener — not reading it out — so narration, not recitation, is modelled.",
+    "reason": "Teaching It Back is narration out loud — the rhetoric move of saying what you know to a listener.",
+    "status": "draft"
+  },
+  "mt_hbe_kdE_7C": {
+    "sayers_stage": "dialectic",
+    "sayers_stage_secondary": null,
+    "tool": "test",
+    "readiness_cue": "Child states a pattern as a rule in their own words, then tries it on new examples and says whether it held.",
+    "parent_prep": "Parent first practises turning one noticed pattern into a stated rule and testing it on a fresh case before calling it proven.",
+    "reason": "Description itself is two-step dialectic: describe the rule, then test whether it holds in new cases — noticing is not proving.",
+    "status": "draft"
+  },
+  "mt_95zxYqpP7m": {
+    "sayers_stage": "dialectic",
+    "sayers_stage_secondary": null,
+    "tool": "test",
+    "readiness_cue": "When the first way fails, child switches to a different method and can say why the new way worked better.",
+    "parent_prep": "Parent first practises abandoning a failing method on a small task out loud, naming why they are switching, instead of repeating harder.",
+    "reason": "When an approach fails, choose a different one and explain why it worked — testing methods against results.",
+    "status": "draft"
+  },
+  "mt_Y6P9y1Rz-u": {
+    "sayers_stage": "dialectic",
+    "sayers_stage_secondary": "grammar",
+    "tool": "test",
+    "readiness_cue": "Child asks 'but why?' about something told to them and can give the reason behind a rule, not only the rule — including a rule nobody explained the reason for.",
+    "parent_prep": "Parent first practises answering 'why' with the reason behind a familiar rule — not just 'because that's the rule' — so reason-giving is modelled.",
+    "reason": "Go beyond knowing that to asking why and how it works — testing a stored fact (grammar secondary) for its reason.",
+    "status": "draft"
+  },
+  "mt_99G6Msdzw-": {
+    "sayers_stage": "dialectic",
+    "sayers_stage_secondary": "rhetoric",
+    "tool": "test",
+    "readiness_cue": "Child spots on their own that a strategy from one subject could help in a completely different one.",
+    "parent_prep": "Parent first practises naming one strategy they use in two different places — e.g. lists at work and at home — so transfer is visible at home.",
+    "reason": "Recognise a skill fits a new subject — testing the fit across subjects (Sayers' sealed-in-subjects symptom in reverse); using it there is rhetoric secondary. Evidence field lists research sources, not observable steps.",
+    "status": "draft"
+  },
+  "mt_TDUpy57QVM": {
+    "sayers_stage": "dialectic",
+    "sayers_stage_secondary": null,
+    "tool": "test",
+    "readiness_cue": "Given a wrong answer, child can point to the step that went wrong, say whether it was a slip or a misunderstanding, and adjust on a fresh similar problem.",
+    "parent_prep": "Parent first practises taking one of their own mistakes apart into 'slip or misunderstanding?' before doing it with the child's work.",
+    "reason": "Investigate why a mistake happened, pinpoint the wrong step or assumption, then adjust — fallacy-hunting applied to your own work.",
+    "status": "draft"
+  },
+  "mt_v5yDTWEiyQ": {
+    "sayers_stage": "dialectic",
+    "sayers_stage_secondary": "rhetoric",
+    "tool": "test",
+    "readiness_cue": "After finishing, child can say what helped and what confused them, with an example, and name one change for next time.",
+    "parent_prep": "Parent first practises a two-minute after-task review out loud — what helped, what confused me, what I will change — on their own work.",
+    "reason": "Compare planned with what happened (test), then narrate it to a listener and name the change (rhetoric secondary).",
+    "status": "draft"
+  },
+  "mt_q7zxOloj_L": {
+    "sayers_stage": "dialectic",
+    "sayers_stage_secondary": null,
+    "tool": "test",
+    "readiness_cue": "Child names the strategy before starting and why, then afterwards says honestly whether it helped.",
+    "parent_prep": "Parent first practises naming their plan and why before a task, and grading it afterwards, so choose-then-judge is modelled.",
+    "reason": "Choose a strategy deliberately, explain why, then evaluate whether it actually helped — testing learning methods, not only answers.",
+    "status": "draft"
+  },
+  "mt_2uHYdoxD0H": {
+    "sayers_stage": "dialectic",
+    "sayers_stage_secondary": null,
+    "tool": "test",
+    "readiness_cue": "Asked how well they understand a whole topic, child can say which parts feel solid and which need more work.",
+    "parent_prep": "Parent first practises sorting their own understanding of a topic into 'solid / shaky / missing' out loud before asking the child.",
+    "reason": "Survey your own understanding and locate the gaps — monitoring that decides what to test next. Evidence field lists research sources, not observable steps.",
+    "status": "draft"
+  },
+  "mt_jIszRCO2ij": {
+    "sayers_stage": "dialectic",
+    "sayers_stage_secondary": "rhetoric",
+    "tool": "test",
+    "readiness_cue": "Child sets a specific goal with a simple plan, and afterwards says honestly whether it was met and what to change.",
+    "parent_prep": "Parent first practises setting one small specific goal with a date, and reviewing it honestly on that date, so goal-plan-review is modelled end to end.",
+    "reason": "Set a specific goal, plan, then honestly assess the outcome — testing the plan against the result (dialectic), narrated and judged (rhetoric secondary). Omitted from the instruction's proposal list; included from the latest taxonomy check.",
+    "status": "draft"
+  }
+}
