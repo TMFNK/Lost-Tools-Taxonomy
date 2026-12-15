@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lost Tools Taxonomy — learning how to learn, at home</title>
+<meta name="description" content="Dorothy Sayers' three tools of learning — store, test, say — as a readiness lens over the Marble Skill Taxonomy graph, for homeschool families.">
+<style>
+  :root{
+    --ink:#1d2321; --paper:#fdfcf7; --card:#ffffff; --line:#d8d2c2;
+    --grammar:#2e7d32; --dialectic:#1565c0; --rhetoric:#6a1b9a;
+    --cross:#ef6c00; --untagged:#8a8f8c; --accent:#7a4b12;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);line-height:1.55}
+  main{max-width:1120px;margin:0 auto;padding:0 18px 48px}
+  h1{font-size:2.1rem;margin:.2em 0 .3em;line-height:1.15}
+  h2{font-size:1.35rem;margin:1.8em 0 .5em}
+  h3{margin:.2em 0 .4em;font-size:1.05rem}
+  p{max-width:72ch}
+  .eyebrow{letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;color:var(--accent);font-weight:bold;margin-top:22px}
+  .lede{font-size:1.12rem}
+  .lede em{color:var(--accent)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--untagged);border-radius:8px;padding:14px 16px;text-align:left;font:inherit;cursor:pointer;width:100%}
+  .card:hover{box-shadow:0 2px 10px rgba(0,0,0,.08)}
+  .card.st-grammar{border-top-color:var(--grammar)} .card.st-dialectic{border-top-color:var(--dialectic)}
+  .card.st-rhetoric{border-top-color:var(--rhetoric)} .card.st-cross-stage{border-top-color:var(--cross)}
+  .card .tool{font-weight:bold;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem}
+  .card .who{color:#555;font-style:italic}
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #b96a00;outline-offset:2px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+  .pill{font:inherit;font-size:.92rem;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
+  .pill[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .controls{display:grid;grid-template-columns:1fr;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:14px 0}
+  .controls .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .controls label{font-weight:bold;font-size:.9rem}
+  input[type="search"],input[type="text"],select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:#fff}
+  input[type="search"]{min-width:min(320px,80vw)}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin:8px 2px}
+  .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+  .d-grammar{background:var(--grammar)} .d-dialectic{background:var(--dialectic)} .d-rhetoric{background:var(--rhetoric)}
+  .d-cross-stage{background:var(--cross)} .d-untagged{background:var(--untagged)}
+  #mapwrap{overflow:auto;border:1px solid var(--line);border-radius:8px;background:#fff;max-height:640px}
+  #mapsvg{display:block}
+  #mapsvg .node{cursor:pointer}
+  #mapsvg .node text{font-family:inherit;font-size:11px;fill:#333;pointer-events:none}
+  .edge-hard{stroke:#555;stroke-width:1.1}
+  .edge-soft{stroke:#c4bcab;stroke-width:.8;stroke-dasharray:4 3}
+  #topiclist{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+  #topiclist li{border-top:1px solid #eee}
+  #topiclist li:first-child{border-top:none}
+  #topiclist button{font:inherit;width:100%;text-align:left;background:none;border:none;padding:9px 14px;cursor:pointer;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  #topiclist button:hover{background:#faf6ec}
+  .chip{font-size:.78rem;font-weight:bold;color:#fff;border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .chip.st-grammar{background:var(--grammar)} .chip.st-dialectic{background:var(--dialectic)}
+  .chip.st-rhetoric{background:var(--rhetoric)} .chip.st-cross-stage{background:var(--cross)} .chip.st-untagged{background:var(--untagged)}
+  .muted{color:#5c625f;font-size:.92rem}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin-top:18px}
+  .panel dl{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;margin:10px 0}
+  .panel dt{font-weight:bold}
+  .panel dd{margin:0}
+  .cue{background:#faf3e3;border-left:5px solid var(--accent);padding:10px 14px;border-radius:0 6px 6px 0}
+  .prep{background:#eef4ff;border-left:5px solid var(--dialectic);padding:10px 14px;border-radius:0 6px 6px 0}
+  .panel ul{margin:.3em 0 .8em}
+  .neigh a{color:var(--accent);font-weight:bold}
+  .symptoms{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .symptom{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+  .symptom button{margin-top:8px}
+  .spine{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .spine .card{cursor:default}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;font-size:.92rem;color:#444}
+  footer a{color:var(--accent)}
+  .hidden{display:none!important}
+  @media (max-width:640px){ .panel dl{grid-template-columns:1fr} h1{font-size:1.6rem} }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">A homeschool learning framework · Sayers, “The Lost Tools of Learning” (1947)</p>
+  <h1>Lost Tools Taxonomy</h1>
+  <p class="lede">“The sole true end of education is simply this: <em>to teach men how to learn for themselves</em>.”
+  Schools teach subjects and forget the <strong>tools</strong used to learn them. This page puts Sayers’ three tools —
+  <strong>store, test, say</strong> — over the Marble topic graph, so a parent can see what work a child is ready
+  to practise on any material next. Subjects are the material; <strong>the tools are the point</strong>.</p>
+
+  <div class="cards" id="toolcards">
+    <button class="card st-grammar" data-stage-jump="grammar" type="button">
+      <span class="tool">Grammar — store</span><br><span class="who">the Poll-parrot: happy to recite, resists “why”</span>
+      <p>Chant, recite, memorise, accumulate. Names, tables, dates, specimens — stored accurately so reason has material to work on.</p>
+    </button>
+    <button class="card st-dialectic" data-stage-jump="dialectic" type="button">
+      <span class="tool">Dialectic — test</span><br><span class="who">the Pert: argues back, asks “how do you know?”</span>
+      <p>Define terms, make accurate statements, find the fallacy — in headlines and in your own draft. Cut a draft by a quarter.</p>
+    </button>
+    <button class="card st-rhetoric" data-stage-jump="rhetoric" type="button">
+      <span class="tool">Rhetoric — say</span><br><span class="who">the Poetic: wants a hearing, revises for effect</span>
+      <p>Narrate to a real listener, present in order, defend under questions. Go deep in one or two subjects; keep a few open.</p>
+    </button>
+  </div>
+
+  <h2>Parents first — the prerequisite</h2>
+  <p>Sayers is blunt: teachers must have done the discipline themselves before setting it (essay pp.17, 19–20).
+  In this home, <strong>daily parent exercises are mandatory</strong> — short, several times a day, parent first, then the child:</p>
+  <ul>
+    <li><strong>Store:</strong> parent recites today’s paradigm, character set or passage aloud accurately, before the child chants it.</li>
+    <li><strong>Test:</strong> parent defines today’s terms, spots one fallacy in print, and cuts one of their own paragraphs by a quarter — out loud.</li>
+    <li><strong>Say:</strong> parent explains one thing back in their own words to a real listener, before the child teaches it back.</li>
+  </ul>
+  <div class="spine">
+    <div class="card st-grammar"><h3>Latin — and/or Greek</h3>
+      <p>The backbone languages of European civilisation, and Sayers’ own key exercise: one inflected language learned by chanting its forms young, held accurately for later argument. Parent stays ahead: learn today’s declension first, then set it.</p></div>
+    <div class="card st-grammar"><h3>Classical Chinese</h3>
+      <p>For reading the ancient texts behind Asian civilisations unaided. Its store work is characters and memorised texts recited aloud — a different grammar from Latin’s, the same tool: accurate stock, stored young. Parent learns today’s characters and passage first.</p></div>
+    <div class="card st-untagged"><h3>Why these?</h3>
+      <p>Marble’s graph has no Latin, Greek or Chinese topics — the spine is parallel material we choose, not Marble tags. Below, Marble topics are the practice ground; the stage colour names the <em>tool work</em>, never the topic’s worth. See <a href="docs/LANGUAGE-SPINE.md">Language spine notes</a>.</p></div>
+  </div>
+
+  <h2>Watch for the symptoms first</h2>
+  <p>Sayers lists symptoms before syllabuses (essay pp.3–6). Tap one to see the matching tool work:</p>
+  <div class="symptoms">
+    <div class="symptom"><strong>Can’t define terms — or switches a term’s meaning mid-argument?</strong><br>
+      The <em>test</em> tool is missing: define before arguing, spot the fallacy, say why it fails.<br>
+      <button type="button" class="pill" data-stage-jump="dialectic">See test work</button></div>
+    <div class="symptom"><strong>Can’t find the right passage, or tell a sound book from a showy one?</strong><br>
+      The <em>store</em> tool is shallow: accurate stock, held ready, is what judgement works on.<br>
+      <button type="button" class="pill" data-stage-jump="grammar">See store work</button></div>
+    <div class="symptom"><strong>Can recite and argue, but can’t hold a listener?</strong><br>
+      The <em>say</em> habit is missing — not knowledge: narrate, present, defend, live.<br>
+      <button type="button" class="pill" data-stage-jump="rhetoric">See say work</button></div>
+  </div>
+  <p class="muted">Symptoms are information, not failure. A child is never “behind” here — only ready for, or not yet ready for, the next tool work.</p>
+
+  <section id="explorer">
+    <h2 id="map">Explore the material</h2>
+    <p class="muted">Colour = tool work practised on that material (Marble topics keep their own subjects, ages and prerequisites — untouched).
+    Marble’s age range is a soft hint; the readiness cue in each topic panel is the gate. Default view is the <strong>core</strong> subjects.</p>
+
+    <div class="controls">
+      <div class="row"><label>Tool:</label><span class="pills" id="stagepills" style="margin:0"></span></div>
+      <div class="row"><label>Subject:</label><span class="pills" id="subjectpills" style="margin:0"></span></div>
+      <div class="row">
+        <label for="typefilter">Type:</label>
+        <select id="typefilter"><option value="all">All types</option></select>
+        <label for="searchbox">Search:</label>
+        <input type="search" id="searchbox" placeholder="names or descriptions…">
+        <span>
+          <button type="button" class="pill" id="viewmap" aria-pressed="true">Map</button>
+          <button type="button" class="pill" id="viewlist" aria-pressed="false">List</button>
+        </span>
+      </div>
+    </div>
+
+    <p class="legend">
+      <span><span class="dot d-grammar"></span><span id="c-grammar">Grammar</span></span>
+      <span><span class="dot d-dialectic"></span><span id="c-dialectic">Dialectic</span></span>
+      <span><span class="dot d-rhetoric"></span><span id="c-rhetoric">Rhetoric</span></span>
+      <span><span class="dot d-cross-stage"></span><span id="c-cross-stage">Cross-stage</span></span>
+      <span><span class="dot d-untagged"></span><span id="c-untagged">Untagged yet</span></span>
+      <span class="muted">solid line = must come first · dashed = would help</span>
+    </p>
+    <p id="counts" class="muted">Loading topics…</p>
+    <p id="loaderror" class="hidden">Could not load <code>data/site-payload.json</code>. Serve this folder over HTTP (for example <code>python3 -m http.server</code>) — opening the file directly will not fetch the data.</p>
+
+    <div id="mapwrap"><svg id="mapsvg" role="img" aria-label="Topic map coloured by tool stage"></svg></div>
+    <ul id="topiclist" class="hidden"></ul>
+
+    <section id="panel" class="panel hidden" aria-live="polite"></section>
+  </section>
+
+  <footer>
+    <p>Marble Skill Taxonomy (v1) · © Generative Spark, Inc. (Marble) · <a href="https://withmarble.com">https://withmarble.com</a> ·
+    licensed under ODbL 1.0 (database) and CC BY-SA 4.0 (content). Upstream pinned at commit
+    <a href="https://github.com/withmarbleapp/os-taxonomy/commit/d0e68328407b5c60a45f1e40bc0ef3a4e601284e">d0e6832</a> —
+    see <a href="docs/UPSTREAM.md">docs/UPSTREAM.md</a>. Our code and overlay: GNU AGPL v3.0
+    (<a href="LICENSE">LICENSE</a> · <a href="LICENSE-CONTENT">LICENSE-CONTENT</a> · <a href="LICENSE-CODE">LICENSE-CODE</a>).</p>
+    <p>Your child’s name (used only in the assessment prompt below) stays in this browser — nothing is uploaded, there are no accounts.
+    Read Sayers herself: <a href="https://www.pccs.org/wp-content/uploads/2016/06/LostToolsOfLearning-DorothySayers.pdf">The Lost Tools of Learning (PDF)</a> ·
+    <a href="https://tmfnk.com/read/articles/lost-tools-of-learning-dorothy-sayers/">TMFNK article</a>. Design notes:
+    <a href="docs/SAYERS-ALIGNMENT.md">Sayers alignment</a> · <a href="docs/LANGUAGE-SPINE.md">Language spine</a> ·
+    <a href="docs/PROOF-AND-ITERATION.md">Proof &amp; iteration</a>.</p>
+  </footer>
+</main>
+
+<script>
+"use strict";
+const CORE = ["Learning to Learn", "English", "Mathematics"];
+const STAGES = [["all","All tools"],["grammar","Grammar · store"],["dialectic","Dialectic · test"],["rhetoric","Rhetoric · say"],["cross-stage","Cross-stage"],["untagged","Untagged"]];
+const STAGE_LABEL = {grammar:"Grammar · store", dialectic:"Dialectic · test", rhetoric:"Rhetoric · say", "cross-stage":"Cross-stage"};
+const slugify = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let DATA=null, byId=new Map(), prereqOf=new Map(), dependentsOf=new Map(), depthOf=new Map();
+let subjectBySlug=new Map(), subjectsCount=new Map(), typesList=[];
+const state = { stage:"all", subjects:null, type:"all", q:"", view:"map" }; // subjects:null = core, empty Set = all
+
+function parseURL(){
+  const p = new URLSearchParams(location.search);
+  const stage = p.get("stage"); if (STAGES.some(([k])=>k===stage)) state.stage = stage;
+  const type = p.get("type"); if (type) state.type = type;
+  const q = p.get("q"); if (q) state.q = q;
+  const subj = p.get("subjects");
+  if (subj && subj !== "core" && subj !== "all"){
+    state._pendingSubjectSlugs = subj.split(",").map(s=>s.trim()).filter(Boolean);
+  } else if (subj === "all") { state.subjects = new Set(); }
+  void p.get("lang"); // English only in v1; parameter accepted and harmless.
+}
+function effectiveSubjects(){
+  if (state.subjects === null) return new Set(CORE);
+  return state.subjects;
+}
+function writeURL(){
+  const p = new URLSearchParams();
+  p.set("lang","en");
+  const eff = state.subjects;
+  if (eff === null) p.set("subjects","core");
+  else if (eff.size === 0) p.set("subjects","all");
+  else p.set("subjects", [...eff].map(slugify).join(","));
+  if (state.stage !== "all") p.set("stage", state.stage);
+  if (state.type !== "all") p.set("type", state.type);
+  if (state.q) p.set("q", state.q);
+  history.replaceState(null,"", "?" + p.toString() + (location.hash || "#map"));
+}
+function stageOf(t){ return t.sayers ? t.sayers.sayers_stage : "untagged"; }
+function visibleTopics(){
+  const eff = effectiveSubjects();
+  const allSubjects = eff.size === 0;
+  const q = state.q.trim().toLowerCase();
+  return DATA.topics.filter((t)=>{
+    if (state.stage !== "all" && stageOf(t) !== state.stage) return false;
+    if (!allSubjects && !eff.has(t.subject)) return false;
+    if (state.type !== "all" && t.type !== state.type) return false;
+    if (q && !(t.name + " " + (t.description||"")).toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+function renderPills(){
+  const sp = document.getElementById("stagepills");
+  sp.innerHTML = STAGES.map(([k,label]) =>
+    `<button type="button" class="pill" data-stage="${k}" aria-pressed="${state.stage===k}">${esc(label)}</button>`).join("");
+  const eff = effectiveSubjects();
+  const isCore = state.subjects === null;
+  let html = `<button type="button" class="pill" data-subject="__core" aria-pressed="${isCore}">Core</button>`;
+  html += `<button type="button" class="pill" data-subject="__all" aria-pressed="${!isCore && eff.size===0}">All subjects</button>`;
+  for (const [name,count] of [...subjectsCount.entries()].sort((a,b)=>b[1]-a[1])){
+    const active = !isCore && eff.has(name);
+    html += `<button type="button" class="pill" data-subject="${esc(name)}" aria-pressed="${active}">${esc(name)} (${count})</button>`;
+  }
+  document.getElementById("subjectpills").innerHTML = html;
+  const tf = document.getElementById("typefilter");
+  tf.innerHTML = `<option value="all">All types</option>` + typesList.map((t)=>`<option value="${esc(t)}">${esc(t)}</option>`).join("");
+  tf.value = state.type;
+  document.getElementById("searchbox").value = state.q;
+  document.getElementById("viewmap").setAttribute("aria-pressed", state.view==="map");
+  document.getElementById("viewlist").setAttribute("aria-pressed", state.view==="list");
+}
+function chip(t){
+  const st = stageOf(t);
+  const label = t.sayers ? STAGE_LABEL[st] : "Untagged yet";
+  const draft = t.sayers && t.sayers.status === "draft" ? " · draft" : "";
+  return `<span class="chip st-${st}">${esc(label + draft)}</span>`;
+}
+function countsLine(vis){
+  const total = DATA.topics.length;
+  const tagged = DATA.meta.counts.tagged;
+  const byStage = DATA.meta.counts.byPrimaryStage;
+  for (const k of ["grammar","dialectic","rhetoric","cross-stage"]) {
+    const el = document.getElementById("c-"+k);
+    if (el) el.textContent = `${STAGE_LABEL[k]} (${byStage[k]||0} tagged)`;
+  }
+  const el = document.getElementById("c-untagged");
+  if (el) el.textContent = `Untagged yet (${total - tagged})`;
+  document.getElementById("counts").textContent =
+    `Showing ${vis.length} of ${total.toLocaleString()} topics · ${tagged} tagged so far (draft tags are labelled draft) · grey = not tagged yet, never guessed.`;
+}
+function render(){
+  renderPills();
+  const vis = visibleTopics();
+  countsLine(vis);
+  document.getElementById("mapwrap").classList.toggle("hidden", state.view !== "map");
+  document.getElementById("topiclist").classList.toggle("hidden", state.view !== "list");
+  if (state.view === "map") renderMap(vis); else renderList(vis);
+  writeURL();
+}
+function renderList(vis){
+  const ul = document.getElementById("topiclist");
+  ul.innerHTML = vis.map((t)=>
+    `<li><button type="button" data-topic="${esc(t.id)}"><strong>${esc(t.name)}</strong>${chip(t)}<span class="muted">${esc(t.subject)} · ages ${t.ageRangeStart}–${t.ageRangeEnd}</span></button></li>`
+  ).join("") || `<li style="padding:12px 14px">No topics match. Try clearing the search or choosing All subjects.</li>`;
+}
+function renderMap(vis){
+  const svg = document.getElementById("mapsvg");
+  const cols = new Map();
+  for (const t of vis){
+    const d = depthOf.get(t.id) || 0;
+    if (!cols.has(d)) cols.set(d, []);
+    cols.get(d).push(t);
+  }
+  const depths = [...cols.keys()].sort((a,b)=>a-b);
+  const pos = new Map(); const X = (d)=> 46 + d*185; const DY = 27;
+  let maxRows = 0;
+  for (const d of depths){
+    const col = cols.get(d).sort((a,b)=> a.subject.localeCompare(b.subject) || a.name.localeCompare(b.name));
+    maxRows = Math.max(maxRows, col.length);
+    col.forEach((t,i)=> pos.set(t.id, {x:X(d), y:26 + i*DY}));
+  }
+  const W = 120 + depths.length*185, H = 52 + maxRows*DY;
+  const showLabels = vis.length <= 120;
+  const visIds = new Set(vis.map(t=>t.id));
+  let s = `<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"/>`;
+  for (const dep of DATA.dependencies){
+    if (!visIds.has(dep.topicId) || !visIds.has(dep.prerequisiteId)) continue;
+    const a = pos.get(dep.prerequisiteId), b = pos.get(dep.topicId);
+    const cls = dep.strength === "hard" ? "edge-hard" : "edge-soft";
+    s += `<line class="${cls}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/>`;
+  }
+  for (const t of vis){
+    const p = pos.get(t.id); const st = stageOf(t);
+    const color = {grammar:"#2e7d32",dialectic:"#1565c0",rhetoric:"#6a1b9a","cross-stage":"#ef6c00",untagged:"#8a8f8c"}[st];
+    s += `<g class="node" data-topic="${esc(t.id)}" tabindex="0" role="button" aria-label="${esc(t.name)}">` +
+      `<title>${esc(t.name)} — ${esc(t.subject)}</title>` +
+      `<circle cx="${p.x}" cy="${p.y}" r="6" fill="${color}"/>` +
+      (showLabels ? `<text x="${p.x+10}" y="${p.y+4}">${esc(t.name)}</text>` : "") + `</g>`;
+  }
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("width", W); svg.setAttribute("height", H);
+  svg.innerHTML = s;
+}
+function neighbourList(ids){
+  if (!ids.length) return `<span class="muted">None in this view of the graph.</span>`;
+  return `<ul>` + ids.map((id)=>{
+    const t = byId.get(id); if (!t) return "";
+    return `<li><a href="#t/${esc(id)}" data-topic="${esc(id)}">${esc(t.name)}</a> <span class="muted">(${esc(t.subject)})</span></li>`;
+  }).join("") + `</ul>`;
+}
+function openTopic(id){
+  const t = byId.get(id); if (!t) return;
+  const s = t.sayers;
+  const pre = prereqOf.get(id) || [], post = dependentsOf.get(id) || [];
+  const preHtml = pre.length ? `<ul>` + pre.map((d)=>{
+    const p = byId.get(d.prerequisiteId);
+    return `<li><a href="#t/${esc(d.prerequisiteId)}" data-topic="${esc(d.prerequisiteId)}">${esc(p ? p.name : d.prerequisiteId)}</a> — ${d.strength === "hard" ? "<strong>needs first</strong>" : "would help"}: ${esc(d.reason||"")}</li>`;
+  }).join("") + `</ul>` : `<span class="muted">None — this is a starting point in the graph.</span>`;
+  const name = (localStorage.getItem("lt-name") || "").trim();
+  const prompt = String(t.assessmentPrompt || "").replaceAll("{{name}}", name || "your child");
+  const panel = document.getElementById("panel");
+  panel.innerHTML =
+    `<h3>${esc(t.name)}</h3>` +
+    `<p>${chip(t)} <span class="muted">${esc(t.subject)} · ${esc(t.domain||"")} · ${esc(t.type||"")}</span></p>` +
+    (s ? `<div class="cue"><strong>Readiness cue (the gate):</strong> ${esc(s.readiness_cue)}<br><span class="muted">Tool work here: ${esc(STAGE_LABEL[s.sayers_stage]||s.sayers_stage)}${s.sayers_stage_secondary ? " + " + esc(STAGE_LABEL[s.sayers_stage_secondary]||s.sayers_stage_secondary) : ""} · status: ${esc(s.status)} · why: ${esc(s.reason)}</span></div>`
+        : `<div class="cue"><strong>Not tagged yet.</strong> <span class="muted">No tool tag has been reviewed for this topic — we would rather say so than guess. It can still be used as material.</span></div>`) +
+    (s && s.parent_prep ? `<p class="prep"><strong>Parent prep first:</strong> ${esc(s.parent_prep)}</p>` : "") +
+    `<dl><dt>Description</dt><dd>${esc(t.description||"—")}</dd>` +
+    `<dt>Marble ages</dt><dd>Marble suggests around ages ${t.ageRangeStart}–${t.ageRangeEnd} — a soft hint; the readiness cue matters more.</dd>` +
+    `<dt>Evidence to watch for</dt><dd><ul>${(t.evidence||[]).map(e=>`<li>${esc(e)}</li>`).join("")}</ul></dd></dl>` +
+    `<p><label for="childname"><strong>Child’s first name</strong> (stays in this browser):</label> ` +
+    `<input type="text" id="childname" value="${esc(name)}" autocomplete="off"></p>` +
+    `<p><strong>Ask:</strong> ${esc(prompt)}</p>` +
+    `<h4>Needs first</h4>${preHtml}` +
+    `<h4>Unlocks next</h4>${neighbourList(post)}` +
+    `<p><button type="button" class="pill" id="closepanel">Close panel</button></p>`;
+  panel.classList.remove("hidden");
+  document.getElementById("childname").addEventListener("input", (ev)=>{
+    localStorage.setItem("lt-name", ev.target.value);
+    const t2 = byId.get(id);
+    const ask = [...panel.querySelectorAll("p")].find(p=>p.textContent.startsWith("Ask:"));
+    if (ask && t2) ask.innerHTML = "<strong>Ask:</strong> " + esc(String(t2.assessmentPrompt||"").replaceAll("{{name}}", ev.target.value.trim() || "your child"));
+  });
+  document.getElementById("closepanel").addEventListener("click", ()=>{
+    panel.classList.add("hidden");
+    history.replaceState(null,"", location.pathname + location.search + "#map");
+    document.getElementById("explorer").scrollIntoView({behavior:"smooth"});
+  });
+  panel.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+function computeDepths(){
+  for (const t of DATA.topics) depthOf.set(t.id, 0);
+  let changed = true, pass = 0;
+  while (changed && pass < 200){
+    changed = false; pass++;
+    for (const d of DATA.dependencies){
+      const nd = (depthOf.get(d.prerequisiteId) || 0) + 1;
+      if (nd > (depthOf.get(d.topicId) || 0)){ depthOf.set(d.topicId, nd); changed = true; }
+    }
+  }
+}
+function init(data){
+  DATA = data;
+  for (const t of DATA.topics){
+    byId.set(t.id, t);
+    subjectsCount.set(t.subject, (subjectsCount.get(t.subject)||0) + 1);
+    subjectBySlug.set(slugify(t.subject), t.subject);
+    if (t.type && !typesList.includes(t.type)) typesList.push(t.type);
+  }
+  typesList.sort();
+  if (state._pendingSubjectSlugs){
+    const names = state._pendingSubjectSlugs.map((s)=>subjectBySlug.get(s)).filter(Boolean);
+    state.subjects = new Set(names);
+    delete state._pendingSubjectSlugs;
+  }
+  for (const d of DATA.dependencies){
+    if (!prereqOf.has(d.topicId)) prereqOf.set(d.topicId, []);
+    prereqOf.get(d.topicId).push(d);
+    if (!dependentsOf.has(d.prerequisiteId)) dependentsOf.set(d.prerequisiteId, []);
+    dependentsOf.get(d.prerequisiteId).push(d.topicId);
+  }
+  computeDepths();
+  render();
+  const m = location.hash.match(/^#t\/(.+)$/);
+  if (m) openTopic(decodeURIComponent(m[1]));
+}
+function setStage(stage){ state.stage = stage; render(); }
+function jumpToStage(stage){
+  setStage(stage);
+  document.getElementById("explorer").scrollIntoView({behavior:"smooth"});
+}
+document.addEventListener("click", (ev)=>{
+  const jump = ev.target.closest("[data-stage-jump]");
+  if (jump){ jumpToStage(jump.dataset.stageJump); return; }
+  const stageBtn = ev.target.closest("[data-stage]");
+  if (stageBtn){ setStage(stageBtn.dataset.stage); return; }
+  const subjBtn = ev.target.closest("[data-subject]");
+  if (subjBtn){
+    const v = subjBtn.dataset.subject;
+    if (v === "__core") state.subjects = null;
+    else if (v === "__all") state.subjects = new Set();
+    else {
+      if (state.subjects === null) state.subjects = new Set(CORE);
+      if (state.subjects.has(v)) state.subjects.delete(v); else state.subjects.add(v);
+    }
+    render(); return;
+  }
+  const topicEl = ev.target.closest("[data-topic]");
+  if (topicEl){
+    ev.preventDefault();
+    const id = topicEl.dataset.topic;
+    openTopic(id);
+    history.replaceState(null,"", location.pathname + location.search + "#t/" + encodeURIComponent(id));
+  }
+});
+document.addEventListener("keydown", (ev)=>{
+  const el = ev.target.closest && ev.target.closest("#mapsvg .node");
+  if (el && (ev.key === "Enter" || ev.key === " ")){
+    ev.preventDefault();
+    openTopic(el.dataset.topic);
+    history.replaceState(null,"", location.pathname + location.search + "#t/" + encodeURIComponent(el.dataset.topic));
+  }
+});
+document.getElementById("typefilter").addEventListener("change", (ev)=>{ state.type = ev.target.value; render(); });
+let searchTimer = null;
+document.getElementById("searchbox").addEventListener("input", (ev)=>{
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(()=>{ state.q = ev.target.value; render(); }, 180);
+});
+document.getElementById("viewmap").addEventListener("click", ()=>{ state.view="map"; render(); });
+document.getElementById("viewlist").addEventListener("click", ()=>{ state.view="list"; render(); });
+window.addEventListener("hashchange", ()=>{
+  const m = location.hash.match(/^#t\/(.+)$/);
+  if (m) openTopic(decodeURIComponent(m[1]));
+  else if (location.hash === "#map") document.getElementById("panel")?.classList.add("hidden");
+});
+
+parseURL();
+fetch("data/site-payload.json")
+  .then((r)=>{ if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(init)
+  .catch(()=>{ document.getElementById("loaderror").classList.remove("hidden"); document.getElementById("counts").textContent=""; });
+</script>
+</body>
+</html>
