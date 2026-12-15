@@ -36,15 +36,18 @@ actually observe, a one-line reason tied to the topic's own evidence, and
 parent preparation for the harder tags. Untagged topics say so. Nothing is
 guessed.
 
-| Stage | Tool | Child in Sayers' essay | Ages Sayers mentions |
+| Stage | Tool | Child in Sayers' essay | Sayers' sketch of ages |
 | --- | --- | --- | --- |
 | Grammar | store | Poll-parrot, happy to recite and resisting "why" | From the earliest chanting years; formal sketch about 9 to 11 |
 | Dialectic | test | Pert, arguing back and asking how you know | About 12 to 14 |
 | Rhetoric | say | Poetic, wanting a hearing and revising for effect | From about 14 |
 
-Stage placement follows those bands, confirmed by the readiness signs Sayers
-names. Marble's own age ranges stay on each panel as secondary information.
-Ages are Sayers' sketch, not a timetable to obey.
+A tag names the tool work a Marble topic gives practice in, not a grade
+level. Tags sit on the Marble topics themselves: Marble's own age range
+stays with each topic and is shown on every panel. Many tagged topics are
+younger than Sayers' sketch, because a child can practise a tool move early.
+Her ages are a sketch from the essay, not a timetable; the readiness cue and
+the parent's observation decide what fits a child.
 
 What the site does:
 
@@ -53,7 +56,7 @@ What the site does:
 - Open any topic to see its description, evidence to watch for, an assessment
   question, what must come first, and what it unlocks next.
 - Tick topics your child can do unaided at home, plus the readiness cue where
-  one exists. Topics whose hard prerequisites are ticked, with the cue
+  one exists. Tagged topics whose hard prerequisites are ticked, with the cue
   observed, appear under "Ready for next". Soft prerequisites are shown as
   "would help" and never block anything.
 - Follow the symptoms checklist. If a child cannot define terms, the test
@@ -63,10 +66,16 @@ What the site does:
   Chinese for the ancient texts behind Asian civilisations. Marble contains
   no such language topics, so the spine is parallel material for the store
   tool, with the parent learning each day's material first.
+- Keep a simple progress record: ticked topics with observation dates,
+  readiness cues, and a dated log of daily parent practice, shown as a
+  seven-day strip and current streak.
 
-Ticks, cues, and the child's name stay in the browser's local storage. Export
-downloads a copy as JSON. Import reads one back. Clear removes everything.
-There are no accounts and no server copy of anything.
+Ticks, cue dates, parent practice history, and the child's first name stay in
+the browser's local storage. Export downloads a dated JSON copy (summary,
+ticked topics and dates, cue dates, and parent practice log; the child's name
+is never included). Import reads one back, including older version-1 exports.
+Clear removes everything. There are no accounts and no server copy of
+anything.
 
 ## Screenshots
 
@@ -76,23 +85,40 @@ There are no accounts and no server copy of anything.
 
 ## Status
 
-All four build chunks are live. The overlay carries 227 draft tags covering
-every META and LANGUAGE topic (87 grammar, 128 dialectic, 12 rhetoric). The
-remaining 1,583 topics are deliberately untagged until tagging reaches them
-on the same evidence-first rule. Draft means draft: a tag flips to reviewed
-only after a parent has actually seen the cue at home.
+The site is live. The overlay carries 227 draft tags: every Marble META
+(141) and LANGUAGE (85) topic plus one PROCEDURAL Learning to Learn topic
+(87 grammar, 128 dialectic, 12 rhetoric). The remaining 1,583 topics are
+deliberately untagged until tagging reaches them on the same evidence-first
+rule. Draft means draft: a tag flips to reviewed only after a parent has
+actually seen the cue at home.
 
 ## Run locally
 
-You need Node.js and a clone of the upstream taxonomy at the pinned commit
-(see "Data pin" below).
+You need Node.js 18+ and the pinned upstream taxonomy clone (see "Data pin"
+below). The helper fetches the upstream clone at the pinned commit:
 
 ```
-node scripts/validate-overlay.mjs ../os-taxonomy
-node scripts/build-site.mjs ../os-taxonomy --out=data/site-payload.json
-node scripts/test-frontier.mjs
+npm run fetch-upstream   # clone/fetch ../os-taxonomy at the pinned commit
+npm run validate         # check overlay IDs and fields
+npm test                 # frontier unit tests
+npm run build            # rebuild data/site-payload.json
+npm run check            # validate + tests + payload-drift check
 python3 -m http.server   # then open http://localhost:8000
 ```
+
+The same node commands work directly:
+
+```
+node scripts/fetch-upstream.mjs ../os-taxonomy
+node scripts/validate-overlay.mjs ../os-taxonomy
+node scripts/test-frontier.mjs
+node scripts/build-site.mjs ../os-taxonomy --out=data/site-payload.json
+python3 -m http.server   # then open http://localhost:8000
+```
+
+GitHub Actions runs `npm run check` on every push and pull request: it
+fetches the pinned upstream, validates the overlay, runs the tests, and
+verifies the committed `data/site-payload.json` matches a fresh build.
 
 Open the site over HTTP, not as a local file. The page fetches its data file,
 and browsers will not allow that from `file://`.

@@ -1,6 +1,6 @@
 # What we are trying to prove, and how we iterate
 
-Owner direction, 2026-12-15: aligning with Sayers' essay, not with Marble's
+Project direction (2026-12-15): aligning with Sayers' essay, not with Marble's
 subject-and-tag ideology. Marble updates are maintenance (pin bumps), not the
 roadmap. The aim: cultivate children who are **masters of the lost tools of
 learning**.
@@ -21,7 +21,13 @@ halves labour (p.11) or that tool-users learn in a quarter of the effort
 (p.19) as measured facts, or that any tag certifies mastery. Those remain
 Sayers' assertions, in her voice.
 
-## Observable iteration signals (all recorded locally in the browser only)
+## Observable iteration signals
+
+The site records what a parent can tick: dated topic observations ("can do
+unaided" and "readiness cue observed") and a dated log of daily parent
+practice. Everything is stored locally in the browser and can be exported as
+JSON. Transfer probes and symptom trends stay the parent's own observation,
+not automated scores.
 
 1. **Transfer probes (the core test).** Periodically hand the child genuinely
    new material — a new short text, topic or problem never taught — and
@@ -49,21 +55,26 @@ Sayers' assertions, in her voice.
    observed cues → flip to `reviewed` or retag.
 2. Expand only into candidate pools where tool work is visible in evidence
    (META/LANGUAGE first — drafted 2026-12-15, 227 tags total, all still
-   `draft` until home-observed), same draft→reviewed gate. Stage placement
-   ages follow Sayers' stated bands (Grammar ≈9–11 formal sketch, Dialectic
-   ≈12–14, Rhetoric from ≈14; pp.11, 18), confirmed by readiness signs;
-   Marble ages never override them. Spine material grows in
+   `draft` until home-observed), same draft→reviewed gate. Tags record tool
+   work and sit on Marble topics with the topic's own Marble age range;
+   Sayers' age bands (Grammar ≈9–11 formal sketch, Dialectic ≈12–14, Rhetoric
+   from ≈14; pp.11, 18) stay background sketch, not placement rules, and the
+   readiness cue plus home observation decide fit. Spine material grows in
    its own `lt_` namespace with bridge edges, never as invented `mt_` IDs.
 3. Marble pin bumps: run the `docs/UPSTREAM.md` bump checklist, revalidate
    overlay IDs, retag retired topics deliberately. Sync is upkeep; the
    roadmap is set by items 1–4 above.
-4. Chunk 3 (built 2026-12-15) serves this loop: panel ticks mean "observed
-   unaided at home" plus a separate readiness-cue tick gating the frontier
+4. The progress record serves this loop: panel ticks mean "observed unaided
+   at home" plus a separate readiness-cue tick gating the frontier
    (`frontier.js`, unit-tested by `scripts/test-frontier.mjs` — worked
    example: Algebraic Notation enters the frontier at 249 only when its cue
-   is ticked, 248 without); today's parent-practice ticks reset daily;
-   export/import/clear lets a family keep its own record, and nothing
-   leaves the browser.
+   is ticked, 248 without). Ticked topics and observed cues keep their dates,
+   and the three daily parent-practice boxes are logged by local date, shown
+   as a seven-day strip and current streak. Export writes a dated version-2
+   JSON file (summary, done/cues, observation dates, full parent-practice
+   log); old version-1 files still import. Import replaces local progress
+   after confirmation; clear removes everything; nothing leaves the browser
+   and the child's name is never exported.
 
 ## Failure signals that force changes
 

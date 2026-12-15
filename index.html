@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lost Tools Taxonomy, learning how to learn at home</title>
 <meta name="description" content="Dorothy Sayers' three tools of learning (store, test, say) over the Marble Skill Taxonomy graph, for homeschool families.">
+<meta name="theme-color" content="#fdfcf7">
+<meta property="og:title" content="Lost Tools Taxonomy">
+<meta property="og:description" content="Sayers' three tools of learning (store, test, say) over the Marble Skill Taxonomy graph, for homeschool families.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tmfnk.github.io/Lost-Tools-Taxonomy/">
+<meta property="og:image" content="https://raw.githubusercontent.com/TMFNK/Lost-Tools-Taxonomy/main/screenshots/site-top.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fdfcf7'/%3E%3Ccircle cx='9' cy='16' r='4' fill='%232e7d32'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%231565c0'/%3E%3Ccircle cx='23' cy='16' r='4' fill='%236a1b9a'/%3E%3C/svg%3E">
 <style>
   :root{
     --ink:#1d2321; --paper:#fdfcf7; --card:#ffffff; --line:#d8d2c2;
@@ -12,12 +20,20 @@
     --cross:#ef6c00; --untagged:#8a8f8c; --accent:#7a4b12;
   }
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
   body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);line-height:1.55}
   main{max-width:1120px;margin:0 auto;padding:0 18px 48px}
   h1{font-size:2.1rem;margin:.2em 0 .3em;line-height:1.15}
   h2{font-size:1.35rem;margin:1.8em 0 .5em}
   h3{margin:.2em 0 .4em;font-size:1.05rem}
   p{max-width:72ch}
+  section[id],h2[id]{scroll-margin-top:74px}
+  .sitebar{position:sticky;top:0;z-index:10;background:rgba(253,252,247,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .sitebar-in{max-width:1120px;margin:0 auto;padding:7px 18px;display:flex;gap:8px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .brand{font-weight:bold;color:var(--ink);text-decoration:none}
+  .sitebar nav{display:flex;gap:2px;flex-wrap:wrap}
+  .sitebar nav a{color:var(--ink);text-decoration:none;font-size:.9rem;padding:5px 9px;border-radius:6px}
+  .sitebar nav a:hover{background:#f1ebdc}
   .eyebrow{letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;color:var(--accent);font-weight:bold;margin-top:22px}
   .lede{font-size:1.12rem}
   .lede em{color:var(--accent)}
@@ -28,10 +44,15 @@
   .card.st-rhetoric{border-top-color:var(--rhetoric)} .card.st-cross-stage{border-top-color:var(--cross)}
   .card .tool{font-weight:bold;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem}
   .card .who{color:#555;font-style:italic}
-  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #b96a00;outline-offset:2px}
+  .card .carddesc{display:block;margin-top:.45em;font-size:.95rem}
+  .note{background:#f4efe2;border:1px solid var(--line);border-radius:8px;padding:12px 16px;max-width:84ch}
+  .note p{margin:.35em 0}
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #b96a00;outline-offset:2px}
   .pills{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
   .pill{font:inherit;font-size:.92rem;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
+  .pill:hover{background:#faf6ec}
   .pill[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .pill[aria-pressed="true"]:hover{background:var(--ink)}
   .controls{display:grid;grid-template-columns:1fr;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:14px 0}
   .controls .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
   .controls label{font-weight:bold;font-size:.9rem}
@@ -47,11 +68,12 @@
   #mapsvg .node text{font-family:inherit;font-size:11px;fill:#333;pointer-events:none}
   .edge-hard{stroke:#555;stroke-width:1.1}
   .edge-soft{stroke:#c4bcab;stroke-width:.8;stroke-dasharray:4 3}
-  #topiclist{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
-  #topiclist li{border-top:1px solid #eee}
-  #topiclist li:first-child{border-top:none}
-  #topiclist button{font:inherit;width:100%;text-align:left;background:none;border:none;padding:9px 14px;cursor:pointer;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-  #topiclist button:hover{background:#faf6ec}
+  #topiclist,#frontierlist,#untaggedlist{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+  #topiclist li,#frontierlist li,#untaggedlist li{border-top:1px solid #eee}
+  #topiclist li:first-child,#frontierlist li:first-child,#untaggedlist li:first-child{border-top:none}
+  #topiclist button,#frontierlist button,#untaggedlist button{font:inherit;width:100%;text-align:left;background:none;border:none;padding:9px 14px;cursor:pointer;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  #topiclist button:hover,#frontierlist button:hover,#untaggedlist button:hover{background:#faf6ec}
+  .emptyrow{padding:12px 14px}
   .chip{font-size:.78rem;font-weight:bold;color:#fff;border-radius:999px;padding:2px 9px;white-space:nowrap}
   .chip.st-grammar{background:#1b5e20} .chip.st-dialectic{background:#1565c0}
   .chip.st-rhetoric{background:#6a1b9a} .chip.st-cross-stage{background:#8f4400} .chip.st-untagged{background:#d5dad7;color:#26302b}
@@ -59,15 +81,12 @@
   #mapsvg .node:focus circle{stroke:#111111;stroke-width:3}
   .skip{position:fixed;left:-9999px;top:8px;z-index:20;background:#fff;border:2px solid var(--ink);border-radius:6px;padding:8px 12px;color:var(--ink)}
   .skip:focus{left:8px}
-  @media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto!important} }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto!important} *{scroll-behavior:auto!important} }
   .muted{color:#5c625f;font-size:.92rem}
-  #frontierlist{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
-  #frontierlist li{border-top:1px solid #eee}
-  #frontierlist li:first-child{border-top:none}
-  #frontierlist button{font:inherit;width:100%;text-align:left;background:none;border:none;padding:9px 14px;cursor:pointer;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-  #frontierlist button:hover{background:#faf6ec}
   .tickrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin-top:18px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin-top:18px;box-shadow:0 2px 12px rgba(0,0,0,.04);scroll-margin-top:74px}
+  .twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;margin:14px 0;align-items:start}
+  .twocol .panel{margin-top:0}
   .panel dl{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;margin:10px 0}
   .panel dt{font-weight:bold}
   .panel dd{margin:0}
@@ -75,6 +94,29 @@
   .prep{background:#eef4ff;border-left:5px solid var(--dialectic);padding:10px 14px;border-radius:0 6px 6px 0}
   .panel ul{margin:.3em 0 .8em}
   .neigh a{color:var(--accent);font-weight:bold}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 10px}
+  .stat{background:#faf7ef;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+  .stat b{display:block;font-size:1.35rem;line-height:1.1}
+  .stat span{font-size:.78rem;color:#555;line-height:1.25;display:block;margin-top:2px}
+  .stagebar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#eee;border:1px solid var(--line);margin:6px 0}
+  .stagebar span{display:block;height:100%}
+  .sb-grammar{background:var(--grammar)} .sb-dialectic{background:var(--dialectic)} .sb-rhetoric{background:var(--rhetoric)}
+  .sb-cross-stage{background:var(--cross)} .sb-untagged{background:var(--untagged)}
+  .stagelegend{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:.82rem;color:#444;margin:0 0 6px}
+  .pracweek{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0 4px}
+  .pday{background:#faf7ef;border:1px solid var(--line);border-radius:6px;padding:4px 2px;text-align:center;font-size:.72rem;color:#555}
+  .pday b{display:block;font-size:.72rem;color:var(--ink)}
+  .pday.today{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .pdots{display:flex;gap:2px;justify-content:center;margin-top:3px}
+  .pdot{width:6px;height:6px;border-radius:50%;background:#ded8c8}
+  .pdot.on{background:var(--accent)}
+  .subhead{font-size:1.05rem;margin:18px 0 6px}
+  details.startpoints{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-top:12px}
+  details.startpoints summary{cursor:pointer;font-weight:bold}
+  details.startpoints[open] summary{margin-bottom:6px}
+  .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .filepill{position:relative;display:inline-flex;align-items:center}
+  .filepill:focus-within{outline:3px solid #b96a00;outline-offset:2px}
   .symptoms{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
   .symptom{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
   .symptom button{margin-top:8px}
@@ -83,12 +125,29 @@
   footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;font-size:.92rem;color:#444}
   footer a{color:var(--accent)}
   .hidden{display:none!important}
-  @media (max-width:640px){ .panel dl{grid-template-columns:1fr} h1{font-size:1.6rem} }
+  @media (max-width:640px){
+    .panel dl{grid-template-columns:1fr}
+    h1{font-size:1.6rem}
+    .sitebar-in{padding:6px 12px}
+    .sitebar nav a{padding:4px 6px;font-size:.84rem}
+    .stats{grid-template-columns:1fr 1fr 1fr}
+  }
 </style>
 </head>
 <body>
 <a class="skip" href="#explorer">Skip to topics</a>
-<main>
+<header class="sitebar">
+  <div class="sitebar-in">
+    <a class="brand" href="#top">Lost Tools Taxonomy</a>
+    <nav aria-label="Page sections">
+      <a href="#parentfirst">Parents first</a>
+      <a href="#symptoms">Symptoms</a>
+      <a href="#frontier">Ready for next</a>
+      <a href="#explorer">Explore</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
   <p class="eyebrow">A homeschool learning framework · Sayers, “The Lost Tools of Learning” (1947)</p>
   <h1>Lost Tools Taxonomy</h1>
   <p class="lede">“The sole true end of education is simply this: to teach men how to learn for themselves.”
@@ -98,20 +157,24 @@
 
   <div class="cards" id="toolcards">
     <button class="card st-grammar" data-stage-jump="grammar" type="button">
-      <span class="tool">Grammar · store</span><br><span class="who">the Poll-parrot: happy to recite, resists “why”</span><br><strong>Sayers ages: begun as early as chanting pleases; formal sketch ≈9–11 (pp.12, 18)</strong>
-      <p>Chant, recite, memorise, accumulate. Names, tables, dates, specimens, stored accurately so reason has material to work on.</p>
+      <span class="tool">Grammar · store</span><br><span class="who">the Poll-parrot: happy to recite, resists “why”</span><br><strong>Sayers’ sketch: begun as early as chanting pleases; formal Grammar ≈ ages 9–11 (pp.12, 18)</strong>
+      <span class="carddesc">Chant, recite, memorise, accumulate. Names, tables, dates, specimens, stored accurately so reason has material to work on.</span>
     </button>
     <button class="card st-dialectic" data-stage-jump="dialectic" type="button">
-      <span class="tool">Dialectic · test</span><br><span class="who">the Pert: argues back, asks “how do you know?”</span><br><strong>Sayers ages: ≈12–14 (Pert sets in ~Lower Fourth, pp.11, 18)</strong>
-      <p>Define terms, make accurate statements, find the fallacy, in headlines and in your own draft. Cut a draft by a quarter.</p>
+      <span class="tool">Dialectic · test</span><br><span class="who">the Pert: argues back, asks “how do you know?”</span><br><strong>Sayers’ sketch: Dialectic ≈ ages 12–14 (Pert sets in ~Lower Fourth, pp.11, 18)</strong>
+      <span class="carddesc">Define terms, make accurate statements, find the fallacy, in headlines and in your own draft. Cut a draft by a quarter.</span>
     </button>
     <button class="card st-rhetoric" data-stage-jump="rhetoric" type="button">
-      <span class="tool">Rhetoric · say</span><br><span class="who">the Poetic: wants a hearing, revises for effect</span><br><strong>Sayers ages: from ≈14 (Poetic Age, ~puberty, pp.11, 18)</strong>
-      <p>Narrate to a real listener, present in order, defend under questions. Go deep in one or two subjects; keep a few open.</p>
+      <span class="tool">Rhetoric · say</span><br><span class="who">the Poetic: wants a hearing, revises for effect</span><br><strong>Sayers’ sketch: Rhetoric from ≈ age 14 (Poetic Age, ~puberty, pp.11, 18)</strong>
+      <span class="carddesc">Narrate to a real listener, present in order, defend under questions. Go deep in one or two subjects; keep a few open.</span>
     </button>
   </div>
 
-  <h2>Parents first</h2>
+  <div class="note">
+    <p><strong>How tools and ages fit together.</strong> A tag names the <em>tool work</em> a Marble topic gives practice in (store, test, or say), not a grade level. The tag sits on the Marble topic, and Marble’s own age range stays with that topic on every panel. Many tagged topics are younger than Sayers’ sketch of a stage, because a child can practise a tool move early. Her ages are a sketch from the essay, not a timetable; the readiness cue and your child decide what fits. <a href="#explorer">Explore the topics below</a>.</p>
+  </div>
+
+  <h2 id="parentfirst">Parents first</h2>
   <p>Sayers is blunt about this. Teachers must have done the discipline themselves before setting it for a child (essay pp.17, 19–20).
   So in this home the parent practises first, every day, in short bursts. Only then does the child do the same exercise.</p>
   <ul>
@@ -125,10 +188,10 @@
     <div class="card st-grammar"><h3>Classical Chinese</h3>
       <p>For reading the ancient texts behind Asian civilisations unaided. Its store work is characters and memorised texts recited aloud, a different grammar from Latin’s, the same tool: accurate stock, stored young. Parent learns today’s characters and passage first.</p></div>
     <div class="card st-untagged"><h3>Why these?</h3>
-      <p>Marble’s graph has no Latin, Greek or Chinese topics, the spine is parallel material we choose, not Marble tags. Below, Marble topics are the practice ground; the stage colour names the <em>tool work</em>, never the topic’s worth. See <a href="docs/LANGUAGE-SPINE.md">Language spine notes</a>.</p></div>
+      <p>Marble’s graph has no Latin, Greek or Chinese topics, the spine is parallel material we choose, not Marble tags. Below, Marble topics are the practice ground; the stage colour names the <em>tool work</em>, never the topic’s worth. See <a href="https://github.com/TMFNK/Lost-Tools-Taxonomy/blob/main/docs/LANGUAGE-SPINE.md">Language spine notes</a>.</p></div>
   </div>
 
-  <h2>Watch for the symptoms first</h2>
+  <h2 id="symptoms">Watch for the symptoms first</h2>
   <p>Sayers lists symptoms before syllabuses (essay pp.3–6). Tap one to see the matching tool work:</p>
   <div class="symptoms">
     <div class="symptom"><strong>Can’t define terms, or switches a term’s meaning mid-argument?</strong><br>
@@ -146,36 +209,57 @@
   <section id="frontier">
     <h2>Ready for next</h2>
     <p>Tick topics in the panels below as <em>“can do unaided”</em>, observed at home, on new material too.
-    A topic appears here when its <strong>hard prerequisites are all ticked</strong> and, for tagged topics, its
-    <strong>readiness cue has been observed</strong>. Dashed “would help” prerequisites never block. A topic not
-    listed is not “behind”, it is simply not ready yet, or its cue has not been seen yet.</p>
+    A tagged topic appears under <strong>Tagged topics ready now</strong> when its <strong>hard prerequisites are all ticked</strong> and its
+    <strong>readiness cue has been observed</strong>. Dashed “would help” prerequisites never block. Untagged topics whose hard prerequisites
+    are met sit in the starting-points drawer until they are tagged. A topic not listed is not “behind”, it is simply not ready yet, or its cue has not been seen yet.</p>
 
-    <div class="panel" style="margin-top:0">
-      <h3>Today, parent practice first</h3>
-      <p class="muted">The prerequisite, daily: the parent does each tool exercise before setting it. <span id="parentdate"></span></p>
-      <p><label><input type="checkbox" id="parent-store"> <strong>Store</strong>, I recited today’s forms/passage aloud accurately first.</label></p>
-      <p><label><input type="checkbox" id="parent-test"> <strong>Test</strong>, I defined terms, tested a claim, or cut my own draft first.</label></p>
-      <p><label><input type="checkbox" id="parent-say"> <strong>Say</strong>, I explained something back to a real listener first.</label></p>
+    <div class="twocol">
+      <div class="panel">
+        <h3>Today, parent practice first</h3>
+        <p class="muted">The prerequisite, daily: the parent does each tool exercise before setting it. <span id="parentdate"></span></p>
+        <p><label><input type="checkbox" id="parent-store"> <strong>Store</strong>, I recited today’s forms/passage aloud accurately first.</label></p>
+        <p><label><input type="checkbox" id="parent-test"> <strong>Test</strong>, I defined terms, tested a claim, or cut my own draft first.</label></p>
+        <p><label><input type="checkbox" id="parent-say"> <strong>Say</strong>, I explained something back to a real listener first.</label></p>
+        <p class="muted">Yesterday’s ticks do not carry over. Today, again, parent first.</p>
+      </div>
+
+      <div class="panel">
+        <h3>Progress at home</h3>
+        <div class="stats">
+          <div class="stat"><b id="stat-done">0</b><span>topics ticked unaided</span></div>
+          <div class="stat"><b id="stat-cues">0</b><span>readiness cues observed</span></div>
+          <div class="stat"><b id="stat-ready">0</b><span>ready for next</span></div>
+        </div>
+        <div id="stagebar" class="stagebar" role="img" aria-label="Ticked topics by tool work"></div>
+        <div id="stagelegend" class="stagelegend"></div>
+        <div id="pracweek" class="pracweek" role="img" aria-label="Parent practice over the last 7 days"></div>
+        <p id="practiceline" class="muted"></p>
+        <div class="tickrow">
+          <button type="button" class="pill" id="exportbtn">Export progress (JSON)</button>
+          <label class="pill filepill">Import progress…<input type="file" id="importfile" accept="application/json,.json" class="sr-only"></label>
+          <button type="button" class="pill" id="clearbtn">Clear all</button>
+        </div>
+        <p id="lastexport" class="muted"></p>
+        <p id="frontiermsg" class="muted" aria-live="polite"></p>
+        <p class="muted">Everything here lives only in this browser’s local storage: ticks, observation dates, and parent practice. Nothing is uploaded, there are no accounts. Export downloads a dated JSON copy; the child’s first name is never included.</p>
+      </div>
     </div>
 
     <p id="frontiercounts" class="muted" style="margin-top:14px"></p>
-    <div class="tickrow">
-      <button type="button" class="pill" id="exportbtn">Export ticks (download)</button>
-      <label class="pill" for="importfile" style="cursor:pointer">Import ticks…</label>
-      <input type="file" id="importfile" accept="application/json,.json" class="hidden">
-      <button type="button" class="pill" id="clearbtn">Clear all ticks</button>
-    </div>
-    <p id="frontiermsg" class="muted" aria-live="polite"></p>
+    <h3 class="subhead">Tagged topics ready now</h3>
     <ul id="frontierlist"></ul>
     <p id="frontiermore" class="muted"></p>
-    <p class="muted">Ticks and today’s parent practice live only in this browser’s local storage, nothing is uploaded, there are no accounts.
-    Export downloads your own copy; clearing removes everything here.</p>
+    <details class="startpoints" id="startpoints">
+      <summary id="startsummary">Starting points from untagged topics</summary>
+      <p class="muted">These untagged Marble topics have all their hard prerequisites ticked, including topics that need none first. They carry no readiness-cue gate yet.</p>
+      <ul id="untaggedlist"></ul>
+      <p id="untaggedmore" class="muted"></p>
+    </details>
   </section>
 
   <section id="explorer">
     <h2 id="map">Explore the material</h2>
-    <p class="muted">Colour = tool work practised on that material (Marble topics keep their own subjects, ages and prerequisites, untouched).
-    Stage placement follows <strong>Sayers’ age bands</strong> (Grammar from the earliest chanting years, formal sketch ≈9–11; Dialectic ≈12–14; Rhetoric from ≈14, essay pp.11–12, 18), confirmed by the readiness cue in each panel; Marble ages are secondary. Default view is the <strong>core</strong> subjects.</p>
+    <p class="muted">Colour = the tool work practised on that material (store, test, say). A tag follows the topic’s own evidence and readiness cue; Marble’s age range stays with the topic and is shown on every panel. Sayers’ bands on the cards above are her sketch of when the tools usually appear, not a placement rule. Default view is the <strong>core</strong> subjects.</p>
 
     <div class="controls">
       <div class="row"><label>Tool:</label><span class="pills" id="stagepills" style="margin:0"></span></div>
@@ -201,7 +285,8 @@
       <span class="muted">solid line = must come first · dashed = would help</span>
     </p>
     <p id="counts" class="muted">Loading topics…</p>
-    <p id="loaderror" class="hidden">Could not load <code>data/site-payload.json</code>. Serve this folder over HTTP (for example <code>python3 -m http.server</code>), opening the file directly will not fetch the data.</p>
+    <p id="loaderror" class="hidden"></p>
+    <noscript><p class="note">JavaScript is needed to load the topic list and keep your ticks. Nothing is uploaded.</p></noscript>
 
     <div id="mapwrap" class="hidden"><svg id="mapsvg" role="group" aria-label="Topic map coloured by tool stage. Use the list view for a text alternative."></svg></div>
     <ul id="topiclist"></ul>
@@ -213,13 +298,15 @@
     <p>Marble Skill Taxonomy (v1) · © Generative Spark, Inc. (Marble) · <a href="https://withmarble.com">https://withmarble.com</a> ·
     licensed under ODbL 1.0 (database) and CC BY-SA 4.0 (content). Upstream pinned at commit
     <a href="https://github.com/withmarbleapp/os-taxonomy/commit/d0e68328407b5c60a45f1e40bc0ef3a4e601284e">d0e6832</a>,
-    see <a href="docs/UPSTREAM.md">docs/UPSTREAM.md</a>. Our code and overlay: GNU AGPL v3.0
-    (<a href="LICENSE">LICENSE</a> · <a href="LICENSE-CONTENT">LICENSE-CONTENT</a> · <a href="LICENSE-CODE">LICENSE-CODE</a>).</p>
-    <p>Your child’s name and every tick stay in this browser, nothing is uploaded, there are no accounts. Export downloads your own copy.
+    see <a href="https://github.com/TMFNK/Lost-Tools-Taxonomy/blob/main/docs/UPSTREAM.md">docs/UPSTREAM.md</a>.
+    Our code and overlay: GNU AGPL v3.0 (<a href="LICENSE-CODE">LICENSE-CODE</a>); Marble database: ODbL 1.0 (<a href="LICENSE">LICENSE</a>);
+    Marble text: CC BY-SA 4.0 (<a href="LICENSE-CONTENT">LICENSE-CONTENT</a>).</p>
+    <p>Your child’s name and every tick stay in this browser, nothing is uploaded, there are no accounts. Export downloads your own copy without the name.
     Read Sayers herself: <a href="https://www.pccs.org/wp-content/uploads/2016/06/LostToolsOfLearning-DorothySayers.pdf">The Lost Tools of Learning (PDF)</a> ·
     <a href="https://tmfnk.com/read/articles/lost-tools-of-learning-dorothy-sayers/">TMFNK article</a>. Design notes:
-    <a href="docs/SAYERS-ALIGNMENT.md">Sayers alignment</a> · <a href="docs/LANGUAGE-SPINE.md">Language spine</a> ·
-    <a href="docs/PROOF-AND-ITERATION.md">Proof &amp; iteration</a>.</p>
+    <a href="https://github.com/TMFNK/Lost-Tools-Taxonomy/blob/main/docs/SAYERS-ALIGNMENT.md">Sayers alignment</a> ·
+    <a href="https://github.com/TMFNK/Lost-Tools-Taxonomy/blob/main/docs/LANGUAGE-SPINE.md">Language spine</a> ·
+    <a href="https://github.com/TMFNK/Lost-Tools-Taxonomy/blob/main/docs/PROOF-AND-ITERATION.md">Proof &amp; iteration</a>.</p>
   </footer>
 </main>
 
@@ -229,12 +316,14 @@
 const CORE = ["Learning to Learn", "English", "Mathematics"];
 const STAGES = [["all","All tools"],["grammar","Grammar · store"],["dialectic","Dialectic · test"],["rhetoric","Rhetoric · say"],["cross-stage","Cross-stage"],["untagged","Untagged"]];
 const STAGE_LABEL = {grammar:"Grammar · store", dialectic:"Dialectic · test", rhetoric:"Rhetoric · say", "cross-stage":"Cross-stage"};
-const SAYERS_BAND = {
-  grammar:"Sayers band: Grammar, begun as early as chanting pleases; formal sketch ≈ ages 9–11 (pp.12, 18)",
-  dialectic:"Sayers band: Dialectic ≈ ages 12–14 (pp.11, 18)",
-  rhetoric:"Sayers band: Rhetoric from ≈ age 14 (pp.11, 18)",
-  "cross-stage":"Sayers bands span the stages this bridges (pp.11, 18)"
+const SAYERS_SKETCH = {
+  grammar:"Sayers’ sketch for Grammar/store: begun as early as chanting pleases; formal sketch ≈ ages 9–11 (pp.12, 18)",
+  dialectic:"Sayers’ sketch for Dialectic/test: ≈ ages 12–14 (pp.11, 18)",
+  rhetoric:"Sayers’ sketch for Rhetoric/say: from ≈ age 14 (pp.11, 18)",
+  "cross-stage":"Sayers’ sketch: spans the stages this bridges (pp.11, 18)"
 };
+const STAGE_COLOR = {grammar:"#2e7d32",dialectic:"#1565c0",rhetoric:"#6a1b9a","cross-stage":"#ef6c00",untagged:"#8a8f8c"};
+const SLUG_BY_STAGE = {grammar:"grammar",dialectic:"dialectic",rhetoric:"rhetoric","cross-stage":"cross-stage",untagged:"untagged"};
 const slugify = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -244,21 +333,67 @@ let DATA=null, byId=new Map(), prereqOf=new Map(), dependentsOf=new Map(), depth
 let subjectBySlug=new Map(), subjectsCount=new Map(), typesList=[];
 const state = { stage:"all", subjects:null, type:"all", q:"", view:"list" }; // subjects:null = core, empty Set = all; list is the simple default view
 
-// Chunk 3 local state: ticks live only in localStorage.
+// Local state: ticks, observation dates, and parent practice live only in localStorage.
 function lsGet(key, fallback){ try { const v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); } catch { return fallback; } }
 function lsSet(key, value){ try { localStorage.setItem(key, JSON.stringify(value)); } catch {} }
+function isRecord(v){ return !!v && typeof v === "object" && !Array.isArray(v); }
+function todayStr(){
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+function shiftDate(iso, delta){
+  const [y,m,d] = iso.split("-").map(Number);
+  const dt = new Date(y, m-1, d + delta);
+  return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}-${String(dt.getDate()).padStart(2,"0")}`;
+}
+function dateFromIso(iso){ const [y,m,d] = iso.split("-").map(Number); return new Date(y, m-1, d); }
+
 let doneSet = new Set(lsGet("lt-done-v1", []));
 let cueSet = new Set(lsGet("lt-cues-v1", []));
+let doneDates = lsGet("lt-done-dates-v1", {});
+let cueDates = lsGet("lt-cue-dates-v1", {});
+if (!isRecord(doneDates)) doneDates = {};
+if (!isRecord(cueDates)) cueDates = {};
+let parentLog = lsGet("lt-parent-log-v1", {});
+if (!isRecord(parentLog)) parentLog = {};
+let lastExportAt = typeof lsGet("lt-last-export-v1", null) === "string" ? lsGet("lt-last-export-v1", null) : null;
 let currentTopicId = null;
-function todayStr(){ return new Date().toISOString().slice(0,10); }
+
 function loadParent(){
-  const p = lsGet("lt-parent-v1", null);
-  if (p && p.date === todayStr()) return {store:!!p.store, test:!!p.test, say:!!p.say};
-  return {store:false, test:false, say:false};
+  const today = todayStr();
+  // Migrate the old single-day key into the dated practice log.
+  const old = lsGet("lt-parent-v1", null);
+  if (isRecord(old) && old.date === today && !parentLog[today]) {
+    parentLog[today] = {store:!!old.store, test:!!old.test, say:!!old.say};
+  }
+  const p = parentLog[today];
+  return isRecord(p) ? {store:!!p.store, test:!!p.test, say:!!p.say} : {store:false, test:false, say:false};
 }
 let parentToday = loadParent();
-function saveTicks(){ lsSet("lt-done-v1", [...doneSet]); lsSet("lt-cues-v1", [...cueSet]); }
-function saveParent(){ lsSet("lt-parent-v1", {date: todayStr(), ...parentToday}); }
+function saveTicks(){
+  lsSet("lt-done-v1", [...doneSet]);
+  lsSet("lt-cues-v1", [...cueSet]);
+  lsSet("lt-done-dates-v1", doneDates);
+  lsSet("lt-cue-dates-v1", cueDates);
+}
+function saveParent(){
+  parentLog[todayStr()] = {...parentToday};
+  lsSet("lt-parent-log-v1", parentLog);
+}
+function dayAny(p){ return !!p && !!(p.store || p.test || p.say); }
+function practiceDayCount(log){
+  let n = 0;
+  for (const k of Object.keys(log || {})) if (/^\d{4}-\d{2}-\d{2}$/.test(k) && dayAny(log[k])) n++;
+  return n;
+}
+function practiceStreak(log){
+  const any = (iso) => dayAny(log[iso]);
+  let cursor = todayStr();
+  if (!any(cursor)) cursor = shiftDate(cursor, -1);
+  let n = 0;
+  while (any(cursor)) { n++; cursor = shiftDate(cursor, -1); }
+  return n;
+}
 
 function parseURL(){
   const p = new URLSearchParams(location.search);
@@ -270,7 +405,7 @@ function parseURL(){
   if (subj && subj !== "core" && subj !== "all"){
     state._pendingSubjectSlugs = subj.split(",").map(s=>s.trim()).filter(Boolean);
   } else if (subj === "all") { state.subjects = new Set(); }
-  void p.get("lang"); // English only in v1; parameter accepted and harmless.
+  void p.get("lang"); // Accepted for old links; English only in v1.
 }
 function effectiveSubjects(){
   if (state.subjects === null) return new Set(CORE);
@@ -278,7 +413,6 @@ function effectiveSubjects(){
 }
 function writeURL(){
   const p = new URLSearchParams();
-  p.set("lang","en");
   const eff = state.subjects;
   if (eff === null) p.set("subjects","core");
   else if (eff.size === 0) p.set("subjects","all");
@@ -317,7 +451,7 @@ function renderPills(){
   document.getElementById("subjectpills").innerHTML = html;
   const tf = document.getElementById("typefilter");
   tf.innerHTML = `<option value="all">All types</option>` + typesList.map((t)=>`<option value="${esc(t)}">${esc(t)}</option>`).join("");
-  tf.value = state.type;
+  tf.value = typesList.includes(state.type) ? state.type : "all";
   document.getElementById("searchbox").value = state.q;
   document.getElementById("viewmap").setAttribute("aria-pressed", state.view==="map");
   document.getElementById("viewlist").setAttribute("aria-pressed", state.view==="list");
@@ -343,27 +477,99 @@ function countsLine(vis){
 }
 function renderParent(){
   const el = document.getElementById("parentdate");
-  if (el) el.textContent = "Today is " + new Date().toLocaleDateString(undefined, {weekday:"long", day:"numeric", month:"long"}) + ". Yesterday’s ticks do not carry over, today, again, parent first.";
+  if (el) el.textContent = "Today is " + new Date().toLocaleDateString(undefined, {weekday:"long", day:"numeric", month:"long"}) + ".";
   for (const k of ["store","test","say"]){
     const box = document.getElementById("parent-" + k);
     if (box) box.checked = !!parentToday[k];
   }
 }
+function renderProgress(readyCount){
+  const done = [...doneSet].map(id=>byId.get(id)).filter(Boolean);
+  const stageRank = ["grammar","dialectic","rhetoric","cross-stage","untagged"];
+  const byStage = {grammar:0, dialectic:0, rhetoric:0, "cross-stage":0, untagged:0};
+  for (const t of done) byStage[stageOf(t)]++;
+  document.getElementById("stat-done").textContent = doneSet.size.toLocaleString();
+  document.getElementById("stat-cues").textContent = cueSet.size.toLocaleString();
+  document.getElementById("stat-ready").textContent = readyCount.toLocaleString();
+
+  const bar = document.getElementById("stagebar");
+  const legend = document.getElementById("stagelegend");
+  const totalDone = done.length;
+  if (totalDone > 0) {
+    bar.innerHTML = stageRank.filter(k=>byStage[k]>0).map(k=>
+      `<span class="sb-${k}" style="width:${(byStage[k]/totalDone*100).toFixed(2)}%" title="${STAGE_LABEL[k]||"Untagged"}: ${byStage[k]}"></span>`
+    ).join("");
+    bar.setAttribute("aria-label", "Ticked topics by tool work: " + stageRank.map(k=>`${STAGE_LABEL[k]||"Untagged"} ${byStage[k]}`).join(", "));
+    legend.innerHTML = stageRank.filter(k=>byStage[k]>0).map(k=>
+      `<span><span class="dot d-${k}"></span>${esc(STAGE_LABEL[k]||"Untagged")} ${byStage[k]}</span>`
+    ).join("");
+  } else {
+    bar.innerHTML = "";
+    bar.setAttribute("aria-label", "No topics ticked yet");
+    legend.innerHTML = `<span class="muted">Ticked topics will show here by tool work.</span>`;
+  }
+
+  const today = todayStr();
+  const days = [];
+  for (let i = 6; i >= 0; i--){
+    const iso = shiftDate(today, -i);
+    const p = isRecord(parentLog[iso]) ? parentLog[iso] : {};
+    days.push({iso, p});
+  }
+  const week = document.getElementById("pracweek");
+  week.innerHTML = days.map(({iso,p})=>{
+    const d = dateFromIso(iso);
+    const wd = i18nWeekday(d);
+    const title = `${iso}: ${["store","test","say"].filter(k=>p[k]).map(k=>k).join(", ") || "no practice logged"}`;
+    return `<div class="pday${iso===today ? " today" : ""}" title="${esc(title)}" aria-label="${esc(title)}">` +
+      `<b>${esc(wd)}</b><span class="pdots">` +
+      ["store","test","say"].map(k=>`<span class="pdot${p[k] ? " on" : ""}"></span>`).join("") +
+      `</span></div>`;
+  }).join("");
+  const weekDays = days.filter(d=>dayAny(d.p)).length;
+  const streak = practiceStreak(parentLog);
+  const allDays = practiceDayCount(parentLog);
+  document.getElementById("practiceline").textContent = allDays > 0
+    ? `Parent practice: ${weekDays} of the last 7 days · current streak ${streak} day${streak===1?"":"s"} · ${allDays} day${allDays===1?"":"s"} logged.`
+    : "Parent practice: no days logged yet. Tick a box after practicing today.";
+  document.getElementById("lastexport").textContent = lastExportAt
+    ? `Last export: ${new Date(lastExportAt).toLocaleString()}.`
+    : "No export yet. Export downloads a dated JSON copy you can keep or move to another browser.";
+}
+function i18nWeekday(d){
+  try { return d.toLocaleDateString(undefined, {weekday:"short"}); } catch { return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()]; }
+}
+function frontierItemHtml(x){
+  const t = byId.get(x.id);
+  const help = x.wouldHelp.length
+    ? `<span class="muted">would help: ${x.wouldHelp.slice(0,3).map((p)=>esc(byId.get(p)?.name || p)).join(", ")}${x.wouldHelp.length>3 ? "…" : ""}</span>` : "";
+  return `<li><button type="button" data-topic="${esc(t.id)}"><strong>${esc(t.name)}</strong>${chip(t)}<span class="muted">${esc(t.subject)}</span>${help}</button></li>`;
+}
 function renderFrontier(){
   const countsEl = document.getElementById("frontiercounts");
   const listEl = document.getElementById("frontierlist");
-  if (!DATA || !countsEl) return;
+  if (!DATA || !countsEl || !listEl) return;
   const ready = window.computeFrontier(DATA.topics, DATA.dependencies, doneSet, cueSet);
+  const tagged = ready.filter(x=>byId.get(x.id)?.sayers);
+  const untagged = ready.filter(x=>byId.get(x.id) && !byId.get(x.id).sayers);
+
   countsEl.textContent = `${doneSet.size} topic${doneSet.size===1?"":"s"} ticked “can do unaided” · ${cueSet.size} readiness cue${cueSet.size===1?"":"s"} observed · ${ready.length} ready for next`;
+  renderProgress(ready.length);
+
   const CAP = 200;
-  listEl.innerHTML = ready.slice(0, CAP).map((x)=>{
-    const t = byId.get(x.id);
-    const help = x.wouldHelp.length
-      ? `<span class="muted">would help: ${x.wouldHelp.slice(0,3).map((p)=>esc(byId.get(p)?.name || p)).join(", ")}${x.wouldHelp.length>3 ? "…" : ""}</span>` : "";
-    return `<li><button type="button" data-topic="${esc(t.id)}"><strong>${esc(t.name)}</strong>${chip(t)}<span class="muted">${esc(t.subject)}</span>${help}</button></li>`;
-  }).join("") || `<li style="padding:12px 14px">Nothing is ready-flagged yet. Open a topic below and tick “can do unaided” when you have seen it at home, starting points appear here first.</li>`;
+  listEl.innerHTML = tagged.slice(0, CAP).map(frontierItemHtml).join("") ||
+    `<li class="emptyrow">No tagged topics are ready yet. Open a tagged topic below, read its readiness cue, tick the hard prerequisites your child can already do unaided, and tick the cue when you have seen it at home.</li>`;
   document.getElementById("frontiermore").textContent =
-    ready.length > CAP ? `…and ${(ready.length-CAP).toLocaleString()} more ready topics, narrow them with the filters and search below, or tick more prerequisites.` : "";
+    tagged.length > CAP ? `Showing the first ${CAP} of ${tagged.length.toLocaleString()} tagged ready topics. Use the search and filters under Explore to browse individual topics.` : "";
+
+  const UCAP = 100;
+  const details = document.getElementById("startpoints");
+  details.hidden = untagged.length === 0;
+  document.getElementById("startsummary").textContent =
+    `Untagged starting points and ready topics (${untagged.length})`;
+  document.getElementById("untaggedlist").innerHTML = untagged.slice(0, UCAP).map(frontierItemHtml).join("");
+  document.getElementById("untaggedmore").textContent =
+    untagged.length > UCAP ? `Showing the first ${UCAP} of ${untagged.length.toLocaleString()} untagged ready topics. Use the search and filters under Explore to browse individual topics.` : "";
 }
 function frontierMsg(text){ const el = document.getElementById("frontiermsg"); if (el) el.textContent = text; }
 function render(){
@@ -373,13 +579,14 @@ function render(){
   document.getElementById("mapwrap").classList.toggle("hidden", state.view !== "map");
   document.getElementById("topiclist").classList.toggle("hidden", state.view !== "list");
   if (state.view === "map") renderMap(vis); else renderList(vis);
+  renderFrontier();
   writeURL();
 }
 function renderList(vis){
   const ul = document.getElementById("topiclist");
   ul.innerHTML = vis.map((t)=>
     `<li><button type="button" data-topic="${esc(t.id)}"><strong>${esc(t.name)}</strong>${chip(t)}<span class="muted">${esc(t.subject)} · ages ${t.ageRangeStart}–${t.ageRangeEnd}</span></button></li>`
-  ).join("") || `<li style="padding:12px 14px">No topics match. Try clearing the search or choosing All subjects.</li>`;
+  ).join("") || `<li class="emptyrow">No topics match. Try clearing the search or choosing All subjects.</li>`;
 }
 function renderMap(vis){
   const svg = document.getElementById("mapsvg");
@@ -409,7 +616,7 @@ function renderMap(vis){
   }
   for (const t of vis){
     const p = pos.get(t.id); const st = stageOf(t);
-    const color = {grammar:"#2e7d32",dialectic:"#1565c0",rhetoric:"#6a1b9a","cross-stage":"#ef6c00",untagged:"#8a8f8c"}[st];
+    const color = STAGE_COLOR[st];
     s += `<g class="node" data-topic="${esc(t.id)}" tabindex="0" role="button" aria-label="${esc(t.name)}">` +
       `<title>${esc(t.name)}, ${esc(t.subject)}</title>` +
       `<circle cx="${p.x}" cy="${p.y}" r="6" fill="${color}"/>` +
@@ -432,14 +639,19 @@ function openTopic(id){
   const pre = prereqOf.get(id) || [], post = dependentsOf.get(id) || [];
   const preHtml = pre.length ? `<ul>` + pre.map((d)=>{
     const p = byId.get(d.prerequisiteId);
-    return `<li><a href="#t/${esc(d.prerequisiteId)}" data-topic="${esc(d.prerequisiteId)}">${esc(p ? p.name : d.prerequisiteId)}</a>, ${d.strength === "hard" ? "<strong>needs first</strong>" : "would help"}: ${esc(d.reason||"")}</li>`;
+    const reason = String(d.reason || "").trim();
+    const state = d.strength === "hard" ? "<strong>needs first</strong>" : "would help";
+    const ticked = d.strength === "hard" && doneSet.has(d.prerequisiteId) ? " ✓" : "";
+    return `<li><a href="#t/${esc(d.prerequisiteId)}" data-topic="${esc(d.prerequisiteId)}">${esc(p ? p.name : d.prerequisiteId)}</a>, ${state}${ticked}${reason ? ": " + esc(reason) : ""}</li>`;
   }).join("") + `</ul>` : `<span class="muted">None. This is a starting point in the graph.</span>`;
   const name = (localStorage.getItem("lt-name") || "").trim();
   const prompt = String(t.assessmentPrompt || "").replaceAll("{{name}}", name || "your child");
   currentTopicId = id;
+  const doneDate = ` <span class="muted" id="doneobsdate">${doneDates[id] ? `(ticked ${esc(doneDates[id])})` : ""}</span>`;
+  const cueDate = ` <span class="muted" id="cueobsdate">${cueDates[id] ? `(observed ${esc(cueDates[id])})` : ""}</span>`;
   const tickHtml =
-    `<p><label><input type="checkbox" id="tickdone" ${doneSet.has(id) ? "checked" : ""}> <strong>I have seen my child do this unaided at home</strong> <span class="muted">(observed unaided, ideally once on new material, the only mastery this site claims)</span></label></p>` +
-    (s ? `<p><label><input type="checkbox" id="tickcue" ${cueSet.has(id) ? "checked" : ""}> <strong>Readiness cue observed at home</strong> <span class="muted">(this gates “Ready for next”)</span></label></p>`
+    `<p><label><input type="checkbox" id="tickdone" ${doneSet.has(id) ? "checked" : ""}> <strong>I have seen my child do this unaided at home</strong>${doneDate} <span class="muted">(observed unaided, ideally once on new material, the only mastery this site claims)</span></label></p>` +
+    (s ? `<p><label><input type="checkbox" id="tickcue" ${cueSet.has(id) ? "checked" : ""}> <strong>Readiness cue observed at home</strong>${cueDate} <span class="muted">(this gates “Ready for next”)</span></label></p>`
        : `<p class="muted">No readiness-cue gate, this topic is untagged yet.</p>`);
   const panel = document.getElementById("panel");
   panel.innerHTML =
@@ -450,9 +662,12 @@ function openTopic(id){
     (s && s.parent_prep ? `<p class="prep"><strong>Parent prep first:</strong> ${esc(s.parent_prep)}</p>` : "") +
     tickHtml +
     `<dl><dt>Description</dt><dd>${esc(t.description||"No description.")}</dd>` +
-    `<dt>Ages</dt><dd>${esc(s ? SAYERS_BAND[s.sayers_stage] : "No Sayers tag yet for this topic")} · Marble (secondary): ages ${t.ageRangeStart}–${t.ageRangeEnd}. If the Sayers band and Marble disagree, Sayers governs placement and the readiness cue confirms the transition.</dd>` +
+    `<dt>Ages</dt><dd><strong>Marble topic ages: ${esc(t.ageRangeStart)}–${esc(t.ageRangeEnd)}</strong> (the topic’s own). ` +
+      (s ? `${esc(SAYERS_SKETCH[s.sayers_stage] || "")}. That is her sketch, not a placement rule; the readiness cue and your child decide.`
+         : `No tool tag yet, so no Sayers sketch applies. Your child’s readiness, not the age, decides when a tool move fits.`) +
+    `</dd>` +
     `<dt>Evidence to watch for</dt><dd><ul>${(t.evidence||[]).map(e=>`<li>${esc(e)}</li>`).join("")}</ul></dd></dl>` +
-    `<p><label for="childname"><strong>Child’s first name</strong> (stays in this browser):</label> ` +
+    `<p><label for="childname"><strong>Child’s first name</strong> (stays in this browser, never exported):</label> ` +
     `<input type="text" id="childname" value="${esc(name)}" autocomplete="off"></p>` +
     `<p><strong>Ask:</strong> ${esc(prompt)}</p>` +
     `<h4>Needs first</h4>${preHtml}` +
@@ -466,13 +681,17 @@ function openTopic(id){
     if (ask && t2) ask.innerHTML = "<strong>Ask:</strong> " + esc(String(t2.assessmentPrompt||"").replaceAll("{{name}}", ev.target.value.trim() || "your child"));
   });
   document.getElementById("tickdone").addEventListener("change", (ev)=>{
-    if (ev.target.checked) doneSet.add(id); else doneSet.delete(id);
+    if (ev.target.checked) { doneSet.add(id); if (!doneDates[id]) doneDates[id] = todayStr(); }
+    else { doneSet.delete(id); delete doneDates[id]; }
     saveTicks(); renderFrontier();
+    document.getElementById("doneobsdate").textContent = doneDates[id] ? `(ticked ${doneDates[id]})` : "";
   });
   const cueBox = document.getElementById("tickcue");
   if (cueBox) cueBox.addEventListener("change", (ev)=>{
-    if (ev.target.checked) cueSet.add(id); else cueSet.delete(id);
+    if (ev.target.checked) { cueSet.add(id); if (!cueDates[id]) cueDates[id] = todayStr(); }
+    else { cueSet.delete(id); delete cueDates[id]; }
     saveTicks(); renderFrontier();
+    document.getElementById("cueobsdate").textContent = cueDates[id] ? `(observed ${cueDates[id]})` : "";
   });
   document.getElementById("closepanel").addEventListener("click", ()=>{
     currentTopicId = null;
@@ -503,6 +722,7 @@ function init(data){
     if (t.type && !typesList.includes(t.type)) typesList.push(t.type);
   }
   typesList.sort();
+  if (state.type !== "all" && !typesList.includes(state.type)) state.type = "all";
   if (state._pendingSubjectSlugs){
     const names = state._pendingSubjectSlugs.map((s)=>subjectBySlug.get(s)).filter(Boolean);
     state.subjects = new Set(names);
@@ -517,7 +737,6 @@ function init(data){
   computeDepths();
   render();
   renderParent();
-  renderFrontier();
   const m = location.hash.match(/^#t\/(.+)$/);
   if (m) openTopic(decodeURIComponent(m[1]));
 }
@@ -560,43 +779,102 @@ document.addEventListener("keydown", (ev)=>{
 });
 for (const k of ["store","test","say"]){
   document.getElementById("parent-" + k).addEventListener("change", (ev)=>{
-    parentToday[k] = ev.target.checked; saveParent();
+    parentToday[k] = ev.target.checked; saveParent(); renderFrontier();
   });
 }
+function sanitizeIdSet(value){
+  if (Array.isArray(value)) return new Set(value.filter((x)=>typeof x === "string"));
+  if (isRecord(value)) return new Set(Object.keys(value).filter((k)=>value[k]));
+  return new Set();
+}
+function sanitizeDates(value, allowedIds){
+  const out = {};
+  if (!isRecord(value)) return out;
+  for (const [id, date] of Object.entries(value)) {
+    if (allowedIds.has(id) && typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date)) out[id] = date;
+  }
+  return out;
+}
+function sanitizePracticeLog(value){
+  const out = {};
+  if (!isRecord(value)) return out;
+  for (const [date, p] of Object.entries(value)) {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date) && isRecord(p)) {
+      out[date] = {store:!!p.store, test:!!p.test, say:!!p.say};
+    }
+  }
+  return out;
+}
 document.getElementById("exportbtn").addEventListener("click", ()=>{
-  const data = { app:"lost-tools-taxonomy", version:1, exportedAt:new Date().toISOString(),
-    done:[...doneSet], cues:[...cueSet], parentToday:{date:todayStr(), ...parentToday} };
+  const dated = (set, dates) => {
+    const out = {};
+    [...set].sort().forEach(id => { if (dates[id]) out[id] = dates[id]; });
+    return out;
+  };
+  const log = {};
+  const practiceKeys = Object.keys(parentLog).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).sort();
+  const doneByStage = {grammar:0, dialectic:0, rhetoric:0, "cross-stage":0, untagged:0};
+  for (const id of doneSet) { const t = byId.get(id); if (t) doneByStage[stageOf(t)]++; }
+  for (const k of practiceKeys) {
+    const p = parentLog[k];
+    if (isRecord(p)) log[k] = {store:!!p.store, test:!!p.test, say:!!p.say};
+  }
+  const practiceDays = practiceDayCount(log);
+  const data = {
+    app:"lost-tools-taxonomy", version:2, exportedAt:new Date().toISOString(),
+    upstreamCommit: DATA?.meta?.upstreamCommit ?? null,
+    summary:{ done:doneSet.size, cues:cueSet.size, doneByStage, parentPracticeDays:practiceDays },
+    done:[...doneSet].sort(), cues:[...cueSet].sort(),
+    doneDates: dated(doneSet, doneDates), cueDates: dated(cueSet, cueDates),
+    parentPractice: log
+  };
   const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob); a.download = "lost-tools-progress.json"; a.click();
-  URL.revokeObjectURL(a.href);
-  frontierMsg(`Exported ${doneSet.size} unaided tick(s) and ${cueSet.size} cue tick(s) to lost-tools-progress.json, your copy, in this browser only until you download it.`);
+  a.href = url; a.download = `lost-tools-progress-${todayStr()}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 1000);
+  lastExportAt = new Date().toISOString();
+  lsSet("lt-last-export-v1", lastExportAt);
+  renderFrontier();
+  frontierMsg(`Exported ${doneSet.size} unaided tick(s), ${cueSet.size} cue tick(s), and ${practiceDays} parent-practice day(s) to ${a.download}. The child’s name is not included.`);
 });
 document.getElementById("importfile").addEventListener("change", async (ev)=>{
   const file = ev.target.files[0]; if (!file) return;
   try {
     const data = JSON.parse(await file.text());
-    const toIds = (v) => Array.isArray(v) ? v : (v && typeof v === "object" ? Object.keys(v).filter((k)=>v[k]) : []);
-    const rawDone = toIds(data.done), rawCues = toIds(data.cues);
-    const known = (arr) => arr.filter((id)=>typeof id === "string" && byId.has(id));
-    const nd = new Set(known(rawDone)), nc = new Set(known(rawCues));
-    if (!confirm(`Import ${nd.size} unaided tick(s) and ${nc.size} cue tick(s) from this file, replacing what is in this browser?`)) { ev.target.value=""; return; }
-    doneSet = nd; cueSet = nc; saveTicks();
-    if (data.parentToday && typeof data.parentToday === "object"){
-      parentToday = {store:!!data.parentToday.store, test:!!data.parentToday.test, say:!!data.parentToday.say};
-      saveParent(); renderParent();
+    if (!isRecord(data)) throw new Error("not an object");
+    const rawDone = Array.isArray(data.done) ? data.done : (isRecord(data.done) ? Object.keys(data.done).filter(k=>data.done[k]) : []);
+    const rawCues = Array.isArray(data.cues) ? data.cues : (isRecord(data.cues) ? Object.keys(data.cues).filter(k=>data.cues[k]) : []);
+    const nd = new Set(rawDone.filter((id)=>typeof id === "string" && byId.has(id)));
+    const nc = new Set(rawCues.filter((id)=>typeof id === "string" && byId.has(id)));
+    const ndDates = sanitizeDates(data.doneDates, nd);
+    const ncDates = sanitizeDates(data.cueDates, nc);
+    for (const id of nd) if (!ndDates[id]) ndDates[id] = todayStr();
+    for (const id of nc) if (!ncDates[id]) ncDates[id] = todayStr();
+    const nlog = sanitizePracticeLog(data.parentPractice);
+    if (isRecord(data.parentToday) && data.parentToday.date === todayStr() && !nlog[todayStr()]) {
+      nlog[todayStr()] = {store:!!data.parentToday.store, test:!!data.parentToday.test, say:!!data.parentToday.say};
     }
-    renderFrontier();
+    const skipped = (rawDone.length - nd.size) + (rawCues.length - nc.size);
+    const practiceDays = practiceDayCount(nlog);
+    if (!confirm(`Import ${nd.size} unaided tick(s), ${nc.size} cue tick(s), and ${practiceDays} parent-practice day(s) from this file, replacing what is in this browser?`)) { ev.target.value=""; return; }
+    doneSet = nd; cueSet = nc; doneDates = ndDates; cueDates = ncDates; parentLog = nlog;
+    const todayP = parentLog[todayStr()];
+    parentToday = isRecord(todayP) ? {store:!!todayP.store, test:!!todayP.test, say:!!todayP.say} : {store:false, test:false, say:false};
+    saveTicks(); lsSet("lt-parent-log-v1", parentLog);
+    renderParent(); renderFrontier();
     if (currentTopicId && !document.getElementById("panel").classList.contains("hidden")) openTopic(currentTopicId);
-    frontierMsg(`Imported ${nd.size} tick(s) and ${nc.size} cue(s). ${rawDone.length-nd.size + rawCues.length-nc.size || ""}${(rawDone.length-nd.size + rawCues.length-nc.size) ? " unknown topic ID(s) were skipped." : ""}`);
+    frontierMsg(`Imported ${nd.size} tick(s), ${nc.size} cue(s), and ${practiceDays} practice day(s).${skipped ? ` ${skipped} unknown topic ID(s) were skipped.` : ""}`);
   } catch { frontierMsg("That file could not be read as lost-tools progress JSON. Nothing was changed."); }
   ev.target.value = "";
 });
 document.getElementById("clearbtn").addEventListener("click", ()=>{
-  if (!confirm("Clear ALL ticks, cue ticks, today’s parent practice and the child’s name from this browser? This cannot be undone, export first if you want a copy.")) return;
-  doneSet = new Set(); cueSet = new Set(); parentToday = {store:false,test:false,say:false};
-  for (const k of ["lt-done-v1","lt-cues-v1","lt-parent-v1","lt-name"]) { try { localStorage.removeItem(k); } catch {} }
-  saveTicks(); saveParent(); renderParent(); renderFrontier();
+  if (!confirm("Clear ALL ticks, cue observations, dates, parent practice history, last-export date, and the child’s name from this browser? This cannot be undone, export first if you want a copy.")) return;
+  doneSet = new Set(); cueSet = new Set(); doneDates = {}; cueDates = {}; parentLog = {}; lastExportAt = null;
+  parentToday = {store:false,test:false,say:false};
+  for (const k of ["lt-done-v1","lt-cues-v1","lt-done-dates-v1","lt-cue-dates-v1","lt-parent-v1","lt-parent-log-v1","lt-last-export-v1","lt-name"]) { try { localStorage.removeItem(k); } catch {} }
+  saveTicks(); renderParent(); renderFrontier();
   if (currentTopicId && !document.getElementById("panel").classList.contains("hidden")) openTopic(currentTopicId);
   frontierMsg("Cleared. This browser now holds no ticks, cues, parent practice, or name.");
 });
@@ -614,11 +892,20 @@ window.addEventListener("hashchange", ()=>{
   else if (location.hash === "#map") document.getElementById("panel")?.classList.add("hidden");
 });
 
+function showLoadError(msg){
+  const el = document.getElementById("loaderror");
+  el.innerHTML = msg;
+  el.classList.remove("hidden");
+  document.getElementById("counts").textContent = "";
+}
 parseURL();
 fetch("data/site-payload.json")
-  .then((r)=>{ if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(init)
-  .catch(()=>{ document.getElementById("loaderror").classList.remove("hidden"); document.getElementById("counts").textContent=""; });
+  .then((r)=>{ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then((data)=>{
+    try { init(data); }
+    catch (err) { showLoadError("The data loaded but the page could not start: " + esc(err.message)); }
+  })
+  .catch(()=>{ showLoadError("Could not load <code>data/site-payload.json</code>. Serve this folder over HTTP (for example <code>python3 -m http.server</code>); opening the file directly will not fetch the data."); });
 </script>
 </body>
 </html>

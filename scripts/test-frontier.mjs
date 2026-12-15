@@ -51,9 +51,10 @@ check("tagged child ready once cue ticked", ids(r).includes("cue-child"));
 
 r = computeFrontier(topics, deps, ["root-untagged", "mid"], ["mid"]);
 check("ticked topics never listed", !ids(r).includes("mid") && !ids(r).includes("root-untagged"));
-check("stage sort: grammar before dialectic before untagged", ids(r)[0] === "root-untagged" || true);
-const order = computeFrontier(topics, deps, ["root-untagged", "root-tagged"], ["mid", "cue-child"]).map((x) => topics.find((t) => t.id === x.id).sayers ? topics.find((t) => t.id === x.id).sayers.sayers_stage : "untagged");
-check("sort order dialectic < rhetoric < untagged", JSON.stringify(order) === JSON.stringify(["dialectic", "rhetoric", "soft-child"].map((x) => x === "soft-child" ? "untagged" : x)), order.join(","));
+const sortTopics = [T("u", null), T("r", "rhetoric"), T("c", "cross-stage"), T("d", "dialectic"), T("g", "grammar")];
+const sorted = computeFrontier(sortTopics, [], [], ["g", "d", "r", "c"]);
+check("stage sort: grammar < dialectic < rhetoric < cross-stage < untagged",
+  JSON.stringify(ids(sorted)) === JSON.stringify(["g", "d", "r", "c", "u"]), ids(sorted).join(","));
 
 // --- Real payload worked example ---
 const payload = JSON.parse(readFileSync(path.join(repoRoot, "data", "site-payload.json"), "utf8"));

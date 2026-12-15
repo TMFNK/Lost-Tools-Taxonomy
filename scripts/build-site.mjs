@@ -14,11 +14,11 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { stageCounts, validateOverlay } from "./validate-overlay.mjs";
 
-const PINNED_COMMIT = "d0e68328407b5c60a45f1e40bc0ef3a4e601284e";
-const UPSTREAM_URL = "https://github.com/withmarbleapp/os-taxonomy";
+export const PINNED_COMMIT = "d0e68328407b5c60a45f1e40bc0ef3a4e601284e";
+export const UPSTREAM_URL = "https://github.com/withmarbleapp/os-taxonomy";
 const TOPIC_FIELDS = [
   "id", "name", "description", "type", "subject", "domain",
   "ageRangeStart", "ageRangeEnd", "evidence", "assessmentPrompt",
@@ -134,7 +134,7 @@ function main() {
   };
 
   mkdirSync(path.dirname(outPath), { recursive: true });
-  writeFileSync(outPath, JSON.stringify(payload, null, 2) + "\n");
+  writeFileSync(outPath, JSON.stringify(payload) + "\n");
   const bytes = readFileSync(outPath).length;
   console.log(
     `OK — wrote ${path.relative(repoRoot, outPath)} (${(bytes / 1024 / 1024).toFixed(2)} MB): ` +
@@ -145,4 +145,6 @@ function main() {
   );
 }
 
-main();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main();
+}

@@ -7,7 +7,7 @@
 | Upstream repo | https://github.com/withmarbleapp/os-taxonomy |
 | Pinned commit | `d0e68328407b5c60a45f1e40bc0ef3a4e601284e` |
 | Commit title/date | "Wave 5 polish: cross-domain deduplication & zero backwards hard edges (#183)", 2026-11-30 |
-| Clone used for Chunk 1 | `../os-taxonomy` beside this repo (path passed to the scripts) |
+| Default local clone | `../os-taxonomy` beside this repo (created/fetched by `scripts/fetch-upstream.mjs`) |
 | Manifest generatedAt | 2026-11-02T21:58:14.606Z |
 | Topics / dependencies | 1,810 / 3,796 (2,162 hard, 1,634 soft) |
 
@@ -75,21 +75,39 @@ licences above.
 ## Build and validate
 
 ```
+npm run fetch-upstream   # clone/fetch ../os-taxonomy at the pinned commit
+npm run validate         # overlay IDs and fields
+npm test                 # frontier unit tests
+npm run build            # rebuild committed data/site-payload.json
+npm run check            # validate + tests + payload-drift check (CI runs this)
+```
+
+The underlying node scripts are stdlib only:
+
+```
+node scripts/fetch-upstream.mjs [targetDir]
 node scripts/validate-overlay.mjs [upstreamDir] [overlayPath]
+node scripts/test-frontier.mjs
+node scripts/check-payload.mjs [upstreamDir]
 node scripts/build-site.mjs [upstreamDir] [--overlay=path] [--out=path] [--no-pin-check]
 ```
 
-Both scripts are Node stdlib only. Defaults resolve the upstream clone as
-`../os-taxonomy` beside this repo. The build writes `dist/site-payload.json`
-(gitignored) and fails on: checksum/count mismatch, wrong upstream HEAD,
-unknown overlay ID, invalid stage/tool/status, duplicate overlay ID,
-dialectic tag without `parent_prep`, or a dependency referencing a missing
-topic. Untagged topics ship with `"sayers": null` (rendered "not tagged yet").
+Defaults resolve the upstream clone as `../os-taxonomy` beside this repo.
+`npm run build` writes the compact committed `data/site-payload.json`; the
+script default writes `dist/site-payload.json` (gitignored). The build fails
+on: checksum/count mismatch, wrong upstream HEAD, unknown overlay ID, invalid
+stage/tool/status, duplicate overlay ID, dialectic tag without `parent_prep`,
+or a dependency referencing a missing topic. `scripts/check-payload.mjs`
+rebuilds to a temp file and fails if the committed payload has drifted.
+GitHub Actions runs the same check on push and pull request. Untagged topics
+ship with `"sayers": null` (rendered "not tagged yet").
 
 ## Bumping the pin (future)
 
 1. Check out the new commit in the upstream clone; run `node scripts/validate.mjs`.
 2. Update the commit, counts and SHA-256 table above.
 3. Update `PINNED_COMMIT` in `scripts/build-site.mjs`.
-4. Run `node scripts/validate-overlay.mjs` — retired upstream IDs are flagged
-   by ID, never silently dropped; retag or remove them deliberately.
+4. Run `npm run validate` — retired upstream IDs are flagged by ID, never
+   silently dropped; retag or remove them deliberately.
+5. Run `npm run build` to regenerate `data/site-payload.json`, then
+   `npm run check` and commit both the overlay and payload changes.
