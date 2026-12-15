@@ -1,33 +1,72 @@
 # Lost Tools Taxonomy
 
-Dorothy Sayers argued in 1947 that schools teach subjects but fail to teach
-*how to learn*: "the sole true end of education is simply this: to teach men
-how to learn for themselves." Her three tools — store (Grammar), test
-(Dialectic), say (Rhetoric) — are not subjects but *methods of dealing with
-any subject*, forged first, in that order, on whatever material comes handy.
-This project puts those tools on top of the open Marble Skill Taxonomy graph
-as a colour, filter and readiness lens, without changing one Marble topic,
-ID or edge. Marble supplies material and prerequisite order; the overlay
-records the *tool work practised* on that material. Success is not subject
-coverage — it is a child tackling a new subject unaided. See
-[`docs/SAYERS-ALIGNMENT.md`](docs/SAYERS-ALIGNMENT.md).
+A homeschool learning framework built on Dorothy Sayers' essay "The Lost
+Tools of Learning" (Oxford, 1947). It places her three tools of learning over
+the open Marble Skill Taxonomy graph, so a parent can see what tool work a
+child is ready to practise on any topic next, and what readiness looks like
+at the kitchen table.
 
-A homeschool resource: the parent/educator is the teacher, and parents do
-the tool exercises first, daily — that is a prerequisite, not an enhancement.
-Latin and/or Greek, and Classical Chinese for the ancient texts behind Asian
-civilisations, form the classical language spine: the store-tool material
-the child will one day read unaided (see
-[`docs/LANGUAGE-SPINE.md`](docs/LANGUAGE-SPINE.md)).
+Live site: https://tmfnk.github.io/Lost-Tools-Taxonomy/
 
-**Status: Chunk 4 complete — site polished (accessibility pass, screenshots)
-and acceptance-checked; 227 tags drafted (all META + LANGUAGE topics),
-awaiting home review before any flips to `reviewed`.** Ready-for-next
-frontier with local ticks, export/import/clear (`frontier.js`, unit-tested
-in `scripts/test-frontier.mjs`). Stage placement
-follows Sayers' stated age bands (Grammar from the earliest chanting years,
-formal sketch ≈9–11; Dialectic ≈12–14; Rhetoric from ≈14), confirmed by
-readiness cues; Marble ages are secondary. Live site via GitHub Pages from
-this repo's root: https://tmfnk.github.io/Lost-Tools-Taxonomy/
+## About
+
+Sayers' complaint in 1947 was simple. Schools teach subjects. They rarely
+teach children how to learn, how to test an argument, or how to say what they
+think clearly. A pupil can memorise enough for one subject and still be stuck
+when the next subject arrives, because nobody taught the method that carried
+him through the first one.
+
+This project takes the opposite order. It starts with the tools. First a
+child stores knowledge accurately. Then he learns to test it: define terms,
+check statements, spot the bad argument. Then he learns to say it out loud to
+a real listener and defend it under questioning. Marble topics supply the
+material for that practice. They are never edited, renamed, or reordered.
+
+The parent teaches at home, and the parent goes first. Daily practice by the
+parent is a prerequisite in this project, not an optional extra. Sayers put
+it plainly: teachers must have done the discipline themselves before they set
+it for anybody else.
+
+## Description
+
+The site works from a small overlay file, `data/sayers-overlay.json`, joined
+to a slim copy of the Marble graph at build time. Each tagged topic records
+the tool work practised on that material, a readiness cue a parent can
+actually observe, a one-line reason tied to the topic's own evidence, and
+parent preparation for the harder tags. Untagged topics say so. Nothing is
+guessed.
+
+| Stage | Tool | Child in Sayers' essay | Ages Sayers mentions |
+| --- | --- | --- | --- |
+| Grammar | store | Poll-parrot, happy to recite and resisting "why" | From the earliest chanting years; formal sketch about 9 to 11 |
+| Dialectic | test | Pert, arguing back and asking how you know | About 12 to 14 |
+| Rhetoric | say | Poetic, wanting a hearing and revising for effect | From about 14 |
+
+Stage placement follows those bands, confirmed by the readiness signs Sayers
+names. Marble's own age ranges stay on each panel as secondary information.
+Ages are Sayers' sketch, not a timetable to obey.
+
+What the site does:
+
+- Browse all 1,810 Marble topics by tool, subject, type, or search, in a list
+  or on a simple map. Colour means tool work, never subject worth.
+- Open any topic to see its description, evidence to watch for, an assessment
+  question, what must come first, and what it unlocks next.
+- Tick topics your child can do unaided at home, plus the readiness cue where
+  one exists. Topics whose hard prerequisites are ticked, with the cue
+  observed, appear under "Ready for next". Soft prerequisites are shown as
+  "would help" and never block anything.
+- Follow the symptoms checklist. If a child cannot define terms, the test
+  tool needs work. If he cannot hold a listener, the say habit needs work.
+  Sayers herself listed symptoms before syllabuses.
+- Work from the classical language spine: Latin and/or Greek, and Classical
+  Chinese for the ancient texts behind Asian civilisations. Marble contains
+  no such language topics, so the spine is parallel material for the store
+  tool, with the parent learning each day's material first.
+
+Ticks, cues, and the child's name stay in the browser's local storage. Export
+downloads a copy as JSON. Import reads one back. Clear removes everything.
+There are no accounts and no server copy of anything.
 
 ## Screenshots
 
@@ -35,54 +74,71 @@ this repo's root: https://tmfnk.github.io/Lost-Tools-Taxonomy/
 
 ![Topic panel: readiness cue gate, parent prep, ticks](screenshots/topic-panel.png)
 
-## How the overlay works
+## Status
 
-- [`data/sayers-overlay.json`](data/sayers-overlay.json) is our only added
-  data: one entry per `mt_` ID naming the tool work practised on that
-  material — stage, tool, a parent-visible readiness cue, a one-line reason,
-  and `parent_prep` (Sayers: the teacher does the discipline first). A cue
-  counts only when the child does the operation unaided, ideally once on new
-  material. New tags are `draft` until a human flips them to `reviewed`.
-  Tags are justified per topic, never by subject or type alone.
-- Tags cover all 141 META topics (tool work by definition) and all 85
-  LANGUAGE topics (terminology/notation stock), each classified by the
-  dominant operation in its own evidence — 227 draft tags in total. The
-  remaining 1,583 topics are deliberately untagged until evidence-based
-  tagging reaches them; untagged renders as untagged — never guessed.
-- [`scripts/build-site.mjs`](scripts/build-site.mjs) joins a slim copy of the
-  pinned upstream topics/dependencies to the overlay by ID.
-
-## Upstream pin and licences
-
-Pinned to `withmarbleapp/os-taxonomy` commit
-`d0e68328407b5c60a45f1e40bc0ef3a4e601284e` (1,810 topics, 3,796
-dependencies). Details, checksums and exclusions: [`docs/UPSTREAM.md`](docs/UPSTREAM.md).
-
-Marble Skill Taxonomy (v1) · © Generative Spark, Inc. (Marble) ·
-https://withmarble.com · licensed under ODbL 1.0 (database) and CC BY-SA 4.0
-(content). Our code and overlay: GNU AGPL v3.0. See `LICENSE`,
-`LICENSE-CONTENT`, `LICENSE-CODE`.
+All four build chunks are live. The overlay carries 227 draft tags covering
+every META and LANGUAGE topic (87 grammar, 128 dialectic, 12 rhetoric). The
+remaining 1,583 topics are deliberately untagged until tagging reaches them
+on the same evidence-first rule. Draft means draft: a tag flips to reviewed
+only after a parent has actually seen the cue at home.
 
 ## Run locally
+
+You need Node.js and a clone of the upstream taxonomy at the pinned commit
+(see "Data pin" below).
 
 ```
 node scripts/validate-overlay.mjs ../os-taxonomy
 node scripts/build-site.mjs ../os-taxonomy --out=data/site-payload.json
-node scripts/test-frontier.mjs   # unit tests for the ready-next computation
-python3 -m http.server   # then open http://localhost:8000 — file:// will not fetch the payload
+node scripts/test-frontier.mjs
+python3 -m http.server   # then open http://localhost:8000
 ```
 
-Design reasoning: [`docs/SAYERS-ALIGNMENT.md`](docs/SAYERS-ALIGNMENT.md)
-(tenets + audit), [`docs/LANGUAGE-SPINE.md`](docs/LANGUAGE-SPINE.md)
-(Latin/Greek/Classical Chinese + parent prerequisite),
-[`docs/PROOF-AND-ITERATION.md`](docs/PROOF-AND-ITERATION.md) (what would
-count as the tools transferring, and how tags iterate). Marble version bumps
-are maintenance only — see the pin-bump checklist in
-[`docs/UPSTREAM.md`](docs/UPSTREAM.md).
+Open the site over HTTP, not as a local file. The page fetches its data file,
+and browsers will not allow that from `file://`.
 
-## What this deliberately does not do
+## Data pin and licences
 
-No accounts, no backend, no child data leaving the browser, no live AI, and
-the upstream taxonomy is never edited. Mastery ticks (in the later website
-chunks) mean "observed unaided at home", stored only in local browser
-storage, with export/import/clear.
+The payload is built from `withmarbleapp/os-taxonomy` at commit
+`d0e68328407b5c60a45f1e40bc0ef3a4e601284e` (1,810 topics, 3,796 dependencies).
+Checksums, slim field lists, exclusions, and the pin-bump checklist are in
+[`docs/UPSTREAM.md`](docs/UPSTREAM.md). Upstream is read only. The build fails
+loudly if checksums drift, if the clone is not at the pinned commit, or if an
+overlay ID stops existing.
+
+Marble Skill Taxonomy (v1) · © Generative Spark, Inc. (Marble) · https://withmarble.com · licensed under ODbL 1.0 (database) and CC BY-SA 4.0 (content).
+
+| Part | Licence | File |
+| --- | --- | --- |
+| Database (slim topics and dependencies) | ODbL 1.0 | `LICENSE` |
+| Marble-authored text | CC BY-SA 4.0 | `LICENSE-CONTENT` |
+| Our code and overlay | GNU AGPL v3.0 | `LICENSE-CODE` |
+
+No curriculum standards text is shipped. Those files carry third-party
+licences of their own, and this project does not need them.
+
+## Project documents
+
+Longer reasoning lives in `docs/`, not in this README.
+
+- [`docs/SAYERS-ALIGNMENT.md`](docs/SAYERS-ALIGNMENT.md) records the tenets of
+  the 1947 essay, page by page, and how each one shaped the design.
+- [`docs/LANGUAGE-SPINE.md`](docs/LANGUAGE-SPINE.md) covers Latin, Greek, and
+  Classical Chinese, including how the three languages honestly differ and
+  how the parent prerequisite works in practice.
+- [`docs/PROOF-AND-ITERATION.md`](docs/PROOF-AND-ITERATION.md) states what the
+  project is trying to prove (transfer to new subjects, unaided) and how tags
+  get reviewed and improved from home observation.
+- [`docs/UPSTREAM.md`](docs/UPSTREAM.md) is the data pin, checksum, and licence
+  record.
+
+## What this project does not do
+
+- No accounts, no backend, no analytics, and no child data leaves the browser.
+- No live AI. The site is static HTML, CSS, and JavaScript.
+- No editing of Marble topics, IDs, or edges, and no invented topic IDs.
+- No subject coverage scores, rankings, or "behind" labels. A topic that is
+  not ready yet is simply not ready yet.
+- No claims that draft tags are reviewed, that Sayers' percentage estimates
+  are measured facts, or that any body endorses this project. Her guesses stay
+  in her voice, in the design documents.
