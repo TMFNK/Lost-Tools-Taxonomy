@@ -53,8 +53,13 @@
   #topiclist button{font:inherit;width:100%;text-align:left;background:none;border:none;padding:9px 14px;cursor:pointer;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
   #topiclist button:hover{background:#faf6ec}
   .chip{font-size:.78rem;font-weight:bold;color:#fff;border-radius:999px;padding:2px 9px;white-space:nowrap}
-  .chip.st-grammar{background:var(--grammar)} .chip.st-dialectic{background:var(--dialectic)}
-  .chip.st-rhetoric{background:var(--rhetoric)} .chip.st-cross-stage{background:var(--cross)} .chip.st-untagged{background:var(--untagged)}
+  .chip.st-grammar{background:#1b5e20} .chip.st-dialectic{background:#1565c0}
+  .chip.st-rhetoric{background:#6a1b9a} .chip.st-cross-stage{background:#8f4400} .chip.st-untagged{background:#d5dad7;color:#26302b}
+  #mapsvg .node:focus{outline:none}
+  #mapsvg .node:focus circle{stroke:#111111;stroke-width:3}
+  .skip{position:fixed;left:-9999px;top:8px;z-index:20;background:#fff;border:2px solid var(--ink);border-radius:6px;padding:8px 12px;color:var(--ink)}
+  .skip:focus{left:8px}
+  @media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto!important} }
   .muted{color:#5c625f;font-size:.92rem}
   #frontierlist{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
   #frontierlist li{border-top:1px solid #eee}
@@ -82,13 +87,14 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#explorer">Skip to topics</a>
 <main>
   <p class="eyebrow">A homeschool learning framework · Sayers, “The Lost Tools of Learning” (1947)</p>
   <h1>Lost Tools Taxonomy</h1>
-  <p class="lede">“The sole true end of education is simply this: <em>to teach men how to learn for themselves</em>.”
-  Schools teach subjects and forget the <strong>tools</strong used to learn them. This page puts Sayers’ three tools —
-  <strong>store, test, say</strong> — over the Marble topic graph, so a parent can see what work a child is ready
-  to practise on any material next. Subjects are the material; <strong>the tools are the point</strong>.</p>
+  <p class="lede">“The sole true end of education is simply this: to teach men how to learn for themselves.”
+  Schools teach subjects and forget the tools used to learn them. This page puts Sayers’ three tools —
+  store, test, say — over the Marble topic graph, so a parent can see what work a child is ready
+  to practise on any material next. Subjects are the material; the tools are the point.</p>
 
   <div class="cards" id="toolcards">
     <button class="card st-grammar" data-stage-jump="grammar" type="button">
@@ -180,8 +186,8 @@
         <label for="searchbox">Search:</label>
         <input type="search" id="searchbox" placeholder="names or descriptions…">
         <span>
-          <button type="button" class="pill" id="viewmap" aria-pressed="true">Map</button>
-          <button type="button" class="pill" id="viewlist" aria-pressed="false">List</button>
+          <button type="button" class="pill" id="viewmap" aria-pressed="false">Map</button>
+          <button type="button" class="pill" id="viewlist" aria-pressed="true">List</button>
         </span>
       </div>
     </div>
@@ -197,10 +203,10 @@
     <p id="counts" class="muted">Loading topics…</p>
     <p id="loaderror" class="hidden">Could not load <code>data/site-payload.json</code>. Serve this folder over HTTP (for example <code>python3 -m http.server</code>) — opening the file directly will not fetch the data.</p>
 
-    <div id="mapwrap"><svg id="mapsvg" role="img" aria-label="Topic map coloured by tool stage"></svg></div>
-    <ul id="topiclist" class="hidden"></ul>
+    <div id="mapwrap" class="hidden"><svg id="mapsvg" role="group" aria-label="Topic map coloured by tool stage. Use the list view for a text alternative."></svg></div>
+    <ul id="topiclist"></ul>
 
-    <section id="panel" class="panel hidden" aria-live="polite"></section>
+    <section id="panel" class="panel hidden" aria-live="polite" tabindex="-1"></section>
   </section>
 
   <footer>
@@ -231,10 +237,12 @@ const SAYERS_BAND = {
 };
 const slugify = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const scrollBehavior = () => REDUCED_MOTION ? "auto" : "smooth";
 
 let DATA=null, byId=new Map(), prereqOf=new Map(), dependentsOf=new Map(), depthOf=new Map();
 let subjectBySlug=new Map(), subjectsCount=new Map(), typesList=[];
-const state = { stage:"all", subjects:null, type:"all", q:"", view:"map" }; // subjects:null = core, empty Set = all
+const state = { stage:"all", subjects:null, type:"all", q:"", view:"list" }; // subjects:null = core, empty Set = all; list is the simple default view
 
 // Chunk 3 local state: ticks live only in localStorage.
 function lsGet(key, fallback){ try { const v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); } catch { return fallback; } }
@@ -257,6 +265,7 @@ function parseURL(){
   const stage = p.get("stage"); if (STAGES.some(([k])=>k===stage)) state.stage = stage;
   const type = p.get("type"); if (type) state.type = type;
   const q = p.get("q"); if (q) state.q = q;
+  const view = p.get("view"); if (view === "map" || view === "list") state.view = view;
   const subj = p.get("subjects");
   if (subj && subj !== "core" && subj !== "all"){
     state._pendingSubjectSlugs = subj.split(",").map(s=>s.trim()).filter(Boolean);
@@ -277,6 +286,7 @@ function writeURL(){
   if (state.stage !== "all") p.set("stage", state.stage);
   if (state.type !== "all") p.set("type", state.type);
   if (state.q) p.set("q", state.q);
+  if (state.view !== "list") p.set("view", state.view);
   history.replaceState(null,"", "?" + p.toString() + (location.hash || "#map"));
 }
 function stageOf(t){ return t.sayers ? t.sayers.sayers_stage : "untagged"; }
@@ -468,9 +478,10 @@ function openTopic(id){
     currentTopicId = null;
     panel.classList.add("hidden");
     history.replaceState(null,"", location.pathname + location.search + "#map");
-    document.getElementById("explorer").scrollIntoView({behavior:"smooth"});
+    document.getElementById("explorer").scrollIntoView({behavior:scrollBehavior()});
   });
-  panel.scrollIntoView({behavior:"smooth", block:"nearest"});
+  panel.scrollIntoView({behavior:scrollBehavior(), block:"nearest"});
+  panel.focus({preventScroll:true});
 }
 function computeDepths(){
   for (const t of DATA.topics) depthOf.set(t.id, 0);
@@ -513,7 +524,7 @@ function init(data){
 function setStage(stage){ state.stage = stage; render(); }
 function jumpToStage(stage){
   setStage(stage);
-  document.getElementById("explorer").scrollIntoView({behavior:"smooth"});
+  document.getElementById("explorer").scrollIntoView({behavior:scrollBehavior()});
 }
 document.addEventListener("click", (ev)=>{
   const jump = ev.target.closest("[data-stage-jump]");

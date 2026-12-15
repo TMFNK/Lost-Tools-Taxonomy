@@ -19,14 +19,21 @@ civilisations, form the classical language spine: the store-tool material
 the child will one day read unaided (see
 [`docs/LANGUAGE-SPINE.md`](docs/LANGUAGE-SPINE.md)).
 
-**Status: Chunk 3 live — ready-for-next frontier with local ticks,
-export/import/clear (`frontier.js`, unit-tested in
-`scripts/test-frontier.mjs`); 227 tags drafted (all META + LANGUAGE topics),
-awaiting home review before any flips to `reviewed`.** Stage placement
+**Status: Chunk 4 complete — site polished (accessibility pass, screenshots)
+and acceptance-checked; 227 tags drafted (all META + LANGUAGE topics),
+awaiting home review before any flips to `reviewed`.** Ready-for-next
+frontier with local ticks, export/import/clear (`frontier.js`, unit-tested
+in `scripts/test-frontier.mjs`). Stage placement
 follows Sayers' stated age bands (Grammar from the earliest chanting years,
 formal sketch ≈9–11; Dialectic ≈12–14; Rhetoric from ≈14), confirmed by
 readiness cues; Marble ages are secondary. Live site via GitHub Pages from
 this repo's root: https://tmfnk.github.io/Lost-Tools-Taxonomy/
+
+## Screenshots
+
+![Home: the three tools, parent-first practice, language spine](screenshots/site-top.png)
+
+![Topic panel: readiness cue gate, parent prep, ticks](screenshots/topic-panel.png)
 
 ## How the overlay works
 
@@ -61,6 +68,7 @@ https://withmarble.com · licensed under ODbL 1.0 (database) and CC BY-SA 4.0
 ```
 node scripts/validate-overlay.mjs ../os-taxonomy
 node scripts/build-site.mjs ../os-taxonomy --out=data/site-payload.json
+node scripts/test-frontier.mjs   # unit tests for the ready-next computation
 python3 -m http.server   # then open http://localhost:8000 — file:// will not fetch the payload
 ```
 
