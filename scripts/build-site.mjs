@@ -24,6 +24,7 @@ const TOPIC_FIELDS = [
   "ageRangeStart", "ageRangeEnd", "evidence", "assessmentPrompt",
 ];
 const DEPENDENCY_FIELDS = ["topicId", "prerequisiteId", "strength", "reason"];
+const CLUSTER_FIELDS = ["subject", "domain", "ageRangeStart", "summary"];
 
 function sha256(file) {
   return createHash("sha256").update(readFileSync(file)).digest("hex");
@@ -78,7 +79,7 @@ function main() {
 
   // 2. Checksum + count check against the upstream manifest.
   const manifest = JSON.parse(readFileSync(path.join(dataDir, "manifest.json"), "utf8"));
-  for (const name of ["topics.json", "dependencies.json"]) {
+  for (const name of ["topics.json", "dependencies.json", "clusters.json"]) {
     const expected = manifest.files?.[name];
     const actual = sha256(path.join(dataDir, name));
     if (!expected || actual !== expected.sha256) {
@@ -94,6 +95,11 @@ function main() {
   }
   if (dependencies.length !== manifest.counts.dependencies) {
     fail(`dependency count ${dependencies.length} != manifest ${manifest.counts.dependencies}`);
+  }
+  const clustersRaw = JSON.parse(readFileSync(path.join(dataDir, "clusters.json"), "utf8"));
+  const clusters = clustersRaw.clusters ?? clustersRaw;
+  if (clusters.length !== manifest.counts.clusters) {
+    fail(`cluster count ${clusters.length} != manifest ${manifest.counts.clusters}`);
   }
 
   // 3. Overlay validation (IDs resolve, stages/tools valid, dialectic prep).
@@ -121,6 +127,7 @@ function main() {
       pinChecked: !noPinCheck,
       topicsSha256: manifest.files["topics.json"].sha256,
       dependenciesSha256: manifest.files["dependencies.json"].sha256,
+      clustersSha256: manifest.files["clusters.json"].sha256,
       counts: {
         topics: topics.length,
         dependencies: dependencies.length,
@@ -131,6 +138,7 @@ function main() {
     },
     topics: topics.map((t) => ({ ...pick(t, TOPIC_FIELDS), sayers: overlay[t.id] ?? null })),
     dependencies: dependencies.map((d) => pick(d, DEPENDENCY_FIELDS)),
+    clusters: clusters.map((c) => pick(c, CLUSTER_FIELDS)),
   };
 
   mkdirSync(path.dirname(outPath), { recursive: true });

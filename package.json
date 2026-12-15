@@ -9,8 +9,8 @@
     "validate": "node scripts/validate-overlay.mjs ../os-taxonomy",
     "build": "node scripts/build-site.mjs ../os-taxonomy --out=data/site-payload.json",
     "build:dist": "node scripts/build-site.mjs ../os-taxonomy",
-    "test": "node scripts/test-frontier.mjs",
-    "check": "node scripts/validate-overlay.mjs ../os-taxonomy && node scripts/test-frontier.mjs && node scripts/check-payload.mjs ../os-taxonomy"
+    "test": "node scripts/test-frontier.mjs && node scripts/test-progress.mjs",
+    "check": "node scripts/validate-overlay.mjs ../os-taxonomy && node scripts/test-frontier.mjs && node scripts/test-progress.mjs && node scripts/check-payload.mjs ../os-taxonomy"
   },
   "engines": {
     "node": ">=18"

@@ -49,10 +49,30 @@ younger than Sayers' sketch, because a child can practise a tool move early.
 Her ages are a sketch from the essay, not a timetable; the readiness cue and
 the parent's observation decide what fits a child.
 
+The site has three tabs. **Progress** is the parent dashboard and the first
+thing you see. **Explore topics** is the full topic browser. **Method** holds
+the Sayers material: the three tools, parents first, the language spine, and
+the symptoms checklist.
+
 What the site does:
 
+- Show progress by subject and domain on the Progress tab. Pick a child and
+  an age, and the counts cover the topics Marble introduces up to that age
+  (plus anything already ticked). Each domain carries Marble's own
+  plain-language parent summary where one exists ("Your child is learning
+  numbers to 20..."), a bar of topics ticked, and a link to those topics.
+  Counts are a record of what you have seen, not a score or a target.
+- Keep a separate record for each child in the same browser. Parent practice
+  is the household's and is shared.
+- Show recent activity: ticks per week over eight weeks and the latest ticked
+  topics.
+- Print a one-page progress report for a child, and switch between a light and
+  a dark theme.
+- Remind you to download a backup when a child has five or more ticks and no
+  backup in the last 14 days.
 - Browse all 1,810 Marble topics by tool, subject, type, or search, in a list
-  or on a simple map. Colour means tool work, never subject worth.
+  or on a simple map. Colour means tool work, never subject worth. Tick a
+  topic straight from the list.
 - Open any topic to see its description, evidence to watch for, an assessment
   question, what must come first, and what it unlocks next.
 - Tick topics your child can do unaided at home, plus the readiness cue where
@@ -70,18 +90,21 @@ What the site does:
   readiness cues, and a dated log of daily parent practice, shown as a
   seven-day strip and current streak.
 
-Ticks, cue dates, parent practice history, and the child's first name stay in
-the browser's local storage. Export downloads a dated JSON copy (summary,
-ticked topics and dates, cue dates, and parent practice log; the child's name
-is never included). Import reads one back, including older version-1 exports.
+Children's names and ages, ticks, cue dates, and parent practice history stay
+in the browser's local storage. Download backup saves one child's progress as
+a dated JSON file (summary, age, ticked topics and dates, cue dates, and the
+parent practice log; the child's name is never included). Restore reads one
+back into the selected child, including older version-1 and version-2 files.
 Clear removes everything. There are no accounts and no server copy of
 anything.
 
 ## Screenshots
 
-![Home: the three tools, parent-first practice, language spine](screenshots/site-top.png)
+![Progress tab: child, stats, and progress by subject with Marble's parent summaries](screenshots/site-top.png)
 
 ![Topic panel: readiness cue gate, parent prep, ticks](screenshots/topic-panel.png)
+
+![Progress tab on a phone](screenshots/mobile.png)
 
 ## Status
 
@@ -100,7 +123,7 @@ below). The helper fetches the upstream clone at the pinned commit:
 ```
 npm run fetch-upstream   # clone/fetch ../os-taxonomy at the pinned commit
 npm run validate         # check overlay IDs and fields
-npm test                 # frontier unit tests
+npm test                 # frontier and progress unit tests
 npm run build            # rebuild data/site-payload.json
 npm run check            # validate + tests + payload-drift check
 python3 -m http.server   # then open http://localhost:8000
@@ -112,6 +135,7 @@ The same node commands work directly:
 node scripts/fetch-upstream.mjs ../os-taxonomy
 node scripts/validate-overlay.mjs ../os-taxonomy
 node scripts/test-frontier.mjs
+node scripts/test-progress.mjs
 node scripts/build-site.mjs ../os-taxonomy --out=data/site-payload.json
 python3 -m http.server   # then open http://localhost:8000
 ```
@@ -163,8 +187,9 @@ Longer reasoning lives in `docs/`, not in this README.
 - No accounts, no backend, no analytics, and no child data leaves the browser.
 - No live AI. The site is static HTML, CSS, and JavaScript.
 - No editing of Marble topics, IDs, or edges, and no invented topic IDs.
-- No subject coverage scores, rankings, or "behind" labels. A topic that is
-  not ready yet is simply not ready yet.
+- No grades, percentages, rankings, or "behind" labels. Subject and domain
+  bars show how many topics a parent has ticked, as a record, never as a
+  target. A topic that is not ready yet is simply not ready yet.
 - No claims that draft tags are reviewed, that Sayers' percentage estimates
   are measured facts, or that any body endorses this project. Her guesses stay
   in her voice, in the design documents.

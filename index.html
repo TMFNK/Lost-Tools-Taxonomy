@@ -4,111 +4,138 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lost Tools Taxonomy, learning how to learn at home</title>
-<meta name="description" content="Dorothy Sayers' three tools of learning (store, test, say) over the Marble Skill Taxonomy graph, for homeschool families.">
+<meta name="description" content="A parent dashboard for home learning: track what your child can do unaided, by subject, over the Marble Skill Taxonomy, with Sayers' three tools of learning (store, test, say).">
 <meta name="theme-color" content="#fdfcf7">
 <meta property="og:title" content="Lost Tools Taxonomy">
-<meta property="og:description" content="Sayers' three tools of learning (store, test, say) over the Marble Skill Taxonomy graph, for homeschool families.">
+<meta property="og:description" content="A parent dashboard for home learning over the Marble Skill Taxonomy, with Sayers' three tools of learning (store, test, say).">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tmfnk.github.io/Lost-Tools-Taxonomy/">
 <meta property="og:image" content="https://raw.githubusercontent.com/TMFNK/Lost-Tools-Taxonomy/main/screenshots/site-top.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fdfcf7'/%3E%3Ccircle cx='9' cy='16' r='4' fill='%232e7d32'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%231565c0'/%3E%3Ccircle cx='23' cy='16' r='4' fill='%236a1b9a'/%3E%3C/svg%3E">
+<script>
+  // Apply the saved (or system) theme before first paint, so there is no flash.
+  (function(){
+    var t = null;
+    try { t = localStorage.getItem("lt-theme"); } catch (e) {}
+    if (t !== "dark" && t !== "light") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
 <style>
   :root{
     --ink:#1d2321; --paper:#fdfcf7; --card:#ffffff; --line:#d8d2c2;
     --grammar:#2e7d32; --dialectic:#1565c0; --rhetoric:#6a1b9a;
     --cross:#ef6c00; --untagged:#8a8f8c; --accent:#7a4b12;
+    --link:#0b5cad; --hover:#faf6ec; --nav-hover:#f1ebdc; --note:#f4efe2; --tile:#faf7ef;
+    --cue:#faf3e3; --prep:#eef4ff; --track:#e6e1d3; --mut:#5c625f; --text2:#444;
+    --edge:#555; --edge-soft:#c4bcab; --bar:#7a4b12; --sitebar:rgba(253,252,247,.95);
+  }
+  [data-theme="dark"]{
+    color-scheme:dark;
+    --ink:#ece8dc; --paper:#151819; --card:#1e2324; --line:#394042;
+    --accent:#e0a458; --link:#8ab4f8; --hover:#283031; --nav-hover:#2a3233; --note:#242a2a; --tile:#232929;
+    --cue:#2c271b; --prep:#1b2634; --track:#333b3c; --mut:#a9b0ad; --text2:#c9cecb;
+    --edge:#9aa3a0; --edge-soft:#56605f; --bar:#e0a458; --sitebar:rgba(21,24,25,.95);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);line-height:1.55}
   main{max-width:1120px;margin:0 auto;padding:0 18px 48px}
+  a{color:var(--link)}
   h1{font-size:2.1rem;margin:.2em 0 .3em;line-height:1.15}
   h2{font-size:1.35rem;margin:1.8em 0 .5em}
   h3{margin:.2em 0 .4em;font-size:1.05rem}
   p{max-width:72ch}
   section[id],h2[id]{scroll-margin-top:74px}
-  .sitebar{position:sticky;top:0;z-index:10;background:rgba(253,252,247,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .sitebar{position:sticky;top:0;z-index:10;background:var(--sitebar);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
   .sitebar-in{max-width:1120px;margin:0 auto;padding:7px 18px;display:flex;gap:8px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
   .brand{font-weight:bold;color:var(--ink);text-decoration:none}
-  .sitebar nav{display:flex;gap:2px;flex-wrap:wrap}
-  .sitebar nav a{color:var(--ink);text-decoration:none;font-size:.9rem;padding:5px 9px;border-radius:6px}
-  .sitebar nav a:hover{background:#f1ebdc}
+  .sitebar nav{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+  .sitebar nav a{color:var(--ink);text-decoration:none;font-size:.95rem;padding:5px 11px;border-radius:6px}
+  .sitebar nav a:hover{background:var(--nav-hover)}
+  .sitebar nav a[aria-current="page"]{background:var(--ink);color:var(--paper)}
+  .themebtn{font:inherit;font-size:.85rem;margin-left:8px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
   .eyebrow{letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;color:var(--accent);font-weight:bold;margin-top:22px}
   .lede{font-size:1.12rem}
   .lede em{color:var(--accent)}
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
-  .card{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--untagged);border-radius:8px;padding:14px 16px;text-align:left;font:inherit;cursor:pointer;width:100%}
-  .card:hover{box-shadow:0 2px 10px rgba(0,0,0,.08)}
+  .card{background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:6px solid var(--untagged);border-radius:8px;padding:14px 16px;text-align:left;font:inherit;cursor:pointer;width:100%}
+  .card:hover{box-shadow:0 2px 10px rgba(0,0,0,.12)}
   .card.st-grammar{border-top-color:var(--grammar)} .card.st-dialectic{border-top-color:var(--dialectic)}
   .card.st-rhetoric{border-top-color:var(--rhetoric)} .card.st-cross-stage{border-top-color:var(--cross)}
   .card .tool{font-weight:bold;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem}
-  .card .who{color:#555;font-style:italic}
+  .card .who{color:var(--mut);font-style:italic}
   .card .carddesc{display:block;margin-top:.45em;font-size:.95rem}
-  .note{background:#f4efe2;border:1px solid var(--line);border-radius:8px;padding:12px 16px;max-width:84ch}
+  .note{background:var(--note);border:1px solid var(--line);border-radius:8px;padding:12px 16px;max-width:84ch}
   .note p{margin:.35em 0}
   button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #b96a00;outline-offset:2px}
   .pills{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
-  .pill{font:inherit;font-size:.92rem;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
-  .pill:hover{background:#faf6ec}
-  .pill[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .pill{font:inherit;font-size:.92rem;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+  .pill:hover{background:var(--hover)}
+  .pill[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
   .pill[aria-pressed="true"]:hover{background:var(--ink)}
+  .pill:disabled{opacity:.45;cursor:not-allowed}
   .controls{display:grid;grid-template-columns:1fr;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:14px 0}
   .controls .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
   .controls label{font-weight:bold;font-size:.9rem}
-  input[type="search"],input[type="text"],select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:#fff}
+  input[type="search"],input[type="text"],select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
   input[type="search"]{min-width:min(320px,80vw)}
   .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin:8px 2px}
   .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
   .d-grammar{background:var(--grammar)} .d-dialectic{background:var(--dialectic)} .d-rhetoric{background:var(--rhetoric)}
   .d-cross-stage{background:var(--cross)} .d-untagged{background:var(--untagged)}
-  #mapwrap{overflow:auto;border:1px solid var(--line);border-radius:8px;background:#fff;max-height:640px}
+  #mapwrap{overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--card);max-height:640px}
   #mapsvg{display:block}
   #mapsvg .node{cursor:pointer}
-  #mapsvg .node text{font-family:inherit;font-size:11px;fill:#333;pointer-events:none}
-  .edge-hard{stroke:#555;stroke-width:1.1}
-  .edge-soft{stroke:#c4bcab;stroke-width:.8;stroke-dasharray:4 3}
-  #topiclist,#frontierlist,#untaggedlist{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
-  #topiclist li,#frontierlist li,#untaggedlist li{border-top:1px solid #eee}
-  #topiclist li:first-child,#frontierlist li:first-child,#untaggedlist li:first-child{border-top:none}
-  #topiclist button,#frontierlist button,#untaggedlist button{font:inherit;width:100%;text-align:left;background:none;border:none;padding:9px 14px;cursor:pointer;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-  #topiclist button:hover,#frontierlist button:hover,#untaggedlist button:hover{background:#faf6ec}
+  #mapsvg .node text{font-family:inherit;font-size:11px;fill:var(--ink);pointer-events:none}
+  .edge-hard{stroke:var(--edge);stroke-width:1.1}
+  .edge-soft{stroke:var(--edge-soft);stroke-width:.8;stroke-dasharray:4 3}
+  #topiclist,#frontierlist,#untaggedlist,#recentlist{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+  #topiclist li,#frontierlist li,#untaggedlist li,#recentlist li{border-top:1px solid var(--line)}
+  #topiclist li:first-child,#frontierlist li:first-child,#untaggedlist li:first-child,#recentlist li:first-child{border-top:none}
+  .trow{display:flex;align-items:center}
+  .trow .tick{padding:0 4px 0 14px;display:flex;align-items:center}
+  .trow .tick input,#parent-store,#parent-test,#parent-say,#tickdone,#tickcue{width:1.1rem;height:1.1rem}
+  .trow button{flex:1;min-width:0}
+  #topiclist button,#frontierlist button,#untaggedlist button,#recentlist button{font:inherit;color:var(--ink);width:100%;text-align:left;background:none;border:none;padding:9px 14px;cursor:pointer;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  #topiclist button:hover,#frontierlist button:hover,#untaggedlist button:hover,#recentlist button:hover{background:var(--hover)}
   .emptyrow{padding:12px 14px}
   .chip{font-size:.78rem;font-weight:bold;color:#fff;border-radius:999px;padding:2px 9px;white-space:nowrap}
   .chip.st-grammar{background:#1b5e20} .chip.st-dialectic{background:#1565c0}
   .chip.st-rhetoric{background:#6a1b9a} .chip.st-cross-stage{background:#8f4400} .chip.st-untagged{background:#d5dad7;color:#26302b}
   #mapsvg .node:focus{outline:none}
-  #mapsvg .node:focus circle{stroke:#111111;stroke-width:3}
-  .skip{position:fixed;left:-9999px;top:8px;z-index:20;background:#fff;border:2px solid var(--ink);border-radius:6px;padding:8px 12px;color:var(--ink)}
+  #mapsvg .node:focus circle{stroke:var(--ink);stroke-width:3}
+  .skip{position:fixed;left:-9999px;top:8px;z-index:20;background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:8px 12px;color:var(--ink)}
   .skip:focus{left:8px}
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto!important} *{scroll-behavior:auto!important} }
-  .muted{color:#5c625f;font-size:.92rem}
+  .muted{color:var(--mut);font-size:.92rem}
   .tickrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin-top:18px;box-shadow:0 2px 12px rgba(0,0,0,.04);scroll-margin-top:74px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin-top:18px;box-shadow:0 2px 12px rgba(0,0,0,.05);scroll-margin-top:74px}
   .twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;margin:14px 0;align-items:start}
   .twocol .panel{margin-top:0}
   .panel dl{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;margin:10px 0}
   .panel dt{font-weight:bold}
   .panel dd{margin:0}
-  .cue{background:#faf3e3;border-left:5px solid var(--accent);padding:10px 14px;border-radius:0 6px 6px 0}
-  .prep{background:#eef4ff;border-left:5px solid var(--dialectic);padding:10px 14px;border-radius:0 6px 6px 0}
+  .cue{background:var(--cue);border-left:5px solid var(--accent);padding:10px 14px;border-radius:0 6px 6px 0}
+  .prep{background:var(--prep);border-left:5px solid var(--dialectic);padding:10px 14px;border-radius:0 6px 6px 0}
   .panel ul{margin:.3em 0 .8em}
   .neigh a{color:var(--accent);font-weight:bold}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 10px}
-  .stat{background:#faf7ef;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
-  .stat b{display:block;font-size:1.35rem;line-height:1.1}
-  .stat span{font-size:.78rem;color:#555;line-height:1.25;display:block;margin-top:2px}
-  .stagebar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#eee;border:1px solid var(--line);margin:6px 0}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
+  .stat{background:var(--tile);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+  .stat b{display:block;font-size:1.6rem;line-height:1.1}
+  .stat span{font-size:.82rem;color:var(--mut);line-height:1.25;display:block;margin-top:2px}
+  .stagebar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--track);border:1px solid var(--line);margin:6px 0}
   .stagebar span{display:block;height:100%}
   .sb-grammar{background:var(--grammar)} .sb-dialectic{background:var(--dialectic)} .sb-rhetoric{background:var(--rhetoric)}
   .sb-cross-stage{background:var(--cross)} .sb-untagged{background:var(--untagged)}
-  .stagelegend{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:.82rem;color:#444;margin:0 0 6px}
+  .stagelegend{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:.82rem;color:var(--text2);margin:0 0 6px}
   .pracweek{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0 4px}
-  .pday{background:#faf7ef;border:1px solid var(--line);border-radius:6px;padding:4px 2px;text-align:center;font-size:.72rem;color:#555}
+  .pday{background:var(--tile);border:1px solid var(--line);border-radius:6px;padding:4px 2px;text-align:center;font-size:.72rem;color:var(--mut)}
   .pday b{display:block;font-size:.72rem;color:var(--ink)}
   .pday.today{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
   .pdots{display:flex;gap:2px;justify-content:center;margin-top:3px}
-  .pdot{width:6px;height:6px;border-radius:50%;background:#ded8c8}
+  .pdot{width:6px;height:6px;border-radius:50%;background:var(--track)}
   .pdot.on{background:var(--accent)}
   .subhead{font-size:1.05rem;margin:18px 0 6px}
   details.startpoints{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-top:12px}
@@ -122,176 +149,271 @@
   .symptom button{margin-top:8px}
   .spine{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
   .spine .card{cursor:default}
-  footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;font-size:.92rem;color:#444}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;font-size:.92rem;color:var(--text2)}
   footer a{color:var(--accent)}
   .hidden{display:none!important}
+  /* Parent dashboard */
+  .childbar .row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+  .childbar label{font-weight:bold;font-size:.9rem}
+  .childbar input[type="text"]{width:11rem}
+  .bar{display:inline-block;width:100%;height:10px;border-radius:999px;background:var(--track);overflow:hidden;vertical-align:middle}
+  .bar i{display:block;height:100%;background:var(--bar);border-radius:999px}
+  details.subj{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:10px 0}
+  details.subj>summary{position:relative;cursor:pointer;padding:12px 16px 12px 28px;display:grid;grid-template-columns:minmax(150px,1fr) minmax(120px,2fr) auto;gap:6px 14px;align-items:center;list-style:none}
+  details.subj>summary::-webkit-details-marker{display:none}
+  details.subj>summary::before{content:"▸";position:absolute;left:10px;top:12px;color:var(--mut)}
+  details.subj[open]>summary::before{content:"▾"}
+  .subjcount{font-size:.9rem;color:var(--mut);white-space:nowrap}
+  .domains{padding:2px 16px 12px 26px}
+  .dom{border-top:1px solid var(--line);padding:10px 0}
+  .dom:first-child{border-top:none}
+  .domhead{display:grid;grid-template-columns:minmax(150px,1fr) minmax(100px,2fr) auto;gap:6px 14px;align-items:center}
+  .dom p{margin:.4em 0 .3em}
+  .dom .small{font-size:.8rem}
+  .weeks{display:flex;align-items:flex-end;gap:6px;height:84px;margin:10px 0 2px}
+  .weeks div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:.7rem;color:var(--mut)}
+  .weeks i{display:block;width:100%;background:var(--bar);border-radius:4px 4px 0 0;min-height:2px;opacity:.9}
+  .weeks i.zero{background:var(--track)}
+  .backup{background:var(--cue);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:10px 14px;margin:14px 0;max-width:84ch}
+  .backup p{margin:.2em 0}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+  #printreport{display:none}
   @media (max-width:640px){
     .panel dl{grid-template-columns:1fr}
     h1{font-size:1.6rem}
     .sitebar-in{padding:6px 12px}
-    .sitebar nav a{padding:4px 6px;font-size:.84rem}
-    .stats{grid-template-columns:1fr 1fr 1fr}
+    .sitebar nav a{padding:4px 8px;font-size:.88rem}
+    details.subj>summary,.domhead{grid-template-columns:1fr}
+    .childbar input[type="text"]{width:100%}
+  }
+  @media print{
+    .skip,.sitebar,main{display:none!important}
+    body{background:#fff;color:#000}
+    #printreport{display:block;font-family:Georgia,'Times New Roman',serif;font-size:11pt;line-height:1.4;color:#000}
+    #printreport h1{font-size:20pt;margin:0 0 4pt}
+    #printreport h2{font-size:13pt;margin:14pt 0 4pt;border-bottom:1px solid #999}
+    #printreport table{border-collapse:collapse;width:100%}
+    #printreport td,#printreport th{border-bottom:1px solid #ccc;padding:3pt 6pt;text-align:left;font-size:10.5pt}
+    #printreport td.num{text-align:right;white-space:nowrap}
+    #printreport .small{font-size:9pt;color:#444}
+    #printreport li{margin:2pt 0}
+    #printreport h2,#printreport tr{break-inside:avoid}
   }
 </style>
 </head>
 <body>
-<a class="skip" href="#explorer">Skip to topics</a>
+<a class="skip" href="#main">Skip to content</a>
 <header class="sitebar">
   <div class="sitebar-in">
-    <a class="brand" href="#top">Lost Tools Taxonomy</a>
-    <nav aria-label="Page sections">
-      <a href="#parentfirst">Parents first</a>
-      <a href="#symptoms">Symptoms</a>
-      <a href="#frontier">Ready for next</a>
-      <a href="#explorer">Explore</a>
+    <a class="brand" href="#progress">Lost Tools Taxonomy</a>
+    <nav aria-label="Sections">
+      <a href="#progress" data-tab="progress">Progress</a>
+      <a href="#explorer" data-tab="explore">Explore topics</a>
+      <a href="#method" data-tab="method">Method</a>
+      <button type="button" class="themebtn" id="themebtn" aria-label="Switch colour theme">Theme</button>
     </nav>
   </div>
 </header>
-<main id="top">
-  <p class="eyebrow">A homeschool learning framework · Sayers, “The Lost Tools of Learning” (1947)</p>
-  <h1>Lost Tools Taxonomy</h1>
-  <p class="lede">“The sole true end of education is simply this: to teach men how to learn for themselves.”
-  Schools teach subjects and forget the tools used to learn them. This page puts Sayers’ three tools,
-  store, test, say, over the Marble topic graph, so a parent can see what work a child is ready
-  to practise on any material next. Subjects are the material; the tools are the point.</p>
 
-  <div class="cards" id="toolcards">
-    <button class="card st-grammar" data-stage-jump="grammar" type="button">
-      <span class="tool">Grammar · store</span><br><span class="who">the Poll-parrot: happy to recite, resists “why”</span><br><strong>Sayers’ sketch: begun as early as chanting pleases; formal Grammar ≈ ages 9–11 (pp.12, 18)</strong>
-      <span class="carddesc">Chant, recite, memorise, accumulate. Names, tables, dates, specimens, stored accurately so reason has material to work on.</span>
-    </button>
-    <button class="card st-dialectic" data-stage-jump="dialectic" type="button">
-      <span class="tool">Dialectic · test</span><br><span class="who">the Pert: argues back, asks “how do you know?”</span><br><strong>Sayers’ sketch: Dialectic ≈ ages 12–14 (Pert sets in ~Lower Fourth, pp.11, 18)</strong>
-      <span class="carddesc">Define terms, make accurate statements, find the fallacy, in headlines and in your own draft. Cut a draft by a quarter.</span>
-    </button>
-    <button class="card st-rhetoric" data-stage-jump="rhetoric" type="button">
-      <span class="tool">Rhetoric · say</span><br><span class="who">the Poetic: wants a hearing, revises for effect</span><br><strong>Sayers’ sketch: Rhetoric from ≈ age 14 (Poetic Age, ~puberty, pp.11, 18)</strong>
-      <span class="carddesc">Narrate to a real listener, present in order, defend under questions. Go deep in one or two subjects; keep a few open.</span>
-    </button>
-  </div>
+<main id="main">
 
-  <div class="note">
-    <p><strong>How tools and ages fit together.</strong> A tag names the <em>tool work</em> a Marble topic gives practice in (store, test, or say), not a grade level. The tag sits on the Marble topic, and Marble’s own age range stays with that topic on every panel. Many tagged topics are younger than Sayers’ sketch of a stage, because a child can practise a tool move early. Her ages are a sketch from the essay, not a timetable; the readiness cue and your child decide what fits. <a href="#explorer">Explore the topics below</a>.</p>
-  </div>
+  <!-- ===================== PROGRESS (parent dashboard) ===================== -->
+  <section id="tab-progress" class="tab">
+    <p class="eyebrow">Parent dashboard · everything stays in this browser</p>
+    <h1 id="progress">Lost Tools Taxonomy</h1>
+    <p class="lede">Keep track of what your child can do on their own, subject by subject.
+    Tick what you have seen at home and this page adds it up, with plain-language summaries of what each area covers.
+    <a href="#method">Why “tools of learning”?</a></p>
 
-  <h2 id="parentfirst">Parents first</h2>
-  <p>Sayers is blunt about this. Teachers must have done the discipline themselves before setting it for a child (essay pp.17, 19–20).
-  So in this home the parent practises first, every day, in short bursts. Only then does the child do the same exercise.</p>
-  <ul>
-    <li><strong>Store:</strong> parent recites today’s paradigm, character set or passage aloud accurately, before the child chants it.</li>
-    <li><strong>Test:</strong> parent defines today’s terms, spots one fallacy in print, and cuts one of their own paragraphs by a quarter, out loud.</li>
-    <li><strong>Say:</strong> parent explains one thing back in their own words to a real listener, before the child teaches it back.</li>
-  </ul>
-  <div class="spine">
-    <div class="card st-grammar"><h3>Latin, and/or Greek</h3>
-      <p>The backbone languages of European civilisation, and Sayers’ own key exercise: one inflected language learned by chanting its forms young, held accurately for later argument. Parent stays ahead: learn today’s declension first, then set it.</p></div>
-    <div class="card st-grammar"><h3>Classical Chinese</h3>
-      <p>For reading the ancient texts behind Asian civilisations unaided. Its store work is characters and memorised texts recited aloud, a different grammar from Latin’s, the same tool: accurate stock, stored young. Parent learns today’s characters and passage first.</p></div>
-    <div class="card st-untagged"><h3>Why these?</h3>
-      <p>Marble’s graph has no Latin, Greek or Chinese topics, the spine is parallel material we choose, not Marble tags. Below, Marble topics are the practice ground; the stage colour names the <em>tool work</em>, never the topic’s worth. See <a href="https://github.com/TMFNK/Lost-Tools-Taxonomy/blob/main/docs/LANGUAGE-SPINE.md">Language spine notes</a>.</p></div>
-  </div>
+    <div class="panel childbar" id="childbar">
+      <div class="row">
+        <label for="childselect">Child</label>
+        <select id="childselect"></select>
+        <label for="childname">First name</label>
+        <input type="text" id="childname" autocomplete="off" placeholder="optional">
+        <label for="childage">Age</label>
+        <select id="childage"><option value="">not set</option></select>
+        <button type="button" class="pill" id="addchild">Add a child</button>
+        <button type="button" class="pill" id="delchild">Remove this child</button>
+      </div>
+      <p class="muted" id="childhint"></p>
+    </div>
 
-  <h2 id="symptoms">Watch for the symptoms first</h2>
-  <p>Sayers lists symptoms before syllabuses (essay pp.3–6). Tap one to see the matching tool work:</p>
-  <div class="symptoms">
-    <div class="symptom"><strong>Can’t define terms, or switches a term’s meaning mid-argument?</strong><br>
-      The <em>test</em> tool is missing: define before arguing, spot the fallacy, say why it fails.<br>
-      <button type="button" class="pill" data-stage-jump="dialectic">See test work</button></div>
-    <div class="symptom"><strong>Can’t find the right passage, or tell a sound book from a showy one?</strong><br>
-      The <em>store</em> tool is shallow: accurate stock, held ready, is what judgement works on.<br>
-      <button type="button" class="pill" data-stage-jump="grammar">See store work</button></div>
-    <div class="symptom"><strong>Can recite and argue, but can’t hold a listener?</strong><br>
-      The <em>say</em> habit is missing. Knowledge can be sitting there and still not come out as speech. Practise narrating, presenting, and defending, live.<br>
-      <button type="button" class="pill" data-stage-jump="rhetoric">See say work</button></div>
-  </div>
-  <p class="muted">Symptoms are information, not failure. A child is never “behind” here, only ready for, or not yet ready for, the next tool work.</p>
+    <div id="backupnote" class="backup hidden" role="status"></div>
 
-  <section id="frontier">
-    <h2>Ready for next</h2>
-    <p>Tick topics in the panels below as <em>“can do unaided”</em>, observed at home, on new material too.
-    A tagged topic appears under <strong>Tagged topics ready now</strong> when its <strong>hard prerequisites are all ticked</strong> and its
-    <strong>readiness cue has been observed</strong>. Dashed “would help” prerequisites never block. Untagged topics whose hard prerequisites
-    are met sit in the starting-points drawer until they are tagged. A topic not listed is not “behind”, it is simply not ready yet, or its cue has not been seen yet.</p>
+    <div class="stats" id="stats">
+      <div class="stat"><b id="stat-done">0</b><span>topics ticked “can do unaided”</span></div>
+      <div class="stat"><b id="stat-cues">0</b><span>readiness cues observed</span></div>
+      <div class="stat"><b id="stat-ready">0</b><span id="stat-ready-note">tagged topics ready for next</span></div>
+      <div class="stat"><b id="stat-practice">0/7</b><span>days you practised first this week</span></div>
+    </div>
 
-    <div class="twocol">
+    <h2 id="subjects">Progress by subject</h2>
+    <p class="muted" id="scopeline"></p>
+    <p id="olderlabel" class="hidden"><label><input type="checkbox" id="includeolder"> Include topics for older ages</label></p>
+    <div id="subjectcards"></div>
+    <p class="muted">Counts show topics you have ticked, not a target and not a grade. A child who has ticked fewer topics is not behind, only at a different place. Summaries are Marble’s own parent-facing text where it exists.</p>
+
+    <div class="twocol" id="today">
+      <div class="panel">
+        <h3>Recent activity</h3>
+        <div id="weeks" class="weeks" role="img" aria-label="Topics ticked per week"></div>
+        <p class="muted" id="weekslabel"></p>
+        <h3 class="subhead">Recently ticked</h3>
+        <ul id="recentlist"></ul>
+        <h3 class="subhead">Tool work ticked so far</h3>
+        <div id="stagebar" class="stagebar" role="img" aria-label="Ticked topics by tool work"></div>
+        <div id="stagelegend" class="stagelegend"></div>
+      </div>
+
       <div class="panel">
         <h3>Today, parent practice first</h3>
-        <p class="muted">The prerequisite, daily: the parent does each tool exercise before setting it. <span id="parentdate"></span></p>
+        <p class="muted">The daily prerequisite: you do each exercise before you set it. <span id="parentdate"></span> This is for the household, not for one child. <a href="#parentfirst">What are these?</a></p>
         <p><label><input type="checkbox" id="parent-store"> <strong>Store</strong>, I recited today’s forms/passage aloud accurately first.</label></p>
         <p><label><input type="checkbox" id="parent-test"> <strong>Test</strong>, I defined terms, tested a claim, or cut my own draft first.</label></p>
         <p><label><input type="checkbox" id="parent-say"> <strong>Say</strong>, I explained something back to a real listener first.</label></p>
-        <p class="muted">Yesterday’s ticks do not carry over. Today, again, parent first.</p>
-      </div>
-
-      <div class="panel">
-        <h3>Progress at home</h3>
-        <div class="stats">
-          <div class="stat"><b id="stat-done">0</b><span>topics ticked unaided</span></div>
-          <div class="stat"><b id="stat-cues">0</b><span>readiness cues observed</span></div>
-          <div class="stat"><b id="stat-ready">0</b><span>ready for next</span></div>
-        </div>
-        <div id="stagebar" class="stagebar" role="img" aria-label="Ticked topics by tool work"></div>
-        <div id="stagelegend" class="stagelegend"></div>
         <div id="pracweek" class="pracweek" role="img" aria-label="Parent practice over the last 7 days"></div>
         <p id="practiceline" class="muted"></p>
+        <p class="muted">Yesterday’s ticks do not carry over. Today, again, parent first.</p>
+      </div>
+    </div>
+
+    <section id="frontier">
+      <h2>Ready for next</h2>
+      <p>Tick topics your child can do <em>unaided</em>, observed at home, ideally once on new material too. You can tick from the lists below or from Explore topics.
+      A <strong>tagged</strong> topic appears here when its <strong>hard prerequisites are all ticked</strong> and its <strong>readiness cue has been observed</strong>
+      (open the topic to tick the cue). Dashed “would help” prerequisites never block. Untagged topics only need their hard prerequisites.
+      A topic not listed is not “behind”, it is simply not ready yet.</p>
+      <p id="frontiercounts" class="muted"></p>
+      <h3 class="subhead">Tagged topics ready now</h3>
+      <ul id="frontierlist"></ul>
+      <p id="frontiermore" class="muted"></p>
+      <details class="startpoints" id="startpoints">
+        <summary id="startsummary">Starting points from untagged topics</summary>
+        <p class="muted">These untagged Marble topics have all their hard prerequisites ticked, including topics that need none first. They carry no readiness-cue gate yet. They follow the age filter above.</p>
+        <ul id="untaggedlist"></ul>
+        <p id="untaggedmore" class="muted"></p>
+      </details>
+    </section>
+
+    <section id="data">
+      <h2>Save, restore, print</h2>
+      <div class="panel">
         <div class="tickrow">
-          <button type="button" class="pill" id="exportbtn">Export progress (JSON)</button>
-          <label class="pill filepill">Import progress…<input type="file" id="importfile" accept="application/json,.json" class="sr-only"></label>
-          <button type="button" class="pill" id="clearbtn">Clear all</button>
+          <button type="button" class="pill" id="exportbtn">Download backup (JSON)</button>
+          <label class="pill filepill">Restore from backup…<input type="file" id="importfile" accept="application/json,.json" class="sr-only"></label>
+          <button type="button" class="pill" id="printbtn">Print progress report</button>
+          <button type="button" class="pill" id="clearbtn">Clear everything</button>
         </div>
         <p id="lastexport" class="muted"></p>
         <p id="frontiermsg" class="muted" aria-live="polite"></p>
-        <p class="muted">Everything here lives only in this browser’s local storage: ticks, observation dates, and parent practice. Nothing is uploaded, there are no accounts. Export downloads a dated JSON copy; the child’s first name is never included.</p>
+        <p class="muted">Everything here lives only in this browser’s local storage: children, ticks, observation dates and parent practice. Nothing is uploaded, there are no accounts. A backup is one child’s progress without the name; restore it into the child selected above. Clearing your browser data erases it, so download a backup now and then.</p>
       </div>
-    </div>
-
-    <p id="frontiercounts" class="muted" style="margin-top:14px"></p>
-    <h3 class="subhead">Tagged topics ready now</h3>
-    <ul id="frontierlist"></ul>
-    <p id="frontiermore" class="muted"></p>
-    <details class="startpoints" id="startpoints">
-      <summary id="startsummary">Starting points from untagged topics</summary>
-      <p class="muted">These untagged Marble topics have all their hard prerequisites ticked, including topics that need none first. They carry no readiness-cue gate yet.</p>
-      <ul id="untaggedlist"></ul>
-      <p id="untaggedmore" class="muted"></p>
-    </details>
+    </section>
   </section>
 
-  <section id="explorer">
-    <h2 id="map">Explore the material</h2>
-    <p class="muted">Colour = the tool work practised on that material (store, test, say). A tag follows the topic’s own evidence and readiness cue; Marble’s age range stays with the topic and is shown on every panel. Sayers’ bands on the cards above are her sketch of when the tools usually appear, not a placement rule. Default view is the <strong>core</strong> subjects.</p>
+  <!-- ===================== EXPLORE ===================== -->
+  <section id="tab-explore" class="tab hidden">
+    <section id="explorer">
+      <h2 id="map">Explore the material</h2>
+      <p class="muted">Colour = the tool work practised on that material (store, test, say). A tag follows the topic’s own evidence and readiness cue; Marble’s age range stays with the topic and is shown on every panel. Default view is the <strong>core</strong> subjects. Use the box beside a topic to tick “can do unaided”.</p>
 
-    <div class="controls">
-      <div class="row"><label>Tool:</label><span class="pills" id="stagepills" style="margin:0"></span></div>
-      <div class="row"><label>Subject:</label><span class="pills" id="subjectpills" style="margin:0"></span></div>
-      <div class="row">
-        <label for="typefilter">Type:</label>
-        <select id="typefilter"><option value="all">All types</option></select>
-        <label for="searchbox">Search:</label>
-        <input type="search" id="searchbox" placeholder="names or descriptions…">
-        <span>
-          <button type="button" class="pill" id="viewmap" aria-pressed="false">Map</button>
-          <button type="button" class="pill" id="viewlist" aria-pressed="true">List</button>
-        </span>
+      <div class="controls">
+        <div class="row"><label>Tool:</label><span class="pills" id="stagepills" style="margin:0"></span></div>
+        <div class="row"><label>Subject:</label><span class="pills" id="subjectpills" style="margin:0"></span></div>
+        <div class="row">
+          <label for="typefilter">Type:</label>
+          <select id="typefilter"><option value="all">All types</option></select>
+          <label for="searchbox">Search:</label>
+          <input type="search" id="searchbox" placeholder="names or descriptions…">
+          <span>
+            <button type="button" class="pill" id="viewmap" aria-pressed="false">Map</button>
+            <button type="button" class="pill" id="viewlist" aria-pressed="true">List</button>
+          </span>
+        </div>
       </div>
+      <div class="filters" id="activefilters"></div>
+
+      <p class="legend">
+        <span><span class="dot d-grammar"></span><span id="c-grammar">Grammar</span></span>
+        <span><span class="dot d-dialectic"></span><span id="c-dialectic">Dialectic</span></span>
+        <span><span class="dot d-rhetoric"></span><span id="c-rhetoric">Rhetoric</span></span>
+        <span><span class="dot d-cross-stage"></span><span id="c-cross-stage">Cross-stage</span></span>
+        <span><span class="dot d-untagged"></span><span id="c-untagged">Untagged yet</span></span>
+        <span class="muted">solid line = must come first · dashed = would help</span>
+      </p>
+      <p id="counts" class="muted">Loading topics…</p>
+      <p id="loaderror" class="hidden"></p>
+      <noscript><p class="note">JavaScript is needed to load the topic list and keep your ticks. Nothing is uploaded.</p></noscript>
+
+      <div id="mapwrap" class="hidden"><svg id="mapsvg" role="group" aria-label="Topic map coloured by tool stage. Use the list view for a text alternative."></svg></div>
+      <ul id="topiclist"></ul>
+      <p><button type="button" class="pill hidden" id="listmore"></button></p>
+
+      <section id="panel" class="panel hidden" aria-live="polite" tabindex="-1"></section>
+    </section>
+  </section>
+
+  <!-- ===================== METHOD (Sayers) ===================== -->
+  <section id="tab-method" class="tab hidden">
+    <p class="eyebrow" id="method">A homeschool learning framework · Sayers, “The Lost Tools of Learning” (1947)</p>
+    <h1>The method</h1>
+    <p class="lede">“The sole true end of education is simply this: to teach men how to learn for themselves.”
+    Schools teach subjects and forget the tools used to learn them. This site puts Sayers’ three tools,
+    store, test, say, over the Marble topic graph, so a parent can see what work a child is ready
+    to practise on any material next. Subjects are the material; the tools are the point.</p>
+
+    <div class="cards" id="toolcards">
+      <button class="card st-grammar" data-stage-jump="grammar" type="button">
+        <span class="tool">Grammar · store</span><br><span class="who">the Poll-parrot: happy to recite, resists “why”</span><br><strong>Sayers’ sketch: begun as early as chanting pleases; formal Grammar ≈ ages 9–11 (pp.12, 18)</strong>
+        <span class="carddesc">Chant, recite, memorise, accumulate. Names, tables, dates, specimens, stored accurately so reason has material to work on.</span>
+      </button>
+      <button class="card st-dialectic" data-stage-jump="dialectic" type="button">
+        <span class="tool">Dialectic · test</span><br><span class="who">the Pert: argues back, asks “how do you know?”</span><br><strong>Sayers’ sketch: Dialectic ≈ ages 12–14 (Pert sets in ~Lower Fourth, pp.11, 18)</strong>
+        <span class="carddesc">Define terms, make accurate statements, find the fallacy, in headlines and in your own draft. Cut a draft by a quarter.</span>
+      </button>
+      <button class="card st-rhetoric" data-stage-jump="rhetoric" type="button">
+        <span class="tool">Rhetoric · say</span><br><span class="who">the Poetic: wants a hearing, revises for effect</span><br><strong>Sayers’ sketch: Rhetoric from ≈ age 14 (Poetic Age, ~puberty, pp.11, 18)</strong>
+        <span class="carddesc">Narrate to a real listener, present in order, defend under questions. Go deep in one or two subjects; keep a few open.</span>
+      </button>
     </div>
 
-    <p class="legend">
-      <span><span class="dot d-grammar"></span><span id="c-grammar">Grammar</span></span>
-      <span><span class="dot d-dialectic"></span><span id="c-dialectic">Dialectic</span></span>
-      <span><span class="dot d-rhetoric"></span><span id="c-rhetoric">Rhetoric</span></span>
-      <span><span class="dot d-cross-stage"></span><span id="c-cross-stage">Cross-stage</span></span>
-      <span><span class="dot d-untagged"></span><span id="c-untagged">Untagged yet</span></span>
-      <span class="muted">solid line = must come first · dashed = would help</span>
-    </p>
-    <p id="counts" class="muted">Loading topics…</p>
-    <p id="loaderror" class="hidden"></p>
-    <noscript><p class="note">JavaScript is needed to load the topic list and keep your ticks. Nothing is uploaded.</p></noscript>
+    <div class="note">
+      <p><strong>How tools and ages fit together.</strong> A tag names the <em>tool work</em> a Marble topic gives practice in (store, test, or say), not a grade level. The tag sits on the Marble topic, and Marble’s own age range stays with that topic on every panel. Many tagged topics are younger than Sayers’ sketch of a stage, because a child can practise a tool move early. Her ages are a sketch from the essay, not a timetable; the readiness cue and your child decide what fits. <a href="#explorer">Explore the topics</a>.</p>
+    </div>
 
-    <div id="mapwrap" class="hidden"><svg id="mapsvg" role="group" aria-label="Topic map coloured by tool stage. Use the list view for a text alternative."></svg></div>
-    <ul id="topiclist"></ul>
+    <h2 id="parentfirst">Parents first</h2>
+    <p>Sayers is blunt about this. Teachers must have done the discipline themselves before setting it for a child (essay pp.17, 19–20).
+    So in this home the parent practises first, every day, in short bursts. Only then does the child do the same exercise.</p>
+    <ul>
+      <li><strong>Store:</strong> parent recites today’s paradigm, character set or passage aloud accurately, before the child chants it.</li>
+      <li><strong>Test:</strong> parent defines today’s terms, spots one fallacy in print, and cuts one of their own paragraphs by a quarter, out loud.</li>
+      <li><strong>Say:</strong> parent explains one thing back in their own words to a real listener, before the child teaches it back.</li>
+    </ul>
+    <p>Log it each day on the <a href="#today">Progress tab</a>.</p>
+    <div class="spine">
+      <div class="card st-grammar"><h3>Latin, and/or Greek</h3>
+        <p>The backbone languages of European civilisation, and Sayers’ own key exercise: one inflected language learned by chanting its forms young, held accurately for later argument. Parent stays ahead: learn today’s declension first, then set it.</p></div>
+      <div class="card st-grammar"><h3>Classical Chinese</h3>
+        <p>For reading the ancient texts behind Asian civilisations unaided. Its store work is characters and memorised texts recited aloud, a different grammar from Latin’s, the same tool: accurate stock, stored young. Parent learns today’s characters and passage first.</p></div>
+      <div class="card st-untagged"><h3>Why these?</h3>
+        <p>Marble’s graph has no Latin, Greek or Chinese topics, the spine is parallel material we choose, not Marble tags. Marble topics are the practice ground; the stage colour names the <em>tool work</em>, never the topic’s worth. See <a href="https://github.com/TMFNK/Lost-Tools-Taxonomy/blob/main/docs/LANGUAGE-SPINE.md">Language spine notes</a>.</p></div>
+    </div>
 
-    <section id="panel" class="panel hidden" aria-live="polite" tabindex="-1"></section>
+    <h2 id="symptoms">Watch for the symptoms first</h2>
+    <p>Sayers lists symptoms before syllabuses (essay pp.3–6). Tap one to see the matching tool work:</p>
+    <div class="symptoms">
+      <div class="symptom"><strong>Can’t define terms, or switches a term’s meaning mid-argument?</strong><br>
+        The <em>test</em> tool is missing: define before arguing, spot the fallacy, say why it fails.<br>
+        <button type="button" class="pill" data-stage-jump="dialectic">See test work</button></div>
+      <div class="symptom"><strong>Can’t find the right passage, or tell a sound book from a showy one?</strong><br>
+        The <em>store</em> tool is shallow: accurate stock, held ready, is what judgement works on.<br>
+        <button type="button" class="pill" data-stage-jump="grammar">See store work</button></div>
+      <div class="symptom"><strong>Can recite and argue, but can’t hold a listener?</strong><br>
+        The <em>say</em> habit is missing. Knowledge can be sitting there and still not come out as speech. Practise narrating, presenting, and defending, live.<br>
+        <button type="button" class="pill" data-stage-jump="rhetoric">See say work</button></div>
+    </div>
+    <p class="muted">Symptoms are information, not failure. A child is never “behind” here, only ready for, or not yet ready for, the next tool work.</p>
   </section>
 
   <footer>
@@ -299,9 +421,10 @@
     licensed under ODbL 1.0 (database) and CC BY-SA 4.0 (content). Upstream pinned at commit
     <a href="https://github.com/withmarbleapp/os-taxonomy/commit/d0e68328407b5c60a45f1e40bc0ef3a4e601284e">d0e6832</a>,
     see <a href="https://github.com/TMFNK/Lost-Tools-Taxonomy/blob/main/docs/UPSTREAM.md">docs/UPSTREAM.md</a>.
+    Parent summaries on the Progress tab are Marble’s cluster summaries, used under CC BY-SA 4.0.
     Our code and overlay: GNU AGPL v3.0 (<a href="LICENSE-CODE">LICENSE-CODE</a>); Marble database: ODbL 1.0 (<a href="LICENSE">LICENSE</a>);
     Marble text: CC BY-SA 4.0 (<a href="LICENSE-CONTENT">LICENSE-CONTENT</a>).</p>
-    <p>Your child’s name and every tick stay in this browser, nothing is uploaded, there are no accounts. Export downloads your own copy without the name.
+    <p>Your children’s names, ages and every tick stay in this browser, nothing is uploaded, there are no accounts. A backup file never includes the name.
     Read Sayers herself: <a href="https://www.pccs.org/wp-content/uploads/2016/06/LostToolsOfLearning-DorothySayers.pdf">The Lost Tools of Learning (PDF)</a> ·
     <a href="https://tmfnk.com/read/articles/lost-tools-of-learning-dorothy-sayers/">TMFNK article</a>. Design notes:
     <a href="https://github.com/TMFNK/Lost-Tools-Taxonomy/blob/main/docs/SAYERS-ALIGNMENT.md">Sayers alignment</a> ·
@@ -310,7 +433,10 @@
   </footer>
 </main>
 
+<section id="printreport" aria-hidden="true"></section>
+
 <script src="frontier.js"></script>
+<script src="progress.js"></script>
 <script>
 "use strict";
 const CORE = ["Learning to Learn", "English", "Mathematics"];
@@ -323,17 +449,22 @@ const SAYERS_SKETCH = {
   "cross-stage":"Sayers’ sketch: spans the stages this bridges (pp.11, 18)"
 };
 const STAGE_COLOR = {grammar:"#2e7d32",dialectic:"#1565c0",rhetoric:"#6a1b9a","cross-stage":"#ef6c00",untagged:"#8a8f8c"};
-const SLUG_BY_STAGE = {grammar:"grammar",dialectic:"dialectic",rhetoric:"rhetoric","cross-stage":"cross-stage",untagged:"untagged"};
 const slugify = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const scrollBehavior = () => REDUCED_MOTION ? "auto" : "smooth";
+const LIST_PAGE = 100;
+const BACKUP_AFTER_DAYS = 14, BACKUP_MIN_TICKS = 5;
+const PER_CHILD_KEYS = ["lt-done-v1","lt-cues-v1","lt-done-dates-v1","lt-cue-dates-v1","lt-last-export-v1"];
 
 let DATA=null, byId=new Map(), prereqOf=new Map(), dependentsOf=new Map(), depthOf=new Map();
 let subjectBySlug=new Map(), subjectsCount=new Map(), typesList=[];
-const state = { stage:"all", subjects:null, type:"all", q:"", view:"list" }; // subjects:null = core, empty Set = all; list is the simple default view
+const state = { stage:"all", subjects:null, type:"all", q:"", view:"list", domain:null, maxAge:null, limit:LIST_PAGE }; // subjects:null = core, empty Set = all
+let currentTab = "progress";
+let includeOlder = false;
+const openSubjects = new Set();
 
-// Local state: ticks, observation dates, and parent practice live only in localStorage.
+// Local state: everything lives only in localStorage.
 function lsGet(key, fallback){ try { const v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); } catch { return fallback; } }
 function lsSet(key, value){ try { localStorage.setItem(key, JSON.stringify(value)); } catch {} }
 function isRecord(v){ return !!v && typeof v === "object" && !Array.isArray(v); }
@@ -348,17 +479,42 @@ function shiftDate(iso, delta){
 }
 function dateFromIso(iso){ const [y,m,d] = iso.split("-").map(Number); return new Date(y, m-1, d); }
 
-let doneSet = new Set(lsGet("lt-done-v1", []));
-let cueSet = new Set(lsGet("lt-cues-v1", []));
-let doneDates = lsGet("lt-done-dates-v1", {});
-let cueDates = lsGet("lt-cue-dates-v1", {});
-if (!isRecord(doneDates)) doneDates = {};
-if (!isRecord(cueDates)) cueDates = {};
+// Children (profiles). The first child keeps the original, unsuffixed storage keys,
+// so progress saved before profiles existed is still there. Parent practice is
+// the household's, so it is shared by every child.
+let profiles = [], activeId = "p1";
+let doneSet = new Set(), cueSet = new Set(), doneDates = {}, cueDates = {}, lastExportAt = null;
 let parentLog = lsGet("lt-parent-log-v1", {});
 if (!isRecord(parentLog)) parentLog = {};
-let lastExportAt = typeof lsGet("lt-last-export-v1", null) === "string" ? lsGet("lt-last-export-v1", null) : null;
+let parentToday = {store:false, test:false, say:false};
 let currentTopicId = null;
 
+const pkey = (base, id = activeId) => id === "p1" ? base : base + "@" + id;
+function activeProfile(){ return profiles.find((p)=>p.id === activeId) || profiles[0]; }
+function childLabel(p, i){ return p.name.trim() || `Child ${i+1}`; }
+function profileName(){ return activeProfile().name.trim(); }
+function saveProfiles(){ lsSet("lt-profiles-v1", profiles); lsSet("lt-active-v1", activeId); }
+function loadProfiles(){
+  let ps = lsGet("lt-profiles-v1", null);
+  if (!Array.isArray(ps) || !ps.length || !ps.every((p)=>isRecord(p) && typeof p.id === "string")) {
+    let legacy = "";
+    try { legacy = localStorage.getItem("lt-name") || ""; } catch {}
+    ps = [{id:"p1", name:legacy, age:null}];
+  }
+  profiles = ps.map((p)=>({id:p.id, name:typeof p.name === "string" ? p.name : "", age:Number.isInteger(p.age) && p.age >= 3 && p.age <= 18 ? p.age : null}));
+  const a = lsGet("lt-active-v1", null);
+  activeId = profiles.some((p)=>p.id === a) ? a : profiles[0].id;
+  saveProfiles();
+}
+function loadState(){
+  doneSet = sanitizeIdSet(lsGet(pkey("lt-done-v1"), []));
+  cueSet = sanitizeIdSet(lsGet(pkey("lt-cues-v1"), []));
+  doneDates = lsGet(pkey("lt-done-dates-v1"), {}); if (!isRecord(doneDates)) doneDates = {};
+  cueDates = lsGet(pkey("lt-cue-dates-v1"), {}); if (!isRecord(cueDates)) cueDates = {};
+  const le = lsGet(pkey("lt-last-export-v1"), null);
+  lastExportAt = typeof le === "string" ? le : null;
+  parentToday = loadParent();
+}
 function loadParent(){
   const today = todayStr();
   // Migrate the old single-day key into the dated practice log.
@@ -369,12 +525,11 @@ function loadParent(){
   const p = parentLog[today];
   return isRecord(p) ? {store:!!p.store, test:!!p.test, say:!!p.say} : {store:false, test:false, say:false};
 }
-let parentToday = loadParent();
 function saveTicks(){
-  lsSet("lt-done-v1", [...doneSet]);
-  lsSet("lt-cues-v1", [...cueSet]);
-  lsSet("lt-done-dates-v1", doneDates);
-  lsSet("lt-cue-dates-v1", cueDates);
+  lsSet(pkey("lt-done-v1"), [...doneSet]);
+  lsSet(pkey("lt-cues-v1"), [...cueSet]);
+  lsSet(pkey("lt-done-dates-v1"), doneDates);
+  lsSet(pkey("lt-cue-dates-v1"), cueDates);
 }
 function saveParent(){
   parentLog[todayStr()] = {...parentToday};
@@ -400,6 +555,8 @@ function parseURL(){
   const stage = p.get("stage"); if (STAGES.some(([k])=>k===stage)) state.stage = stage;
   const type = p.get("type"); if (type) state.type = type;
   const q = p.get("q"); if (q) state.q = q;
+  const domain = p.get("domain"); if (domain) state.domain = domain;
+  const maxage = parseInt(p.get("maxage"), 10); if (Number.isInteger(maxage) && maxage >= 3 && maxage <= 18) state.maxAge = maxage;
   const view = p.get("view"); if (view === "map" || view === "list") state.view = view;
   const subj = p.get("subjects");
   if (subj && subj !== "core" && subj !== "all"){
@@ -412,6 +569,7 @@ function effectiveSubjects(){
   return state.subjects;
 }
 function writeURL(){
+  if (currentTab !== "explore") return;
   const p = new URLSearchParams();
   const eff = state.subjects;
   if (eff === null) p.set("subjects","core");
@@ -420,8 +578,10 @@ function writeURL(){
   if (state.stage !== "all") p.set("stage", state.stage);
   if (state.type !== "all") p.set("type", state.type);
   if (state.q) p.set("q", state.q);
+  if (state.domain) p.set("domain", state.domain);
+  if (state.maxAge != null) p.set("maxage", String(state.maxAge));
   if (state.view !== "list") p.set("view", state.view);
-  history.replaceState(null,"", "?" + p.toString() + (location.hash || "#map"));
+  history.replaceState(null,"", "?" + p.toString() + (location.hash || "#explorer"));
 }
 function stageOf(t){ return t.sayers ? t.sayers.sayers_stage : "untagged"; }
 function visibleTopics(){
@@ -432,10 +592,40 @@ function visibleTopics(){
     if (state.stage !== "all" && stageOf(t) !== state.stage) return false;
     if (!allSubjects && !eff.has(t.subject)) return false;
     if (state.type !== "all" && t.type !== state.type) return false;
+    if (state.domain && t.domain !== state.domain) return false;
+    if (state.maxAge != null && t.ageRangeStart > state.maxAge && !doneSet.has(t.id)) return false;
     if (q && !(t.name + " " + (t.description||"")).toLowerCase().includes(q)) return false;
     return true;
   });
 }
+
+// ---------- Tabs ----------
+const ROUTES = {progress:"progress", subjects:"progress", today:"progress", frontier:"progress", data:"progress",
+  explorer:"explore", map:"explore", method:"method", parentfirst:"method", symptoms:"method"};
+function showTab(tab, anchor){
+  const changed = tab !== currentTab;
+  currentTab = tab;
+  for (const n of ["progress","explore","method"]) {
+    document.getElementById("tab-" + n).classList.toggle("hidden", n !== tab);
+  }
+  document.querySelectorAll("[data-tab]").forEach((a)=>{
+    if (a.dataset.tab === tab) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+  });
+  if (tab === "explore" && DATA) { renderExplore(); }
+  const target = anchor && document.getElementById(anchor);
+  if (target && anchor !== "progress" && anchor !== "method" && anchor !== "explorer") target.scrollIntoView({behavior:scrollBehavior()});
+  else if (changed || anchor) window.scrollTo({top:0, behavior:scrollBehavior()});
+}
+function routeFromHash(){
+  const h = location.hash.replace(/^#/, "");
+  if (h.startsWith("t/")) { if (DATA) openTopic(decodeURIComponent(h.slice(2))); return; }
+  if (ROUTES[h]) showTab(ROUTES[h], h);
+}
+function goTo(hash){
+  if (location.hash === hash) routeFromHash(); else location.hash = hash;
+}
+
+// ---------- Rendering: explore ----------
 function renderPills(){
   const sp = document.getElementById("stagepills");
   sp.innerHTML = STAGES.map(([k,label]) =>
@@ -455,6 +645,10 @@ function renderPills(){
   document.getElementById("searchbox").value = state.q;
   document.getElementById("viewmap").setAttribute("aria-pressed", state.view==="map");
   document.getElementById("viewlist").setAttribute("aria-pressed", state.view==="list");
+  let chips = "";
+  if (state.domain) chips += `<button type="button" class="pill" data-clear="domain">Area: ${esc(state.domain)} ✕</button>`;
+  if (state.maxAge != null) chips += `<button type="button" class="pill" data-clear="maxage">Introduced up to age ${state.maxAge} ✕</button>`;
+  document.getElementById("activefilters").innerHTML = chips;
 }
 function chip(t){
   const st = stageOf(t);
@@ -475,118 +669,32 @@ function countsLine(vis){
   document.getElementById("counts").textContent =
     `Showing ${vis.length} of ${total.toLocaleString()} topics · ${tagged} tagged so far (draft tags are labelled draft) · grey = not tagged yet, never guessed.`;
 }
-function renderParent(){
-  const el = document.getElementById("parentdate");
-  if (el) el.textContent = "Today is " + new Date().toLocaleDateString(undefined, {weekday:"long", day:"numeric", month:"long"}) + ".";
-  for (const k of ["store","test","say"]){
-    const box = document.getElementById("parent-" + k);
-    if (box) box.checked = !!parentToday[k];
-  }
+function tickBox(t){
+  return `<label class="tick"><input type="checkbox" data-tick="${esc(t.id)}"${doneSet.has(t.id) ? " checked" : ""} aria-label="Can do unaided: ${esc(t.name)}"></label>`;
 }
-function renderProgress(readyCount){
-  const done = [...doneSet].map(id=>byId.get(id)).filter(Boolean);
-  const stageRank = ["grammar","dialectic","rhetoric","cross-stage","untagged"];
-  const byStage = {grammar:0, dialectic:0, rhetoric:0, "cross-stage":0, untagged:0};
-  for (const t of done) byStage[stageOf(t)]++;
-  document.getElementById("stat-done").textContent = doneSet.size.toLocaleString();
-  document.getElementById("stat-cues").textContent = cueSet.size.toLocaleString();
-  document.getElementById("stat-ready").textContent = readyCount.toLocaleString();
-
-  const bar = document.getElementById("stagebar");
-  const legend = document.getElementById("stagelegend");
-  const totalDone = done.length;
-  if (totalDone > 0) {
-    bar.innerHTML = stageRank.filter(k=>byStage[k]>0).map(k=>
-      `<span class="sb-${k}" style="width:${(byStage[k]/totalDone*100).toFixed(2)}%" title="${STAGE_LABEL[k]||"Untagged"}: ${byStage[k]}"></span>`
-    ).join("");
-    bar.setAttribute("aria-label", "Ticked topics by tool work: " + stageRank.map(k=>`${STAGE_LABEL[k]||"Untagged"} ${byStage[k]}`).join(", "));
-    legend.innerHTML = stageRank.filter(k=>byStage[k]>0).map(k=>
-      `<span><span class="dot d-${k}"></span>${esc(STAGE_LABEL[k]||"Untagged")} ${byStage[k]}</span>`
-    ).join("");
-  } else {
-    bar.innerHTML = "";
-    bar.setAttribute("aria-label", "No topics ticked yet");
-    legend.innerHTML = `<span class="muted">Ticked topics will show here by tool work.</span>`;
-  }
-
-  const today = todayStr();
-  const days = [];
-  for (let i = 6; i >= 0; i--){
-    const iso = shiftDate(today, -i);
-    const p = isRecord(parentLog[iso]) ? parentLog[iso] : {};
-    days.push({iso, p});
-  }
-  const week = document.getElementById("pracweek");
-  week.innerHTML = days.map(({iso,p})=>{
-    const d = dateFromIso(iso);
-    const wd = i18nWeekday(d);
-    const title = `${iso}: ${["store","test","say"].filter(k=>p[k]).map(k=>k).join(", ") || "no practice logged"}`;
-    return `<div class="pday${iso===today ? " today" : ""}" title="${esc(title)}" aria-label="${esc(title)}">` +
-      `<b>${esc(wd)}</b><span class="pdots">` +
-      ["store","test","say"].map(k=>`<span class="pdot${p[k] ? " on" : ""}"></span>`).join("") +
-      `</span></div>`;
-  }).join("");
-  const weekDays = days.filter(d=>dayAny(d.p)).length;
-  const streak = practiceStreak(parentLog);
-  const allDays = practiceDayCount(parentLog);
-  document.getElementById("practiceline").textContent = allDays > 0
-    ? `Parent practice: ${weekDays} of the last 7 days · current streak ${streak} day${streak===1?"":"s"} · ${allDays} day${allDays===1?"":"s"} logged.`
-    : "Parent practice: no days logged yet. Tick a box after practicing today.";
-  document.getElementById("lastexport").textContent = lastExportAt
-    ? `Last export: ${new Date(lastExportAt).toLocaleString()}.`
-    : "No export yet. Export downloads a dated JSON copy you can keep or move to another browser.";
+function rowHtml(t, inner){
+  return `<li class="trow">${tickBox(t)}<button type="button" data-topic="${esc(t.id)}">${inner}</button></li>`;
 }
-function i18nWeekday(d){
-  try { return d.toLocaleDateString(undefined, {weekday:"short"}); } catch { return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()]; }
-}
-function frontierItemHtml(x){
-  const t = byId.get(x.id);
-  const help = x.wouldHelp.length
-    ? `<span class="muted">would help: ${x.wouldHelp.slice(0,3).map((p)=>esc(byId.get(p)?.name || p)).join(", ")}${x.wouldHelp.length>3 ? "…" : ""}</span>` : "";
-  return `<li><button type="button" data-topic="${esc(t.id)}"><strong>${esc(t.name)}</strong>${chip(t)}<span class="muted">${esc(t.subject)}</span>${help}</button></li>`;
-}
-function renderFrontier(){
-  const countsEl = document.getElementById("frontiercounts");
-  const listEl = document.getElementById("frontierlist");
-  if (!DATA || !countsEl || !listEl) return;
-  const ready = window.computeFrontier(DATA.topics, DATA.dependencies, doneSet, cueSet);
-  const tagged = ready.filter(x=>byId.get(x.id)?.sayers);
-  const untagged = ready.filter(x=>byId.get(x.id) && !byId.get(x.id).sayers);
-
-  countsEl.textContent = `${doneSet.size} topic${doneSet.size===1?"":"s"} ticked “can do unaided” · ${cueSet.size} readiness cue${cueSet.size===1?"":"s"} observed · ${ready.length} ready for next`;
-  renderProgress(ready.length);
-
-  const CAP = 200;
-  listEl.innerHTML = tagged.slice(0, CAP).map(frontierItemHtml).join("") ||
-    `<li class="emptyrow">No tagged topics are ready yet. Open a tagged topic below, read its readiness cue, tick the hard prerequisites your child can already do unaided, and tick the cue when you have seen it at home.</li>`;
-  document.getElementById("frontiermore").textContent =
-    tagged.length > CAP ? `Showing the first ${CAP} of ${tagged.length.toLocaleString()} tagged ready topics. Use the search and filters under Explore to browse individual topics.` : "";
-
-  const UCAP = 100;
-  const details = document.getElementById("startpoints");
-  details.hidden = untagged.length === 0;
-  document.getElementById("startsummary").textContent =
-    `Untagged starting points and ready topics (${untagged.length})`;
-  document.getElementById("untaggedlist").innerHTML = untagged.slice(0, UCAP).map(frontierItemHtml).join("");
-  document.getElementById("untaggedmore").textContent =
-    untagged.length > UCAP ? `Showing the first ${UCAP} of ${untagged.length.toLocaleString()} untagged ready topics. Use the search and filters under Explore to browse individual topics.` : "";
-}
-function frontierMsg(text){ const el = document.getElementById("frontiermsg"); if (el) el.textContent = text; }
-function render(){
+function renderExplore(){
   renderPills();
   const vis = visibleTopics();
   countsLine(vis);
   document.getElementById("mapwrap").classList.toggle("hidden", state.view !== "map");
   document.getElementById("topiclist").classList.toggle("hidden", state.view !== "list");
-  if (state.view === "map") renderMap(vis); else renderList(vis);
-  renderFrontier();
+  const more = document.getElementById("listmore");
+  if (state.view === "map") { renderMap(vis); more.classList.add("hidden"); } else renderList(vis);
   writeURL();
 }
 function renderList(vis){
   const ul = document.getElementById("topiclist");
-  ul.innerHTML = vis.map((t)=>
-    `<li><button type="button" data-topic="${esc(t.id)}"><strong>${esc(t.name)}</strong>${chip(t)}<span class="muted">${esc(t.subject)} · ages ${t.ageRangeStart}–${t.ageRangeEnd}</span></button></li>`
+  const shown = vis.slice(0, state.limit);
+  ul.innerHTML = shown.map((t)=>
+    rowHtml(t, `<strong>${esc(t.name)}</strong>${chip(t)}<span class="muted">${esc(t.subject)} · ages ${t.ageRangeStart}–${t.ageRangeEnd}</span>`)
   ).join("") || `<li class="emptyrow">No topics match. Try clearing the search or choosing All subjects.</li>`;
+  const more = document.getElementById("listmore");
+  const left = vis.length - shown.length;
+  more.classList.toggle("hidden", left <= 0);
+  more.textContent = `Show ${Math.min(LIST_PAGE, left)} more (${left.toLocaleString()} not shown yet)`;
 }
 function renderMap(vis){
   const svg = document.getElementById("mapsvg");
@@ -607,7 +715,7 @@ function renderMap(vis){
   const W = 120 + depths.length*185, H = 52 + maxRows*DY;
   const showLabels = vis.length <= 120;
   const visIds = new Set(vis.map(t=>t.id));
-  let s = `<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"/>`;
+  let s = `<rect x="0" y="0" width="${W}" height="${H}" fill="var(--card)"/>`;
   for (const dep of DATA.dependencies){
     if (!visIds.has(dep.topicId) || !visIds.has(dep.prerequisiteId)) continue;
     const a = pos.get(dep.prerequisiteId), b = pos.get(dep.topicId);
@@ -626,6 +734,234 @@ function renderMap(vis){
   svg.setAttribute("width", W); svg.setAttribute("height", H);
   svg.innerHTML = s;
 }
+
+// ---------- Rendering: dashboard ----------
+function scoped(){
+  return window.LTProgress.scopeTopics(DATA.topics, activeProfile().age, doneSet, includeOlder);
+}
+function doneByStage(){
+  const out = {grammar:0, dialectic:0, rhetoric:0, "cross-stage":0, untagged:0};
+  for (const id of doneSet) { const t = byId.get(id); if (t) out[stageOf(t)]++; }
+  return out;
+}
+function renderChildBar(){
+  const sel = document.getElementById("childselect");
+  sel.innerHTML = profiles.map((p,i)=>`<option value="${esc(p.id)}">${esc(childLabel(p,i))}</option>`).join("");
+  sel.value = activeId;
+  const p = activeProfile();
+  const nameEl = document.getElementById("childname");
+  if (document.activeElement !== nameEl) nameEl.value = p.name;
+  document.getElementById("childage").value = p.age == null ? "" : String(p.age);
+  document.getElementById("delchild").disabled = profiles.length < 2;
+  document.getElementById("childhint").textContent = p.age == null
+    ? "Choose your child’s age to focus the dashboard on topics that fit now. The name only personalises the questions you ask; it is never saved in a backup."
+    : `Most Marble topics are written for ages 3 to 12. A child of ${p.age} sees the topics Marble introduces up to age ${p.age} by default.`;
+}
+function renderStats(){
+  const days = [];
+  const today = todayStr();
+  for (let i = 0; i < 7; i++) days.push(parentLog[shiftDate(today, -i)]);
+  document.getElementById("stat-done").textContent = doneSet.size.toLocaleString();
+  document.getElementById("stat-cues").textContent = cueSet.size.toLocaleString();
+  document.getElementById("stat-practice").textContent = `${days.filter(dayAny).length}/7`;
+}
+function summaryFor(s, d, age){
+  const c = window.LTProgress.pickCluster(DATA.clusters, s.subject, d.domain, age);
+  if (c) return `<p>${esc(c.summary)}</p><p class="muted small">Marble parent summary, topics from age ${c.ageRangeStart}.</p>`;
+  const names = d.ids.map((id)=>byId.get(id)).sort((a,b)=>a.ageRangeStart-b.ageRangeStart || a.name.localeCompare(b.name)).slice(0,3).map((t)=>t.name);
+  return `<p class="muted">Includes: ${esc(names.join(", "))}${d.total > 3 ? ", …" : ""}</p>`;
+}
+function barHtml(done, total){
+  const pct = total ? Math.round(done / total * 100) : 0;
+  return `<span class="bar" role="img" aria-label="${done} of ${total} topics ticked"><i style="width:${pct}%"></i></span>`;
+}
+function renderSubjects(){
+  const p = activeProfile(), age = p.age;
+  const scope = scoped();
+  const roll = window.LTProgress.rollup(scope, doneSet);
+  const scopeEl = document.getElementById("scopeline");
+  const olderWrap = document.getElementById("olderlabel");
+  olderWrap.classList.toggle("hidden", age == null);
+  document.getElementById("includeolder").checked = includeOlder;
+  scopeEl.textContent = age == null
+    ? `No age set, so all ${scope.length.toLocaleString()} topics are counted. Choose your child’s age above to focus on what fits now.`
+    : includeOlder
+      ? `Counting all ${scope.length.toLocaleString()} topics, including ones Marble introduces after age ${age}.`
+      : `Counting the ${scope.length.toLocaleString()} topics Marble introduces up to age ${age}, plus anything you have already ticked.`;
+  document.getElementById("subjectcards").innerHTML = roll.map((s)=>{
+    const open = openSubjects.has(s.subject) ? " open" : "";
+    const doms = s.domains.map((d)=>
+      `<div class="dom"><div class="domhead"><strong>${esc(d.domain)}</strong>${barHtml(d.done, d.total)}<span class="subjcount">${d.done} of ${d.total} ticked</span></div>` +
+      summaryFor(s, d, age) +
+      `<button type="button" class="pill" data-open-subject="${esc(s.subject)}" data-open-domain="${esc(d.domain)}">See these topics</button></div>`
+    ).join("");
+    return `<details class="subj" data-subject-card="${esc(s.subject)}"${open}><summary><strong>${esc(s.subject)}</strong>${barHtml(s.done, s.total)}<span class="subjcount">${s.done} of ${s.total} ticked</span></summary><div class="domains">${doms}</div></details>`;
+  }).join("") || `<p class="muted">No topics in view.</p>`;
+}
+function renderActivity(){
+  const L = window.LTProgress;
+  const counts = L.weeklyCounts(doneDates, todayStr(), 8);
+  const max = Math.max(1, ...counts);
+  document.getElementById("weeks").innerHTML = counts.map((n,i)=>{
+    const ago = 7 - i;
+    const label = ago === 0 ? "This week" : `${ago} week${ago===1?"":"s"} ago`;
+    return `<div title="${esc(label)}: ${n}"><span>${n || ""}</span><i class="${n ? "" : "zero"}" style="height:${n ? Math.max(6, Math.round(n/max*60)) : 2}px"></i></div>`;
+  }).join("");
+  document.getElementById("weeks").setAttribute("aria-label", "Topics ticked per week, oldest first: " + counts.join(", "));
+  const total = counts.reduce((a,b)=>a+b,0);
+  document.getElementById("weekslabel").textContent = total
+    ? `${total} topic${total===1?"":"s"} ticked in the last 8 weeks (oldest on the left).`
+    : "Nothing ticked in the last 8 weeks yet.";
+  const recent = L.recentTicks(doneDates, 8).filter((r)=>byId.has(r.id) && doneSet.has(r.id));
+  document.getElementById("recentlist").innerHTML = recent.map((r)=>{
+    const t = byId.get(r.id);
+    return `<li><button type="button" data-topic="${esc(t.id)}"><strong>${esc(t.name)}</strong><span class="muted">${esc(t.subject)} · ticked ${esc(r.date)}</span></button></li>`;
+  }).join("") || `<li class="emptyrow muted">Topics you tick will show up here.</li>`;
+
+  const done = [...doneSet].map(id=>byId.get(id)).filter(Boolean);
+  const byStage = doneByStage();
+  const stageRank = ["grammar","dialectic","rhetoric","cross-stage","untagged"];
+  const bar = document.getElementById("stagebar"), legend = document.getElementById("stagelegend");
+  if (done.length > 0) {
+    bar.innerHTML = stageRank.filter(k=>byStage[k]>0).map(k=>
+      `<span class="sb-${k}" style="width:${(byStage[k]/done.length*100).toFixed(2)}%" title="${STAGE_LABEL[k]||"Untagged"}: ${byStage[k]}"></span>`
+    ).join("");
+    bar.setAttribute("aria-label", "Ticked topics by tool work: " + stageRank.map(k=>`${STAGE_LABEL[k]||"Untagged"} ${byStage[k]}`).join(", "));
+    legend.innerHTML = stageRank.filter(k=>byStage[k]>0).map(k=>
+      `<span><span class="dot d-${k}"></span>${esc(STAGE_LABEL[k]||"Untagged")} ${byStage[k]}</span>`
+    ).join("");
+  } else {
+    bar.innerHTML = "";
+    bar.setAttribute("aria-label", "No topics ticked yet");
+    legend.innerHTML = `<span class="muted">Ticked topics will show here by tool work.</span>`;
+  }
+}
+function renderParent(){
+  const el = document.getElementById("parentdate");
+  if (el) el.textContent = "Today is " + new Date().toLocaleDateString(undefined, {weekday:"long", day:"numeric", month:"long"}) + ".";
+  for (const k of ["store","test","say"]){
+    const box = document.getElementById("parent-" + k);
+    if (box) box.checked = !!parentToday[k];
+  }
+  const today = todayStr();
+  const days = [];
+  for (let i = 6; i >= 0; i--){
+    const iso = shiftDate(today, -i);
+    const p = isRecord(parentLog[iso]) ? parentLog[iso] : {};
+    days.push({iso, p});
+  }
+  document.getElementById("pracweek").innerHTML = days.map(({iso,p})=>{
+    const d = dateFromIso(iso);
+    const wd = i18nWeekday(d);
+    const title = `${iso}: ${["store","test","say"].filter(k=>p[k]).join(", ") || "no practice logged"}`;
+    return `<div class="pday${iso===today ? " today" : ""}" title="${esc(title)}" aria-label="${esc(title)}">` +
+      `<b>${esc(wd)}</b><span class="pdots">` +
+      ["store","test","say"].map(k=>`<span class="pdot${p[k] ? " on" : ""}"></span>`).join("") +
+      `</span></div>`;
+  }).join("");
+  const weekDays = days.filter(d=>dayAny(d.p)).length;
+  const streak = practiceStreak(parentLog);
+  const allDays = practiceDayCount(parentLog);
+  document.getElementById("practiceline").textContent = allDays > 0
+    ? `Parent practice: ${weekDays} of the last 7 days · current streak ${streak} day${streak===1?"":"s"} · ${allDays} day${allDays===1?"":"s"} logged.`
+    : "Parent practice: no days logged yet. Tick a box after practicing today.";
+}
+function i18nWeekday(d){
+  try { return d.toLocaleDateString(undefined, {weekday:"short"}); } catch { return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()]; }
+}
+function renderBackup(){
+  const days = window.LTProgress.daysSince(lastExportAt, todayStr());
+  const el = document.getElementById("backupnote");
+  const due = doneSet.size >= BACKUP_MIN_TICKS && (days === null || days >= BACKUP_AFTER_DAYS);
+  el.classList.toggle("hidden", !due);
+  if (due) {
+    el.innerHTML = `<p><strong>Back up ${esc(profileName() || "this child")}’s progress.</strong> ${days === null
+      ? "It is saved only in this browser, so clearing the browser would erase it."
+      : `Your last backup was ${days} days ago.`}</p><p><button type="button" class="pill" id="backupnow">Download backup now</button></p>`;
+  }
+  document.getElementById("lastexport").textContent = lastExportAt
+    ? `Last backup: ${new Date(lastExportAt).toLocaleString()}.`
+    : "No backup yet. A backup is a dated JSON file you can keep or restore in another browser.";
+}
+function renderDashboard(){
+  if (!DATA) return;
+  renderChildBar();
+  renderStats();
+  renderSubjects();
+  renderActivity();
+  renderParent();
+  renderBackup();
+}
+
+// ---------- Frontier ----------
+function frontierItemHtml(x){
+  const t = byId.get(x.id);
+  const help = x.wouldHelp.length
+    ? `<span class="muted">would help: ${x.wouldHelp.slice(0,3).map((p)=>esc(byId.get(p)?.name || p)).join(", ")}${x.wouldHelp.length>3 ? "…" : ""}</span>` : "";
+  return rowHtml(t, `<strong>${esc(t.name)}</strong>${chip(t)}<span class="muted">${esc(t.subject)}</span>${help}`);
+}
+function renderFrontier(){
+  const countsEl = document.getElementById("frontiercounts");
+  const listEl = document.getElementById("frontierlist");
+  if (!DATA || !countsEl || !listEl) return;
+  const ready = window.computeFrontier(DATA.topics, DATA.dependencies, doneSet, cueSet);
+  const tagged = ready.filter(x=>byId.get(x.id)?.sayers);
+  const inScope = new Set(scoped().map((t)=>t.id));
+  const untagged = ready.filter(x=>byId.get(x.id) && !byId.get(x.id).sayers && inScope.has(x.id));
+
+  countsEl.textContent = `${doneSet.size} topic${doneSet.size===1?"":"s"} ticked “can do unaided” · ${cueSet.size} readiness cue${cueSet.size===1?"":"s"} observed · ${tagged.length} tagged topic${tagged.length===1?"":"s"} ready · ${untagged.length} untagged starting point${untagged.length===1?"":"s"}`;
+  document.getElementById("stat-ready").textContent = tagged.length.toLocaleString();
+  document.getElementById("stat-ready-note").textContent = `tagged topics ready for next (+ ${untagged.length.toLocaleString()} untagged starting points)`;
+
+  const CAP = 200;
+  listEl.innerHTML = tagged.slice(0, CAP).map(frontierItemHtml).join("") ||
+    `<li class="emptyrow">No tagged topics are ready yet. A tagged topic needs its hard prerequisites ticked and its readiness cue observed: open one in Explore topics, read the cue, and tick it when you have seen it at home.</li>`;
+  document.getElementById("frontiermore").textContent =
+    tagged.length > CAP ? `Showing the first ${CAP} of ${tagged.length.toLocaleString()} tagged ready topics. Use the search and filters under Explore topics to browse individual topics.` : "";
+
+  const UCAP = 100;
+  const details = document.getElementById("startpoints");
+  details.hidden = untagged.length === 0;
+  document.getElementById("startsummary").textContent =
+    `Untagged starting points and ready topics (${untagged.length})`;
+  document.getElementById("untaggedlist").innerHTML = untagged.slice(0, UCAP).map(frontierItemHtml).join("");
+  document.getElementById("untaggedmore").textContent =
+    untagged.length > UCAP ? `Showing the first ${UCAP} of ${untagged.length.toLocaleString()} untagged ready topics. Use the search and filters under Explore topics to browse individual topics.` : "";
+}
+function frontierMsg(text){ const el = document.getElementById("frontiermsg"); if (el) el.textContent = text; }
+function renderAll(){
+  renderDashboard();
+  renderFrontier();
+  if (currentTab === "explore") renderExplore();
+}
+// A tick changed: refresh everything that depends on it, without rebuilding the explore list.
+function refreshProgress(){
+  renderDashboard();
+  renderFrontier();
+  syncTickBoxes();
+}
+function syncTickBoxes(){
+  document.querySelectorAll("input[data-tick]").forEach((el)=>{ el.checked = doneSet.has(el.dataset.tick); });
+}
+function setDone(id, checked){
+  if (checked) { doneSet.add(id); if (!doneDates[id]) doneDates[id] = todayStr(); }
+  else { doneSet.delete(id); delete doneDates[id]; }
+  saveTicks();
+  refreshProgress();
+  const box = document.getElementById("tickdone");
+  if (box && currentTopicId === id) {
+    box.checked = checked;
+    document.getElementById("doneobsdate").textContent = doneDates[id] ? `(ticked ${doneDates[id]})` : "";
+  }
+}
+function setCue(id, checked){
+  if (checked) { cueSet.add(id); if (!cueDates[id]) cueDates[id] = todayStr(); }
+  else { cueSet.delete(id); delete cueDates[id]; }
+  saveTicks();
+  refreshProgress();
+}
+
+// ---------- Topic panel ----------
 function neighbourList(ids){
   if (!ids.length) return `<span class="muted">None in this view of the graph.</span>`;
   return `<ul>` + ids.map((id)=>{
@@ -633,19 +969,21 @@ function neighbourList(ids){
     return `<li><a href="#t/${esc(id)}" data-topic="${esc(id)}">${esc(t.name)}</a> <span class="muted">(${esc(t.subject)})</span></li>`;
   }).join("") + `</ul>`;
 }
+function askText(t){
+  return String(t.assessmentPrompt || "").replaceAll("{{name}}", profileName() || "your child");
+}
 function openTopic(id){
   const t = byId.get(id); if (!t) return;
+  if (currentTab !== "explore") showTab("explore");
   const s = t.sayers;
   const pre = prereqOf.get(id) || [], post = dependentsOf.get(id) || [];
   const preHtml = pre.length ? `<ul>` + pre.map((d)=>{
     const p = byId.get(d.prerequisiteId);
     const reason = String(d.reason || "").trim();
-    const state = d.strength === "hard" ? "<strong>needs first</strong>" : "would help";
+    const strength = d.strength === "hard" ? "<strong>needs first</strong>" : "would help";
     const ticked = d.strength === "hard" && doneSet.has(d.prerequisiteId) ? " ✓" : "";
-    return `<li><a href="#t/${esc(d.prerequisiteId)}" data-topic="${esc(d.prerequisiteId)}">${esc(p ? p.name : d.prerequisiteId)}</a>, ${state}${ticked}${reason ? ": " + esc(reason) : ""}</li>`;
+    return `<li><a href="#t/${esc(d.prerequisiteId)}" data-topic="${esc(d.prerequisiteId)}">${esc(p ? p.name : d.prerequisiteId)}</a>, ${strength}${ticked}${reason ? ": " + esc(reason) : ""}</li>`;
   }).join("") + `</ul>` : `<span class="muted">None. This is a starting point in the graph.</span>`;
-  const name = (localStorage.getItem("lt-name") || "").trim();
-  const prompt = String(t.assessmentPrompt || "").replaceAll("{{name}}", name || "your child");
   currentTopicId = id;
   const doneDate = ` <span class="muted" id="doneobsdate">${doneDates[id] ? `(ticked ${esc(doneDates[id])})` : ""}</span>`;
   const cueDate = ` <span class="muted" id="cueobsdate">${cueDates[id] ? `(observed ${esc(cueDates[id])})` : ""}</span>`;
@@ -667,36 +1005,21 @@ function openTopic(id){
          : `No tool tag yet, so no Sayers sketch applies. Your child’s readiness, not the age, decides when a tool move fits.`) +
     `</dd>` +
     `<dt>Evidence to watch for</dt><dd><ul>${(t.evidence||[]).map(e=>`<li>${esc(e)}</li>`).join("")}</ul></dd></dl>` +
-    `<p><label for="childname"><strong>Child’s first name</strong> (stays in this browser, never exported):</label> ` +
-    `<input type="text" id="childname" value="${esc(name)}" autocomplete="off"></p>` +
-    `<p><strong>Ask:</strong> ${esc(prompt)}</p>` +
+    `<p id="askline"><strong>Ask:</strong> ${esc(askText(t))}</p>` +
     `<h4>Needs first</h4>${preHtml}` +
     `<h4>Unlocks next</h4>${neighbourList(post)}` +
     `<p><button type="button" class="pill" id="closepanel">Close panel</button></p>`;
   panel.classList.remove("hidden");
-  document.getElementById("childname").addEventListener("input", (ev)=>{
-    localStorage.setItem("lt-name", ev.target.value);
-    const t2 = byId.get(id);
-    const ask = [...panel.querySelectorAll("p")].find(p=>p.textContent.startsWith("Ask:"));
-    if (ask && t2) ask.innerHTML = "<strong>Ask:</strong> " + esc(String(t2.assessmentPrompt||"").replaceAll("{{name}}", ev.target.value.trim() || "your child"));
-  });
-  document.getElementById("tickdone").addEventListener("change", (ev)=>{
-    if (ev.target.checked) { doneSet.add(id); if (!doneDates[id]) doneDates[id] = todayStr(); }
-    else { doneSet.delete(id); delete doneDates[id]; }
-    saveTicks(); renderFrontier();
-    document.getElementById("doneobsdate").textContent = doneDates[id] ? `(ticked ${doneDates[id]})` : "";
-  });
+  document.getElementById("tickdone").addEventListener("change", (ev)=> setDone(id, ev.target.checked));
   const cueBox = document.getElementById("tickcue");
   if (cueBox) cueBox.addEventListener("change", (ev)=>{
-    if (ev.target.checked) { cueSet.add(id); if (!cueDates[id]) cueDates[id] = todayStr(); }
-    else { cueSet.delete(id); delete cueDates[id]; }
-    saveTicks(); renderFrontier();
+    setCue(id, ev.target.checked);
     document.getElementById("cueobsdate").textContent = cueDates[id] ? `(observed ${cueDates[id]})` : "";
   });
   document.getElementById("closepanel").addEventListener("click", ()=>{
     currentTopicId = null;
     panel.classList.add("hidden");
-    history.replaceState(null,"", location.pathname + location.search + "#map");
+    history.replaceState(null,"", location.pathname + location.search + "#explorer");
     document.getElementById("explorer").scrollIntoView({behavior:scrollBehavior()});
   });
   panel.scrollIntoView({behavior:scrollBehavior(), block:"nearest"});
@@ -735,21 +1058,80 @@ function init(data){
     dependentsOf.get(d.prerequisiteId).push(d.topicId);
   }
   computeDepths();
-  render();
-  renderParent();
-  const m = location.hash.match(/^#t\/(.+)$/);
-  if (m) openTopic(decodeURIComponent(m[1]));
+  renderAll();
+  showTab("progress");
+  routeFromHash();
 }
-function setStage(stage){ state.stage = stage; render(); }
+
+// ---------- Profiles ----------
+function switchChild(id){
+  if (!profiles.some((p)=>p.id === id)) return;
+  activeId = id; saveProfiles(); loadState();
+  currentTopicId = null;
+  document.getElementById("panel").classList.add("hidden");
+  frontierMsg("");
+  renderAll();
+}
+function addChild(){
+  const id = "p" + Date.now().toString(36);
+  profiles.push({id, name:"", age:null});
+  switchChild(id);
+  document.getElementById("childname").focus();
+}
+function removeChild(){
+  if (profiles.length < 2) return;
+  const p = activeProfile();
+  const label = childLabel(p, profiles.indexOf(p));
+  if (!confirm(`Remove ${label} and all of their saved ticks from this browser? This cannot be undone. Download a backup first if you want a copy.`)) return;
+  for (const k of PER_CHILD_KEYS) { try { localStorage.removeItem(pkey(k)); } catch {} }
+  profiles = profiles.filter((x)=>x.id !== p.id);
+  switchChild(profiles[0].id);
+}
+document.getElementById("childselect").addEventListener("change", (ev)=> switchChild(ev.target.value));
+document.getElementById("childname").addEventListener("input", (ev)=>{
+  activeProfile().name = ev.target.value; saveProfiles();
+  const sel = document.getElementById("childselect");
+  profiles.forEach((p,i)=>{ const o = [...sel.options].find((x)=>x.value === p.id); if (o) o.textContent = childLabel(p,i); });
+  const ask = document.getElementById("askline");
+  if (ask && currentTopicId && byId.get(currentTopicId)) ask.innerHTML = "<strong>Ask:</strong> " + esc(askText(byId.get(currentTopicId)));
+  renderBackup();
+});
+{
+  const ageSel = document.getElementById("childage");
+  for (let a = 3; a <= 12; a++) ageSel.insertAdjacentHTML("beforeend", `<option value="${a}">${a}</option>`);
+  ageSel.addEventListener("change", (ev)=>{
+    const v = parseInt(ev.target.value, 10);
+    activeProfile().age = Number.isInteger(v) ? v : null; saveProfiles();
+    renderDashboard(); renderFrontier();
+  });
+}
+document.getElementById("addchild").addEventListener("click", addChild);
+document.getElementById("delchild").addEventListener("click", removeChild);
+document.getElementById("includeolder").addEventListener("change", (ev)=>{ includeOlder = ev.target.checked; renderSubjects(); renderFrontier(); });
+
+// ---------- Events ----------
 function jumpToStage(stage){
-  setStage(stage);
-  document.getElementById("explorer").scrollIntoView({behavior:scrollBehavior()});
+  state.stage = stage;
+  goTo("#explorer");
+  renderExplore();
+}
+function openDomain(subject, domain){
+  state.subjects = new Set([subject]);
+  state.domain = domain;
+  state.maxAge = includeOlder ? null : activeProfile().age;
+  state.stage = "all"; state.type = "all"; state.q = ""; state.view = "list"; state.limit = LIST_PAGE;
+  goTo("#explorer");
+  renderExplore();
 }
 document.addEventListener("click", (ev)=>{
   const jump = ev.target.closest("[data-stage-jump]");
   if (jump){ jumpToStage(jump.dataset.stageJump); return; }
+  const dom = ev.target.closest("[data-open-domain]");
+  if (dom){ openDomain(dom.dataset.openSubject, dom.dataset.openDomain); return; }
+  const clr = ev.target.closest("[data-clear]");
+  if (clr){ if (clr.dataset.clear === "domain") state.domain = null; else state.maxAge = null; state.limit = LIST_PAGE; renderExplore(); return; }
   const stageBtn = ev.target.closest("[data-stage]");
-  if (stageBtn){ setStage(stageBtn.dataset.stage); return; }
+  if (stageBtn){ state.stage = stageBtn.dataset.stage; state.limit = LIST_PAGE; renderExplore(); return; }
   const subjBtn = ev.target.closest("[data-subject]");
   if (subjBtn){
     const v = subjBtn.dataset.subject;
@@ -759,29 +1141,65 @@ document.addEventListener("click", (ev)=>{
       if (state.subjects === null) state.subjects = new Set(CORE);
       if (state.subjects.has(v)) state.subjects.delete(v); else state.subjects.add(v);
     }
-    render(); return;
+    state.limit = LIST_PAGE;
+    renderExplore(); return;
   }
+  if (ev.target.closest("#backupnow")) { exportBackup(); return; }
   const topicEl = ev.target.closest("[data-topic]");
   if (topicEl){
     ev.preventDefault();
     const id = topicEl.dataset.topic;
-    openTopic(id);
     history.replaceState(null,"", location.pathname + location.search + "#t/" + encodeURIComponent(id));
+    openTopic(id);
   }
+});
+document.addEventListener("change", (ev)=>{
+  const tb = ev.target.closest && ev.target.closest("input[data-tick]");
+  if (tb) setDone(tb.dataset.tick, tb.checked);
 });
 document.addEventListener("keydown", (ev)=>{
   const el = ev.target.closest && ev.target.closest("#mapsvg .node");
   if (el && (ev.key === "Enter" || ev.key === " ")){
     ev.preventDefault();
-    openTopic(el.dataset.topic);
     history.replaceState(null,"", location.pathname + location.search + "#t/" + encodeURIComponent(el.dataset.topic));
+    openTopic(el.dataset.topic);
   }
 });
+document.getElementById("subjectcards").addEventListener("toggle", (ev)=>{
+  const d = ev.target; if (!d.dataset || !d.dataset.subjectCard) return;
+  if (d.open) openSubjects.add(d.dataset.subjectCard); else openSubjects.delete(d.dataset.subjectCard);
+}, true);
 for (const k of ["store","test","say"]){
   document.getElementById("parent-" + k).addEventListener("change", (ev)=>{
-    parentToday[k] = ev.target.checked; saveParent(); renderFrontier();
+    parentToday[k] = ev.target.checked; saveParent(); renderParent(); renderStats();
   });
 }
+document.getElementById("typefilter").addEventListener("change", (ev)=>{ state.type = ev.target.value; state.limit = LIST_PAGE; renderExplore(); });
+let searchTimer = null;
+document.getElementById("searchbox").addEventListener("input", (ev)=>{
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(()=>{ state.q = ev.target.value; state.limit = LIST_PAGE; renderExplore(); }, 180);
+});
+document.getElementById("viewmap").addEventListener("click", ()=>{ state.view="map"; renderExplore(); });
+document.getElementById("viewlist").addEventListener("click", ()=>{ state.view="list"; renderExplore(); });
+document.getElementById("listmore").addEventListener("click", ()=>{ state.limit += LIST_PAGE; renderExplore(); });
+window.addEventListener("hashchange", routeFromHash);
+
+// Theme
+function applyTheme(t){
+  document.documentElement.setAttribute("data-theme", t);
+  try { localStorage.setItem("lt-theme", t); } catch {}
+  const btn = document.getElementById("themebtn");
+  btn.textContent = t === "dark" ? "Light mode" : "Dark mode";
+  btn.setAttribute("aria-label", t === "dark" ? "Switch to light theme" : "Switch to dark theme");
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", t === "dark" ? "#151819" : "#fdfcf7");
+}
+document.getElementById("themebtn").addEventListener("click", ()=>{
+  applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+});
+applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
+
+// ---------- Backup, restore, clear, print ----------
 function sanitizeIdSet(value){
   if (Array.isArray(value)) return new Set(value.filter((x)=>typeof x === "string"));
   if (isRecord(value)) return new Set(Object.keys(value).filter((k)=>value[k]));
@@ -805,7 +1223,7 @@ function sanitizePracticeLog(value){
   }
   return out;
 }
-document.getElementById("exportbtn").addEventListener("click", ()=>{
+function exportBackup(){
   const dated = (set, dates) => {
     const out = {};
     [...set].sort().forEach(id => { if (dates[id]) out[id] = dates[id]; });
@@ -813,17 +1231,16 @@ document.getElementById("exportbtn").addEventListener("click", ()=>{
   };
   const log = {};
   const practiceKeys = Object.keys(parentLog).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).sort();
-  const doneByStage = {grammar:0, dialectic:0, rhetoric:0, "cross-stage":0, untagged:0};
-  for (const id of doneSet) { const t = byId.get(id); if (t) doneByStage[stageOf(t)]++; }
   for (const k of practiceKeys) {
     const p = parentLog[k];
     if (isRecord(p)) log[k] = {store:!!p.store, test:!!p.test, say:!!p.say};
   }
   const practiceDays = practiceDayCount(log);
   const data = {
-    app:"lost-tools-taxonomy", version:2, exportedAt:new Date().toISOString(),
+    app:"lost-tools-taxonomy", version:3, exportedAt:new Date().toISOString(),
     upstreamCommit: DATA?.meta?.upstreamCommit ?? null,
-    summary:{ done:doneSet.size, cues:cueSet.size, doneByStage, parentPracticeDays:practiceDays },
+    profile:{ age: activeProfile().age },
+    summary:{ done:doneSet.size, cues:cueSet.size, doneByStage:doneByStage(), parentPracticeDays:practiceDays },
     done:[...doneSet].sort(), cues:[...cueSet].sort(),
     doneDates: dated(doneSet, doneDates), cueDates: dated(cueSet, cueDates),
     parentPractice: log
@@ -835,10 +1252,11 @@ document.getElementById("exportbtn").addEventListener("click", ()=>{
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(url), 1000);
   lastExportAt = new Date().toISOString();
-  lsSet("lt-last-export-v1", lastExportAt);
-  renderFrontier();
-  frontierMsg(`Exported ${doneSet.size} unaided tick(s), ${cueSet.size} cue tick(s), and ${practiceDays} parent-practice day(s) to ${a.download}. The child’s name is not included.`);
-});
+  lsSet(pkey("lt-last-export-v1"), lastExportAt);
+  renderBackup();
+  frontierMsg(`Saved ${doneSet.size} unaided tick(s), ${cueSet.size} cue tick(s), and ${practiceDays} parent-practice day(s) to ${a.download}. The child’s name is not included.`);
+}
+document.getElementById("exportbtn").addEventListener("click", exportBackup);
 document.getElementById("importfile").addEventListener("change", async (ev)=>{
   const file = ev.target.files[0]; if (!file) return;
   try {
@@ -858,47 +1276,81 @@ document.getElementById("importfile").addEventListener("change", async (ev)=>{
     }
     const skipped = (rawDone.length - nd.size) + (rawCues.length - nc.size);
     const practiceDays = practiceDayCount(nlog);
-    if (!confirm(`Import ${nd.size} unaided tick(s), ${nc.size} cue tick(s), and ${practiceDays} parent-practice day(s) from this file, replacing what is in this browser?`)) { ev.target.value=""; return; }
-    doneSet = nd; cueSet = nc; doneDates = ndDates; cueDates = ncDates; parentLog = nlog;
+    const who = profileName() || "the selected child";
+    if (!confirm(`Restore ${nd.size} unaided tick(s) and ${nc.size} cue tick(s) into ${who}, replacing what is saved for them in this browser? ${practiceDays} parent-practice day(s) in the file are merged into your practice log.`)) { ev.target.value=""; return; }
+    doneSet = nd; cueSet = nc; doneDates = ndDates; cueDates = ncDates;
+    for (const [day, p] of Object.entries(nlog)) {
+      const cur = isRecord(parentLog[day]) ? parentLog[day] : {};
+      parentLog[day] = {store:!!(cur.store || p.store), test:!!(cur.test || p.test), say:!!(cur.say || p.say)};
+    }
     const todayP = parentLog[todayStr()];
     parentToday = isRecord(todayP) ? {store:!!todayP.store, test:!!todayP.test, say:!!todayP.say} : {store:false, test:false, say:false};
+    const fileAge = isRecord(data.profile) ? data.profile.age : null;
+    if (activeProfile().age == null && Number.isInteger(fileAge) && fileAge >= 3 && fileAge <= 18) { activeProfile().age = fileAge; saveProfiles(); }
     saveTicks(); lsSet("lt-parent-log-v1", parentLog);
-    renderParent(); renderFrontier();
+    renderAll();
     if (currentTopicId && !document.getElementById("panel").classList.contains("hidden")) openTopic(currentTopicId);
-    frontierMsg(`Imported ${nd.size} tick(s), ${nc.size} cue(s), and ${practiceDays} practice day(s).${skipped ? ` ${skipped} unknown topic ID(s) were skipped.` : ""}`);
+    frontierMsg(`Restored ${nd.size} tick(s), ${nc.size} cue(s), and merged ${practiceDays} practice day(s).${skipped ? ` ${skipped} unknown topic ID(s) were skipped.` : ""}`);
   } catch { frontierMsg("That file could not be read as lost-tools progress JSON. Nothing was changed."); }
   ev.target.value = "";
 });
 document.getElementById("clearbtn").addEventListener("click", ()=>{
-  if (!confirm("Clear ALL ticks, cue observations, dates, parent practice history, last-export date, and the child’s name from this browser? This cannot be undone, export first if you want a copy.")) return;
-  doneSet = new Set(); cueSet = new Set(); doneDates = {}; cueDates = {}; parentLog = {}; lastExportAt = null;
-  parentToday = {store:false,test:false,say:false};
-  for (const k of ["lt-done-v1","lt-cues-v1","lt-done-dates-v1","lt-cue-dates-v1","lt-parent-v1","lt-parent-log-v1","lt-last-export-v1","lt-name"]) { try { localStorage.removeItem(k); } catch {} }
-  saveTicks(); renderParent(); renderFrontier();
-  if (currentTopicId && !document.getElementById("panel").classList.contains("hidden")) openTopic(currentTopicId);
-  frontierMsg("Cleared. This browser now holds no ticks, cues, parent practice, or name.");
+  if (!confirm("Clear EVERYTHING from this browser: every child, their ticks, cue observations, dates, ages and names, and your parent practice history? This cannot be undone, download a backup first if you want a copy.")) return;
+  for (const p of profiles) for (const k of PER_CHILD_KEYS) { try { localStorage.removeItem(pkey(k, p.id)); } catch {} }
+  for (const k of ["lt-profiles-v1","lt-active-v1","lt-parent-v1","lt-parent-log-v1","lt-name"]) { try { localStorage.removeItem(k); } catch {} }
+  parentLog = {};
+  loadProfiles(); loadState();
+  currentTopicId = null;
+  document.getElementById("panel").classList.add("hidden");
+  renderAll();
+  frontierMsg("Cleared. This browser now holds no children, ticks, cues, parent practice, or names.");
 });
-document.getElementById("typefilter").addEventListener("change", (ev)=>{ state.type = ev.target.value; render(); });
-let searchTimer = null;
-document.getElementById("searchbox").addEventListener("input", (ev)=>{
-  clearTimeout(searchTimer);
-  searchTimer = setTimeout(()=>{ state.q = ev.target.value; render(); }, 180);
+document.getElementById("printbtn").addEventListener("click", ()=>{
+  document.getElementById("printreport").innerHTML = buildReport();
+  window.print();
 });
-document.getElementById("viewmap").addEventListener("click", ()=>{ state.view="map"; render(); });
-document.getElementById("viewlist").addEventListener("click", ()=>{ state.view="list"; render(); });
-window.addEventListener("hashchange", ()=>{
-  const m = location.hash.match(/^#t\/(.+)$/);
-  if (m) openTopic(decodeURIComponent(m[1]));
-  else if (location.hash === "#map") document.getElementById("panel")?.classList.add("hidden");
-});
+function buildReport(){
+  const L = window.LTProgress;
+  const p = activeProfile();
+  const today = todayStr();
+  const scope = scoped();
+  const roll = L.rollup(scope, doneSet);
+  const stage = doneByStage();
+  const weekDays = Array.from({length:7}, (_,i)=>parentLog[shiftDate(today, -i)]).filter(dayAny).length;
+  const when = new Date().toLocaleDateString(undefined, {year:"numeric", month:"long", day:"numeric"});
+  const scopeNote = p.age == null ? "all Marble topics" : includeOlder ? "all Marble topics" : `Marble topics introduced up to age ${p.age}, plus anything ticked`;
+  const subjectRows = roll.map((s)=>`<tr><td>${esc(s.subject)}</td><td class="num">${s.done} of ${s.total}</td></tr>`).join("");
+  const areas = roll.flatMap((s)=>s.domains.filter((d)=>d.done > 0).map((d)=>({s, d})));
+  const areaHtml = areas.map(({s,d})=>{
+    const c = L.pickCluster(DATA.clusters, s.subject, d.domain, p.age);
+    return `<li><strong>${esc(s.subject)} · ${esc(d.domain)}</strong>, ${d.done} of ${d.total} ticked.${c ? ` <span class="small">${esc(c.summary)}</span>` : ""}</li>`;
+  }).join("") || `<li>Nothing ticked yet.</li>`;
+  const recent = L.recentTicks(doneDates, 25).filter((r)=>byId.has(r.id) && doneSet.has(r.id))
+    .map((r)=>`<li>${esc(r.date)}, ${esc(byId.get(r.id).name)} <span class="small">(${esc(byId.get(r.id).subject)})</span></li>`).join("") || `<li>Nothing ticked yet.</li>`;
+  const tools = ["grammar","dialectic","rhetoric","cross-stage","untagged"].filter((k)=>stage[k] > 0)
+    .map((k)=>`${esc(STAGE_LABEL[k] || "Untagged")}: ${stage[k]}`).join(" · ") || "none yet";
+  return `<h1>Learning progress${p.name.trim() ? ", " + esc(p.name.trim()) : ""}</h1>` +
+    `<p>${p.age == null ? "Age not set" : "Age " + p.age} · printed ${esc(when)}</p>` +
+    `<p>${doneSet.size} topic${doneSet.size===1?"":"s"} ticked “can do unaided” · ${cueSet.size} readiness cue${cueSet.size===1?"":"s"} observed · parent practised first on ${weekDays} of the last 7 days</p>` +
+    `<h2>By subject</h2><p class="small">Counted over ${esc(scopeNote)}.</p><table><tbody>${subjectRows}</tbody></table>` +
+    `<h2>Areas with progress</h2><ul>${areaHtml}</ul>` +
+    `<h2>Recently ticked</h2><ul>${recent}</ul>` +
+    `<h2>Tool work (Sayers: store, test, say)</h2><p>${tools}</p>` +
+    `<p class="small">A tick means a parent saw the child do this unaided at home. These counts are a record, not a score or a target. ` +
+    `Marble Skill Taxonomy (v1) · © Generative Spark, Inc. (Marble) · https://withmarble.com · licensed under ODbL 1.0 (database) and CC BY-SA 4.0 (content). ` +
+    `Produced with Lost Tools Taxonomy, https://tmfnk.github.io/Lost-Tools-Taxonomy/.</p>`;
+}
 
 function showLoadError(msg){
   const el = document.getElementById("loaderror");
   el.innerHTML = msg;
   el.classList.remove("hidden");
   document.getElementById("counts").textContent = "";
+  document.getElementById("subjectcards").innerHTML = `<p class="muted">${msg}</p>`;
 }
 parseURL();
+loadProfiles();
+loadState();
 fetch("data/site-payload.json")
   .then((r)=>{ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
   .then((data)=>{

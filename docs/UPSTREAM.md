@@ -41,6 +41,12 @@ Shipped (slim fields only, values unedited):
 - From `topics.json`: `id`, `name`, `description`, `type`, `subject`, `domain`,
   `ageRangeStart`, `ageRangeEnd`, `evidence`, `assessmentPrompt`.
 - From `dependencies.json`: `topicId`, `prerequisiteId`, `strength`, `reason`.
+- From `clusters.json` (177 parent-facing summaries, CC BY-SA 4.0 Marble text):
+  `subject`, `domain`, `ageRangeStart`, `summary`. They feed the Progress
+  tab. They cover 42 of the 74 domains and age bands 5–10 only, so the page
+  falls back to a plain list of topic names where no summary exists or where
+  the nearest summary was written for a child more than a year older. The
+  build verifies the file's SHA-256 and count against the manifest.
 - Our own `data/sayers-overlay.json`, joined by `mt_` ID at build time.
 
 Overlay semantics: a tag does **not** give a topic an inherent Sayers stage.
@@ -53,7 +59,7 @@ work the topic's own evidence describes.
 Excluded: `teaching-research.json` (~30 MB), `archived-teaching-research.json`,
 `curriculum-standards.json` (third-party framework texts under separate
 licences — see upstream `PROVENANCE.md`; we ship none of that text),
-`curriculum-alignments.json`, `clusters.json`, embeddings.
+`curriculum-alignments.json`, embeddings.
 
 ## Licences
 
@@ -77,7 +83,7 @@ licences above.
 ```
 npm run fetch-upstream   # clone/fetch ../os-taxonomy at the pinned commit
 npm run validate         # overlay IDs and fields
-npm test                 # frontier unit tests
+npm test                 # frontier and progress unit tests
 npm run build            # rebuild committed data/site-payload.json
 npm run check            # validate + tests + payload-drift check (CI runs this)
 ```
@@ -88,6 +94,7 @@ The underlying node scripts are stdlib only:
 node scripts/fetch-upstream.mjs [targetDir]
 node scripts/validate-overlay.mjs [upstreamDir] [overlayPath]
 node scripts/test-frontier.mjs
+node scripts/test-progress.mjs
 node scripts/check-payload.mjs [upstreamDir]
 node scripts/build-site.mjs [upstreamDir] [--overlay=path] [--out=path] [--no-pin-check]
 ```

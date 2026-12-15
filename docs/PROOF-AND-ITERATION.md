@@ -70,11 +70,16 @@ not automated scores.
    example: Algebraic Notation enters the frontier at 249 only when its cue
    is ticked, 248 without). Ticked topics and observed cues keep their dates,
    and the three daily parent-practice boxes are logged by local date, shown
-   as a seven-day strip and current streak. Export writes a dated version-2
-   JSON file (summary, done/cues, observation dates, full parent-practice
-   log); old version-1 files still import. Import replaces local progress
-   after confirmation; clear removes everything; nothing leaves the browser
-   and the child's name is never exported.
+   as a seven-day strip and current streak. The Progress tab rolls ticks up
+   by subject and domain (`progress.js`, unit-tested by
+   `scripts/test-progress.mjs`), scoped to the topics Marble introduces up
+   to the child's age, with Marble's parent summaries beside each domain.
+   Each child has their own ticks; parent practice is the household's.
+   Export writes a dated version-3 JSON file (summary, age, done/cues,
+   observation dates, full parent-practice log); version-1 and -2 files
+   still import. Import replaces that child's local progress after
+   confirmation and merges the practice log; clear removes everything;
+   nothing leaves the browser and the child's name is never exported.
 
 ## Failure signals that force changes
 
