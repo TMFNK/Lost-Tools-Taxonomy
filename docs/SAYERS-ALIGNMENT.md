@@ -130,7 +130,10 @@ iteration). **Expansion same day:** all META (141) and LANGUAGE (85) topics
 draft-tagged from their own evidence (dominant operation: use/name accurately
 → store; define/distinguish/justify/check/plan/select-with-reasons → test;
 present/discuss/write-for-audience → say) — 227 draft tags total, 1,583
-topics deliberately untagged. Where upstream evidence is citation-only or
+topics deliberately untagged. Chunk 3 added the ready-for-next frontier:
+hard prerequisites ticked + readiness cue ticked gate entry (soft edges
+reported as would-help, never gating), daily parent-practice ticks, and
+export/import/clear — all browser-local (`frontier.js`). Where upstream evidence is citation-only or
 empty (15 tags), the cue is written from the description and the reason says
 so. No tag was assigned by subject or type alone; pools only prioritised
 reading order.

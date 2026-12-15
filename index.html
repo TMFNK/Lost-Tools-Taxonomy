@@ -56,6 +56,12 @@
   .chip.st-grammar{background:var(--grammar)} .chip.st-dialectic{background:var(--dialectic)}
   .chip.st-rhetoric{background:var(--rhetoric)} .chip.st-cross-stage{background:var(--cross)} .chip.st-untagged{background:var(--untagged)}
   .muted{color:#5c625f;font-size:.92rem}
+  #frontierlist{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+  #frontierlist li{border-top:1px solid #eee}
+  #frontierlist li:first-child{border-top:none}
+  #frontierlist button{font:inherit;width:100%;text-align:left;background:none;border:none;padding:9px 14px;cursor:pointer;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  #frontierlist button:hover{background:#faf6ec}
+  .tickrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
   .panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin-top:18px}
   .panel dl{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;margin:10px 0}
   .panel dt{font-weight:bold}
@@ -131,6 +137,35 @@
   </div>
   <p class="muted">Symptoms are information, not failure. A child is never “behind” here — only ready for, or not yet ready for, the next tool work.</p>
 
+  <section id="frontier">
+    <h2>Ready for next</h2>
+    <p>Tick topics in the panels below as <em>“can do unaided”</em> — observed at home, on new material too.
+    A topic appears here when its <strong>hard prerequisites are all ticked</strong> and, for tagged topics, its
+    <strong>readiness cue has been observed</strong>. Dashed “would help” prerequisites never block. A topic not
+    listed is not “behind” — it is simply not ready yet, or its cue has not been seen yet.</p>
+
+    <div class="panel" style="margin-top:0">
+      <h3>Today — parent practice first</h3>
+      <p class="muted">The prerequisite, daily: the parent does each tool exercise before setting it. <span id="parentdate"></span></p>
+      <p><label><input type="checkbox" id="parent-store"> <strong>Store</strong> — I recited today’s forms/passage aloud accurately first.</label></p>
+      <p><label><input type="checkbox" id="parent-test"> <strong>Test</strong> — I defined terms, tested a claim, or cut my own draft first.</label></p>
+      <p><label><input type="checkbox" id="parent-say"> <strong>Say</strong> — I explained something back to a real listener first.</label></p>
+    </div>
+
+    <p id="frontiercounts" class="muted" style="margin-top:14px"></p>
+    <div class="tickrow">
+      <button type="button" class="pill" id="exportbtn">Export ticks (download)</button>
+      <label class="pill" for="importfile" style="cursor:pointer">Import ticks…</label>
+      <input type="file" id="importfile" accept="application/json,.json" class="hidden">
+      <button type="button" class="pill" id="clearbtn">Clear all ticks</button>
+    </div>
+    <p id="frontiermsg" class="muted" aria-live="polite"></p>
+    <ul id="frontierlist"></ul>
+    <p id="frontiermore" class="muted"></p>
+    <p class="muted">Ticks and today’s parent practice live only in this browser’s local storage — nothing is uploaded, there are no accounts.
+    Export downloads your own copy; clearing removes everything here.</p>
+  </section>
+
   <section id="explorer">
     <h2 id="map">Explore the material</h2>
     <p class="muted">Colour = tool work practised on that material (Marble topics keep their own subjects, ages and prerequisites — untouched).
@@ -174,7 +209,7 @@
     <a href="https://github.com/withmarbleapp/os-taxonomy/commit/d0e68328407b5c60a45f1e40bc0ef3a4e601284e">d0e6832</a> —
     see <a href="docs/UPSTREAM.md">docs/UPSTREAM.md</a>. Our code and overlay: GNU AGPL v3.0
     (<a href="LICENSE">LICENSE</a> · <a href="LICENSE-CONTENT">LICENSE-CONTENT</a> · <a href="LICENSE-CODE">LICENSE-CODE</a>).</p>
-    <p>Your child’s name (used only in the assessment prompt below) stays in this browser — nothing is uploaded, there are no accounts.
+    <p>Your child’s name and every tick stay in this browser — nothing is uploaded, there are no accounts. Export downloads your own copy.
     Read Sayers herself: <a href="https://www.pccs.org/wp-content/uploads/2016/06/LostToolsOfLearning-DorothySayers.pdf">The Lost Tools of Learning (PDF)</a> ·
     <a href="https://tmfnk.com/read/articles/lost-tools-of-learning-dorothy-sayers/">TMFNK article</a>. Design notes:
     <a href="docs/SAYERS-ALIGNMENT.md">Sayers alignment</a> · <a href="docs/LANGUAGE-SPINE.md">Language spine</a> ·
@@ -182,6 +217,7 @@
   </footer>
 </main>
 
+<script src="frontier.js"></script>
 <script>
 "use strict";
 const CORE = ["Learning to Learn", "English", "Mathematics"];
@@ -199,6 +235,22 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":
 let DATA=null, byId=new Map(), prereqOf=new Map(), dependentsOf=new Map(), depthOf=new Map();
 let subjectBySlug=new Map(), subjectsCount=new Map(), typesList=[];
 const state = { stage:"all", subjects:null, type:"all", q:"", view:"map" }; // subjects:null = core, empty Set = all
+
+// Chunk 3 local state: ticks live only in localStorage.
+function lsGet(key, fallback){ try { const v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); } catch { return fallback; } }
+function lsSet(key, value){ try { localStorage.setItem(key, JSON.stringify(value)); } catch {} }
+let doneSet = new Set(lsGet("lt-done-v1", []));
+let cueSet = new Set(lsGet("lt-cues-v1", []));
+let currentTopicId = null;
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+function loadParent(){
+  const p = lsGet("lt-parent-v1", null);
+  if (p && p.date === todayStr()) return {store:!!p.store, test:!!p.test, say:!!p.say};
+  return {store:false, test:false, say:false};
+}
+let parentToday = loadParent();
+function saveTicks(){ lsSet("lt-done-v1", [...doneSet]); lsSet("lt-cues-v1", [...cueSet]); }
+function saveParent(){ lsSet("lt-parent-v1", {date: todayStr(), ...parentToday}); }
 
 function parseURL(){
   const p = new URLSearchParams(location.search);
@@ -279,6 +331,31 @@ function countsLine(vis){
   document.getElementById("counts").textContent =
     `Showing ${vis.length} of ${total.toLocaleString()} topics · ${tagged} tagged so far (draft tags are labelled draft) · grey = not tagged yet, never guessed.`;
 }
+function renderParent(){
+  const el = document.getElementById("parentdate");
+  if (el) el.textContent = "Today is " + new Date().toLocaleDateString(undefined, {weekday:"long", day:"numeric", month:"long"}) + ". Yesterday’s ticks do not carry over — today, again, parent first.";
+  for (const k of ["store","test","say"]){
+    const box = document.getElementById("parent-" + k);
+    if (box) box.checked = !!parentToday[k];
+  }
+}
+function renderFrontier(){
+  const countsEl = document.getElementById("frontiercounts");
+  const listEl = document.getElementById("frontierlist");
+  if (!DATA || !countsEl) return;
+  const ready = window.computeFrontier(DATA.topics, DATA.dependencies, doneSet, cueSet);
+  countsEl.textContent = `${doneSet.size} topic${doneSet.size===1?"":"s"} ticked “can do unaided” · ${cueSet.size} readiness cue${cueSet.size===1?"":"s"} observed · ${ready.length} ready for next`;
+  const CAP = 200;
+  listEl.innerHTML = ready.slice(0, CAP).map((x)=>{
+    const t = byId.get(x.id);
+    const help = x.wouldHelp.length
+      ? `<span class="muted">would help: ${x.wouldHelp.slice(0,3).map((p)=>esc(byId.get(p)?.name || p)).join(", ")}${x.wouldHelp.length>3 ? "…" : ""}</span>` : "";
+    return `<li><button type="button" data-topic="${esc(t.id)}"><strong>${esc(t.name)}</strong>${chip(t)}<span class="muted">${esc(t.subject)}</span>${help}</button></li>`;
+  }).join("") || `<li style="padding:12px 14px">Nothing is ready-flagged yet. Open a topic below and tick “can do unaided” when you have seen it at home — starting points appear here first.</li>`;
+  document.getElementById("frontiermore").textContent =
+    ready.length > CAP ? `…and ${(ready.length-CAP).toLocaleString()} more ready topics — narrow them with the filters and search below, or tick more prerequisites.` : "";
+}
+function frontierMsg(text){ const el = document.getElementById("frontiermsg"); if (el) el.textContent = text; }
 function render(){
   renderPills();
   const vis = visibleTopics();
@@ -349,6 +426,11 @@ function openTopic(id){
   }).join("") + `</ul>` : `<span class="muted">None — this is a starting point in the graph.</span>`;
   const name = (localStorage.getItem("lt-name") || "").trim();
   const prompt = String(t.assessmentPrompt || "").replaceAll("{{name}}", name || "your child");
+  currentTopicId = id;
+  const tickHtml =
+    `<p><label><input type="checkbox" id="tickdone" ${doneSet.has(id) ? "checked" : ""}> <strong>I have seen my child do this unaided at home</strong> <span class="muted">(observed unaided, ideally once on new material — the only mastery this site claims)</span></label></p>` +
+    (s ? `<p><label><input type="checkbox" id="tickcue" ${cueSet.has(id) ? "checked" : ""}> <strong>Readiness cue observed at home</strong> <span class="muted">(this gates “Ready for next”)</span></label></p>`
+       : `<p class="muted">No readiness-cue gate — this topic is untagged yet.</p>`);
   const panel = document.getElementById("panel");
   panel.innerHTML =
     `<h3>${esc(t.name)}</h3>` +
@@ -356,6 +438,7 @@ function openTopic(id){
     (s ? `<div class="cue"><strong>Readiness cue (the gate):</strong> ${esc(s.readiness_cue)}<br><span class="muted">Tool work here: ${esc(STAGE_LABEL[s.sayers_stage]||s.sayers_stage)}${s.sayers_stage_secondary ? " + " + esc(STAGE_LABEL[s.sayers_stage_secondary]||s.sayers_stage_secondary) : ""} · status: ${esc(s.status)} · why: ${esc(s.reason)}</span></div>`
         : `<div class="cue"><strong>Not tagged yet.</strong> <span class="muted">No tool tag has been reviewed for this topic — we would rather say so than guess. It can still be used as material.</span></div>`) +
     (s && s.parent_prep ? `<p class="prep"><strong>Parent prep first:</strong> ${esc(s.parent_prep)}</p>` : "") +
+    tickHtml +
     `<dl><dt>Description</dt><dd>${esc(t.description||"—")}</dd>` +
     `<dt>Ages</dt><dd>${esc(s ? SAYERS_BAND[s.sayers_stage] : "No Sayers tag yet for this topic")} · Marble (secondary): ages ${t.ageRangeStart}–${t.ageRangeEnd}. If the Sayers band and Marble disagree, Sayers governs placement and the readiness cue confirms the transition.</dd>` +
     `<dt>Evidence to watch for</dt><dd><ul>${(t.evidence||[]).map(e=>`<li>${esc(e)}</li>`).join("")}</ul></dd></dl>` +
@@ -372,7 +455,17 @@ function openTopic(id){
     const ask = [...panel.querySelectorAll("p")].find(p=>p.textContent.startsWith("Ask:"));
     if (ask && t2) ask.innerHTML = "<strong>Ask:</strong> " + esc(String(t2.assessmentPrompt||"").replaceAll("{{name}}", ev.target.value.trim() || "your child"));
   });
+  document.getElementById("tickdone").addEventListener("change", (ev)=>{
+    if (ev.target.checked) doneSet.add(id); else doneSet.delete(id);
+    saveTicks(); renderFrontier();
+  });
+  const cueBox = document.getElementById("tickcue");
+  if (cueBox) cueBox.addEventListener("change", (ev)=>{
+    if (ev.target.checked) cueSet.add(id); else cueSet.delete(id);
+    saveTicks(); renderFrontier();
+  });
   document.getElementById("closepanel").addEventListener("click", ()=>{
+    currentTopicId = null;
     panel.classList.add("hidden");
     history.replaceState(null,"", location.pathname + location.search + "#map");
     document.getElementById("explorer").scrollIntoView({behavior:"smooth"});
@@ -412,6 +505,8 @@ function init(data){
   }
   computeDepths();
   render();
+  renderParent();
+  renderFrontier();
   const m = location.hash.match(/^#t\/(.+)$/);
   if (m) openTopic(decodeURIComponent(m[1]));
 }
@@ -451,6 +546,48 @@ document.addEventListener("keydown", (ev)=>{
     openTopic(el.dataset.topic);
     history.replaceState(null,"", location.pathname + location.search + "#t/" + encodeURIComponent(el.dataset.topic));
   }
+});
+for (const k of ["store","test","say"]){
+  document.getElementById("parent-" + k).addEventListener("change", (ev)=>{
+    parentToday[k] = ev.target.checked; saveParent();
+  });
+}
+document.getElementById("exportbtn").addEventListener("click", ()=>{
+  const data = { app:"lost-tools-taxonomy", version:1, exportedAt:new Date().toISOString(),
+    done:[...doneSet], cues:[...cueSet], parentToday:{date:todayStr(), ...parentToday} };
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "lost-tools-progress.json"; a.click();
+  URL.revokeObjectURL(a.href);
+  frontierMsg(`Exported ${doneSet.size} unaided tick(s) and ${cueSet.size} cue tick(s) to lost-tools-progress.json — your copy, in this browser only until you download it.`);
+});
+document.getElementById("importfile").addEventListener("change", async (ev)=>{
+  const file = ev.target.files[0]; if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    const toIds = (v) => Array.isArray(v) ? v : (v && typeof v === "object" ? Object.keys(v).filter((k)=>v[k]) : []);
+    const rawDone = toIds(data.done), rawCues = toIds(data.cues);
+    const known = (arr) => arr.filter((id)=>typeof id === "string" && byId.has(id));
+    const nd = new Set(known(rawDone)), nc = new Set(known(rawCues));
+    if (!confirm(`Import ${nd.size} unaided tick(s) and ${nc.size} cue tick(s) from this file, replacing what is in this browser?`)) { ev.target.value=""; return; }
+    doneSet = nd; cueSet = nc; saveTicks();
+    if (data.parentToday && typeof data.parentToday === "object"){
+      parentToday = {store:!!data.parentToday.store, test:!!data.parentToday.test, say:!!data.parentToday.say};
+      saveParent(); renderParent();
+    }
+    renderFrontier();
+    if (currentTopicId && !document.getElementById("panel").classList.contains("hidden")) openTopic(currentTopicId);
+    frontierMsg(`Imported ${nd.size} tick(s) and ${nc.size} cue(s). ${rawDone.length-nd.size + rawCues.length-nc.size || ""}${(rawDone.length-nd.size + rawCues.length-nc.size) ? " unknown topic ID(s) were skipped." : ""}`);
+  } catch { frontierMsg("That file could not be read as lost-tools progress JSON. Nothing was changed."); }
+  ev.target.value = "";
+});
+document.getElementById("clearbtn").addEventListener("click", ()=>{
+  if (!confirm("Clear ALL ticks, cue ticks, today’s parent practice and the child’s name from this browser? This cannot be undone — export first if you want a copy.")) return;
+  doneSet = new Set(); cueSet = new Set(); parentToday = {store:false,test:false,say:false};
+  for (const k of ["lt-done-v1","lt-cues-v1","lt-parent-v1","lt-name"]) { try { localStorage.removeItem(k); } catch {} }
+  saveTicks(); saveParent(); renderParent(); renderFrontier();
+  if (currentTopicId && !document.getElementById("panel").classList.contains("hidden")) openTopic(currentTopicId);
+  frontierMsg("Cleared. This browser now holds no ticks, cues, parent practice, or name.");
 });
 document.getElementById("typefilter").addEventListener("change", (ev)=>{ state.type = ev.target.value; render(); });
 let searchTimer = null;

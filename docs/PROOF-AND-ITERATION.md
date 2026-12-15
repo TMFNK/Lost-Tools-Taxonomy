@@ -57,9 +57,13 @@ Sayers' assertions, in her voice.
 3. Marble pin bumps: run the `docs/UPSTREAM.md` bump checklist, revalidate
    overlay IDs, retag retired topics deliberately. Sync is upkeep; the
    roadmap is set by items 1–4 above.
-4. Chunk 3 (local ticks/frontier) exists to serve this loop: ticks mean
-   "observed unaided at home", export/import lets a family keep its own
-   record, and nothing leaves the browser.
+4. Chunk 3 (built 2026-12-15) serves this loop: panel ticks mean "observed
+   unaided at home" plus a separate readiness-cue tick gating the frontier
+   (`frontier.js`, unit-tested by `scripts/test-frontier.mjs` — worked
+   example: Algebraic Notation enters the frontier at 249 only when its cue
+   is ticked, 248 without); today's parent-practice ticks reset daily;
+   export/import/clear lets a family keep its own record, and nothing
+   leaves the browser.
 
 ## Failure signals that force changes
 

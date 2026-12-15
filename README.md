@@ -19,7 +19,9 @@ civilisations, form the classical language spine: the store-tool material
 the child will one day read unaided (see
 [`docs/LANGUAGE-SPINE.md`](docs/LANGUAGE-SPINE.md)).
 
-**Status: Chunk 2 live; 227 tags drafted (all META + LANGUAGE topics),
+**Status: Chunk 3 live — ready-for-next frontier with local ticks,
+export/import/clear (`frontier.js`, unit-tested in
+`scripts/test-frontier.mjs`); 227 tags drafted (all META + LANGUAGE topics),
 awaiting home review before any flips to `reviewed`.** Stage placement
 follows Sayers' stated age bands (Grammar from the earliest chanting years,
 formal sketch ≈9–11; Dialectic ≈12–14; Rhetoric from ≈14), confirmed by
