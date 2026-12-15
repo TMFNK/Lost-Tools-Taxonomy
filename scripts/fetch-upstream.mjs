@@ -14,11 +14,12 @@ const target = process.argv[2]
   : path.join(repoRoot, "..", "os-taxonomy");
 
 function git(args, cwd, capture = true) {
-  return execFileSync("git", args, {
+  const out = execFileSync("git", args, {
     cwd,
     encoding: "utf8",
     stdio: capture ? ["ignore", "pipe", "inherit"] : "inherit",
-  }).trim();
+  });
+  return capture ? out.trim() : "";
 }
 
 if (existsSync(path.join(target, ".git"))) {
